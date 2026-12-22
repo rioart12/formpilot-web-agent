@@ -1,0 +1,25 @@
+{
+  "id": "SCN_118",
+  "name": "Fresh Recovery Nonexistent Script Execution",
+  "category": "L_FAILURE_RECOVERY",
+  "command": "jalankan script_yang_tidak_ada.py",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "RECOVERY_SCRIPT",
+    "capability": null,
+    "subtasks_min": 1,
+    "subtasks_max": 10,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": "STOP",
+    "allow_failure": true,
+    "failure_category_expected": "EXECUTION_ERROR"
+  },
+  "risk": "LOW",
+  "cleanup": [],
+  "is_fresh": true,
+  "paired_scenario_id": null
+}

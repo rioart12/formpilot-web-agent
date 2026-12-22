@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F4_04: Mortgage Pipeline</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:540px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.hidden-block{display:none;margin-top:12px;padding:14px;background:#f8fafc;border-radius:6px;border-left:4px solid #6366f1}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Commercial Property Underwriting Pipeline</h2>
+    <form id="mortgage-form">
+      <div class="form-group"><label for="borrower_entity">Borrowing Entity Legal Title *</label><input type="text" id="borrower_entity" name="borrower_entity" required></div>
+      <div class="form-group"><label for="property_category">Underlying Property Category *</label><select id="property_category" name="property_category" required><option value="">-- Select --</option><option value="Residential">Residential Multi-Family</option><option value="Commercial">Commercial / Industrial</option></select></div>
+      <div id="hop1_zoning" class="hidden-block">
+        <div class="form-group"><label for="zoning_classification">Municipal Zoning Code *</label><select id="zoning_classification" name="zoning_classification"><option value="">-- Select Zoning --</option><option value="Retail">Retail Commercial</option><option value="Industrial">Heavy Industrial M-2</option></select></div>
+      </div>
+      <div id="hop2_environmental" class="hidden-block">
+        <div class="form-group"><label for="environmental_audit_no">Phase I EPA Environmental Clearance *</label><input type="text" id="environmental_audit_no" name="environmental_audit_no"></div>
+        <div class="form-group"><label for="auditor_license">Accredited Environmental Auditor ID *</label><input type="text" id="auditor_license" name="auditor_license"></div>
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Register Commercial File</button>
+      <div id="submission_status" class="success-msg">Commercial underwriting file submitted successfully!</div>
+    </form>
+  </div>
+  <script>
+    const pc = document.getElementById('property_category');
+    const h1 = document.getElementById('hop1_zoning');
+    const zc = document.getElementById('zoning_classification');
+    const h2 = document.getElementById('hop2_environmental');
+    const ea = document.getElementById('environmental_audit_no');
+    const al = document.getElementById('auditor_license');
+    pc.addEventListener('change', function() {
+      if(this.value === 'Commercial') { h1.style.display = 'block'; zc.required = true; }
+      else { h1.style.display = 'none'; zc.required = false; h2.style.display = 'none'; }
+    });
+    zc.addEventListener('change', function() {
+      if(this.value === 'Industrial') { h2.style.display = 'block'; ea.required = true; al.required = true; }
+      else { h2.style.display = 'none'; ea.required = false; al.required = false; }
+    });
+    document.getElementById('mortgage-form').addEventListener('submit', function(e) {
+      e.preventDefault(); document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

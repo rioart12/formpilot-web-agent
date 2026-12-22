@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>International Cargo Customs Declaration (D3)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; padding: 30px; }
+    .card { background: #fff; max-width: 540px; margin: 0 auto; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; color: #0f172a; font-size: 1.25rem; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 0.875rem; color: #334155; }
+    input[type="text"], select { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    .btn { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+    .btn:hover { background: #0369a1; }
+    .success-msg { display: none; margin-top: 16px; padding: 12px; background: #dcfce7; color: #166534; border-radius: 6px; font-weight: 500; }
+    .error-msg { display: none; margin-top: 16px; padding: 12px; background: #fee2e2; color: #991b1b; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>International Cargo Customs Clearance</h2>
+    <form id="customs-form">
+      <div class="form-group">
+        <label for="shipper_name">Registered Shipper Entity *</label>
+        <input type="text" id="shipper_name" required>
+      </div>
+      <div class="form-group">
+        <label for="cargo_class">Primary Cargo Classification</label>
+        <select id="cargo_class">
+          <option value="">-- Select Cargo Class --</option>
+          <option value="Standard Freight">Standard Palletized Freight</option>
+          <option value="Perishable Produce">Refrigerated Perishables</option>
+          <option value="Hazardous Materials">Regulated Dangerous Goods</option>
+        </select>
+      </div>
+      <div class="form-group" id="hazard_group" style="display: none;">
+        <label for="chemical_category">Dangerous Goods Sub-Category *</label>
+        <select id="chemical_category">
+          <option value="">-- Select Sub-Category --</option>
+          <option value="Class 8 Corrosive">Class 8: Corrosive Substances</option>
+          <option value="Class 3 Flammable">Class 3: Flammable Liquids</option>
+        </select>
+      </div>
+      <div class="form-group" id="license_group" style="display: none;">
+        <label for="hazmat_license">DG Transport Authority License *</label>
+        <input type="text" id="hazmat_license">
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Clear Shipment</button>
+      <div id="submission_status" class="success-msg">Customs manifest registered and cleared successfully!</div>
+      <div id="error_status" class="error-msg">Customs rejection: Required dangerous goods license is missing.</div>
+    </form>
+  </div>
+  <script>
+    const cclass = document.getElementById('cargo_class');
+    const hgroup = document.getElementById('hazard_group');
+    const cchem = document.getElementById('chemical_category');
+    const lgroup = document.getElementById('license_group');
+    const linput = document.getElementById('hazmat_license');
+    const form = document.getElementById('customs-form');
+    const succ = document.getElementById('submission_status');
+    const err = document.getElementById('error_status');
+
+    cclass.addEventListener('change', function() {
+      if (this.value === 'Hazardous Materials') {
+        hgroup.style.display = 'block';
+        cchem.required = true;
+      } else {
+        hgroup.style.display = 'none';
+        cchem.required = false;
+        cchem.value = '';
+        lgroup.style.display = 'none';
+        linput.required = false;
+        linput.value = '';
+      }
+    });
+
+    cchem.addEventListener('change', function() {
+      if (this.value === 'Class 3 Flammable') {
+        lgroup.style.display = 'block';
+        linput.required = true;
+      } else {
+        lgroup.style.display = 'none';
+        linput.required = false;
+        linput.value = '';
+      }
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      err.style.display = 'none';
+      succ.style.display = 'none';
+
+      const sname = document.getElementById('shipper_name').value.trim();
+      const licVal = linput.value.trim();
+
+      if (!sname || !licVal || cclass.value !== 'Hazardous Materials' || cchem.value !== 'Class 3 Flammable') {
+        err.style.display = 'block';
+        return;
+      }
+      succ.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

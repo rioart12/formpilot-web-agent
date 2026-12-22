@@ -1,0 +1,35 @@
+{
+  "id": "SCN_024",
+  "name": "End-to-End Download Rename and Organize",
+  "category": "G_LONG_HORIZON",
+  "command": "Buka Chrome, cari paper Graph RAG, download PDF, rename menjadi graph-rag.pdf, lalu simpan ke Research.",
+  "input_mode": "text",
+  "preconditions": [
+    {
+      "type": "create_dir",
+      "path": "Research"
+    }
+  ],
+  "expected": {
+    "intent": "LONG_HORIZON_ARTIFACT",
+    "capability": "browser",
+    "subtasks_min": 4,
+    "subtasks_max": 6,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "delete_path",
+      "path": "Research"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

@@ -1,0 +1,33 @@
+{
+  "form_id": "F5_03",
+  "category": "F5",
+  "file_name": "f5_03_rental_fleet.html",
+  "title": "Commercial Vehicle Fleet Dispatch",
+  "task_instruction": "Reserve heavy truck fleet at Intermodal Freight Hub with CDL endorsement.",
+  "user_profile": {
+    "renter_name": "Bering Logistics",
+    "fleet_category": "HeavyTruck",
+    "depot_location": "FreightHub",
+    "cdl_license_number": "CDL-CLASS-A-7729"
+  },
+  "dependencies": [
+    {
+      "source": "fleet_category",
+      "condition_value": "HeavyTruck",
+      "effect": "CHANGES_OPTIONS",
+      "target": "depot_location"
+    },
+    {
+      "source": "fleet_category",
+      "condition_value": "HeavyTruck",
+      "effect": "REVEALS",
+      "target": "cdl_license_number"
+    },
+    {
+      "source": "fleet_category",
+      "condition_value": "HeavyTruck",
+      "effect": "REQUIRES",
+      "target": "cdl_license_number"
+    }
+  ]
+}

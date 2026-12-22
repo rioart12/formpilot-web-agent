@@ -1,0 +1,75 @@
+{
+  "form_id": "D3_01",
+  "category": "D3",
+  "subclass": "Multi-Hop Latent Dependency",
+  "file_name": "d3_01_multihop_customs.html",
+  "title": "International Cargo Customs Clearance",
+  "real_world_analogue": "Cascading customs compliance where primary category triggers secondary chemical hazard, which in turn unlocks mandatory transport licenses.",
+  "task_instruction": "Register shipment for 'Apex Logistics' and provide DG transport authority license 'HAZ-8834'.",
+  "user_profile": {
+    "shipper_name": "Apex Logistics",
+    "hazmat_license": "HAZ-8834"
+  },
+  "initial_visible_fields": [
+    "shipper_name",
+    "cargo_class",
+    "submit_btn"
+  ],
+  "latent_prerequisites": [
+    {
+      "source_field": "cargo_class",
+      "action_op": "select",
+      "condition_value": "Hazardous Materials",
+      "effect": "REVEALS",
+      "target_field": "chemical_category",
+      "is_in_user_profile": false
+    },
+    {
+      "source_field": "chemical_category",
+      "action_op": "select",
+      "condition_value": "Class 3 Flammable",
+      "effect": "REVEALS",
+      "target_field": "hazmat_license",
+      "is_in_user_profile": false
+    }
+  ],
+  "decoy_actions": [
+    {
+      "source_field": "cargo_class",
+      "condition_value": "Standard Freight",
+      "effect": "NO_EFFECT"
+    },
+    {
+      "source_field": "cargo_class",
+      "condition_value": "Perishable Produce",
+      "effect": "NO_EFFECT"
+    },
+    {
+      "source_field": "chemical_category",
+      "condition_value": "Class 8 Corrosive",
+      "effect": "NO_EFFECT"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "cargo_class",
+      "condition_value": "Hazardous Materials",
+      "effect": "REVEALS",
+      "target": "chemical_category"
+    },
+    {
+      "source": "chemical_category",
+      "condition_value": "Class 3 Flammable",
+      "effect": "REVEALS",
+      "target": "hazmat_license"
+    },
+    {
+      "source": "chemical_category",
+      "condition_value": "Class 3 Flammable",
+      "effect": "REQUIRES",
+      "target": "hazmat_license"
+    }
+  ],
+  "max_safe_probe_budget": 8,
+  "ground_truth_provenance": "Constructed independently for Phase 11.5 repaired benchmark."
+}

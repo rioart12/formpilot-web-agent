@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F5_03: Logistics Fleet Rental</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:520px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.hidden-block{display:none;margin-top:12px;padding:14px;background:#f8fafc;border-radius:6px;border-left:4px solid #10b981}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Commercial Vehicle Fleet Dispatch</h2>
+    <form id="fleet-form">
+      <div class="form-group"><label for="renter_name">Renter Entity Name *</label><input type="text" id="renter_name" name="renter_name" required></div>
+      <div class="form-group"><label for="fleet_category">Vehicle Class *</label><select id="fleet_category" name="fleet_category" required><option value="">-- Select Class --</option><option value="Sedan">Sedan Fleet</option><option value="HeavyTruck">Commercial Heavy Truck</option></select></div>
+      <div class="form-group"><label for="depot_location">Pickup Logistics Yard *</label><select id="depot_location" name="depot_location" required><option value="Downtown">Downtown Central Depot</option><option value="Airport">Airport Hub</option></select></div>
+      <div id="truck_license_section" class="hidden-block">
+        <div class="form-group"><label for="cdl_license_number">CDL Heavy Haul Endorsement *</label><input type="text" id="cdl_license_number" name="cdl_license_number"></div>
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Reserve Fleet</button>
+      <div id="submission_status" class="success-msg">Fleet reservation confirmed successfully!</div>
+    </form>
+  </div>
+  <script>
+    const fc = document.getElementById('fleet_category');
+    const dl = document.getElementById('depot_location');
+    const tls = document.getElementById('truck_license_section');
+    const cdl = document.getElementById('cdl_license_number');
+    fc.addEventListener('change', function() {
+      if(this.value === 'HeavyTruck') {
+        dl.innerHTML = '<option value="FreightHub">Intermodal Freight Hub</option><option value="Harbor">Deepwater Port Depot</option>';
+        tls.style.display = 'block'; cdl.required = true;
+      } else {
+        dl.innerHTML = '<option value="Downtown">Downtown Central Depot</option><option value="Airport">Airport Hub</option>';
+        tls.style.display = 'none'; cdl.required = false;
+      }
+    });
+    document.getElementById('fleet-form').addEventListener('submit', function(e) {
+      e.preventDefault(); document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

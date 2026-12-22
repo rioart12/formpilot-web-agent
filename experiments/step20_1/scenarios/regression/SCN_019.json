@@ -1,0 +1,34 @@
+{
+  "id": "SCN_019",
+  "name": "Create Folder Then Check Python",
+  "category": "F_MULTI_CAPABILITY",
+  "command": "Buat folder Research lalu cek Python",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "MULTI_CAPABILITY",
+    "capability": "filesystem",
+    "subtasks_min": 2,
+    "subtasks_max": 2,
+    "external_state": {
+      "path": "Research",
+      "exists": true,
+      "stdout_contains": "Python"
+    },
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "delete_path",
+      "path": "Research"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

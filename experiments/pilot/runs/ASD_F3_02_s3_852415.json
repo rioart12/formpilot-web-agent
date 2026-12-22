@@ -1,0 +1,353 @@
+{
+  "metrics": {
+    "run_id": "ASD_F3_02_s3_852415",
+    "agent_id": "ASD",
+    "form_id": "F3_02",
+    "category": "F3",
+    "random_seed": 3,
+    "task_success": true,
+    "dependency_precision": 0.3333333333333333,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.5,
+    "true_positives": 4,
+    "false_positives": 8,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 1,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "select",
+        "target": "license_type",
+        "value": "Enterprise"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0841
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F3_02_s3_852415",
+      "agent": "ASD",
+      "step": 0,
+      "observation_hash": "aee67eb6679d7ff0",
+      "action": {
+        "op": "select",
+        "target": "license_type",
+        "value": "Enterprise"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923853.290757,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'Enterprise'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.0841,
+      "inferred_effects": [
+        "REVEALS",
+        "REVEALS",
+        "DISABLES",
+        "REQUIRES",
+        "REQUIRES",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F3_02_s3_852415",
+      "agent": "ASD",
+      "step": 1,
+      "observation_hash": "1eb6cab0c8e03729",
+      "action": {
+        "op": "fill",
+        "target": "org_name",
+        "value": "Acme Corp"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923853.7545402,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for org_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "license_type"
+      ],
+      "remaining_goals": [
+        "org_name",
+        "sso_domain",
+        "saml_cert_url"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "org_name",
+          "value": "Acme Corp",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for org_name"
+        },
+        "goal_affected": "org_name",
+        "supporting_edges": [],
+        "current_context": {
+          "license_type": "Enterprise"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F3_02_s3_852415",
+      "agent": "ASD",
+      "step": 2,
+      "observation_hash": "53870819b56f8ce1",
+      "action": {
+        "op": "fill",
+        "target": "sso_domain",
+        "value": "sso.acme.com"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923854.312923,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for sso_domain",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "org_name",
+        "license_type"
+      ],
+      "remaining_goals": [
+        "sso_domain",
+        "saml_cert_url"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "sso_domain",
+          "value": "sso.acme.com",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for sso_domain"
+        },
+        "goal_affected": "sso_domain",
+        "supporting_edges": [],
+        "current_context": {
+          "org_name": "Acme Corp",
+          "license_type": "Enterprise"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F3_02_s3_852415",
+      "agent": "ASD",
+      "step": 3,
+      "observation_hash": "3a3392276b5f336b",
+      "action": {
+        "op": "fill",
+        "target": "saml_cert_url",
+        "value": "https://sso.acme.com/metadata.xml"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923854.8593266,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for saml_cert_url",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "org_name",
+        "license_type",
+        "sso_domain"
+      ],
+      "remaining_goals": [
+        "saml_cert_url"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "saml_cert_url",
+          "value": "https://sso.acme.com/metadata.xml",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for saml_cert_url"
+        },
+        "goal_affected": "saml_cert_url",
+        "supporting_edges": [],
+        "current_context": {
+          "org_name": "Acme Corp",
+          "license_type": "Enterprise",
+          "sso_domain": "sso.acme.com"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F3_02_s3_852415",
+      "agent": "ASD",
+      "step": 4,
+      "observation_hash": "f01984f02b80bca0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923855.4359205,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "org_name",
+        "license_type",
+        "sso_domain",
+        "saml_cert_url"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "org_name": "Acme Corp",
+          "license_type": "Enterprise",
+          "sso_domain": "sso.acme.com",
+          "saml_cert_url": "https://sso.acme.com/metadata.xml"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "REVEALS",
+      "target": "sso_domain",
+      "first_observed_step": 0
+    },
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "REVEALS",
+      "target": "saml_cert_url",
+      "first_observed_step": 0
+    },
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "DISABLES",
+      "target": "single_user_key",
+      "first_observed_step": 0
+    },
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "REQUIRES",
+      "target": "sso_domain",
+      "first_observed_step": 0
+    },
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "REQUIRES",
+      "target": "saml_cert_url",
+      "first_observed_step": 0
+    },
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "CHANGES_VALIDATION",
+      "target": "license_type",
+      "first_observed_step": 0
+    },
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "CHANGES_VALIDATION",
+      "target": "sso_domain",
+      "first_observed_step": 0
+    },
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "CHANGES_VALIDATION",
+      "target": "saml_cert_url",
+      "first_observed_step": 0
+    },
+    {
+      "source": "org_name",
+      "condition_value": "Acme Corp",
+      "effect": "CHANGES_VALIDATION",
+      "target": "org_name",
+      "first_observed_step": 1
+    },
+    {
+      "source": "sso_domain",
+      "condition_value": "sso.acme.com",
+      "effect": "CHANGES_VALIDATION",
+      "target": "sso_domain",
+      "first_observed_step": 2
+    },
+    {
+      "source": "saml_cert_url",
+      "condition_value": "https://sso.acme.com/metadata.xml",
+      "effect": "CHANGES_VALIDATION",
+      "target": "saml_cert_url",
+      "first_observed_step": 3
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 4
+    }
+  ]
+}

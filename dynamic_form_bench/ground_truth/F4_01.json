@@ -1,0 +1,34 @@
+{
+  "form_id": "F4_01",
+  "category": "F4",
+  "file_name": "f4_multihop_customs.html",
+  "title": "Customs Export Declaration (Multi-Hop Cascade)",
+  "task_instruction": "Register commercial non-EU declaration with broker ID and tariff category.",
+  "user_profile": {
+    "declaration_type": "Commercial",
+    "export_region": "Non-EU",
+    "customs_broker_id": "BROKER99",
+    "tariff_category": "GENERAL",
+    "shipping_mode": "STANDARD"
+  },
+  "dependencies": [
+    {
+      "source": "declaration_type",
+      "condition_value": "Commercial",
+      "effect": "REVEALS",
+      "target": "export_region"
+    },
+    {
+      "source": "export_region",
+      "condition_value": "Non-EU",
+      "effect": "REVEALS",
+      "target": "customs_broker_id"
+    },
+    {
+      "source": "export_region",
+      "condition_value": "Non-EU",
+      "effect": "REVEALS",
+      "target": "tariff_category"
+    }
+  ]
+}

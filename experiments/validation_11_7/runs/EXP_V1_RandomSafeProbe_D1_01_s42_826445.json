@@ -1,0 +1,351 @@
+{
+  "record": {
+    "trial_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+    "form_id": "D1_01",
+    "variant": "V1_RandomSafeProbe",
+    "seed": 42,
+    "timestamp": 1789957835.1431572,
+    "success": 0,
+    "completion_steps": 20,
+    "invalid_actions": 0,
+    "backtracking": 0,
+    "probe_count": 6,
+    "probe_cost": 6,
+    "discovered_edges": 0,
+    "confirmed_edges": 0,
+    "state_effect_precision": 0.0,
+    "state_effect_recall": 0.0,
+    "state_effect_f1": 0.0,
+    "restoration_success": 1.0,
+    "relevant_probe_count": 3,
+    "total_probe_candidates": 4,
+    "replanning_count": 0,
+    "final_error": "STEP_LIMIT",
+    "termination_reason": "STEP_LIMIT"
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent_name": "V1_RandomSafeProbe",
+      "form_id": "D1_01",
+      "task_id": "TASK_D1_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 0,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "select",
+        "target": "academic_track",
+        "value": "Industry"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789957827.5251403,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 1,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "select",
+        "target": "academic_track",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789957827.5265472,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 2,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789957828.346137,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 3,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789957828.34823,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 4,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789957829.1743503,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 5,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789957829.1764739,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 6,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "select",
+        "target": "academic_track",
+        "value": "Industry"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789957829.9952474,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 7,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "select",
+        "target": "academic_track",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789957829.9974098,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 8,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "select",
+        "target": "academic_track",
+        "value": "Undergraduate"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789957830.8216958,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 9,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "select",
+        "target": "academic_track",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789957830.8226979,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 10,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "fill",
+        "target": "institution",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789957831.6494346,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 11,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "fill",
+        "target": "institution",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789957831.6514385,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 12,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": "Dr. Robert Chen"
+      },
+      "action_type": "execution",
+      "timestamp": 1789957832.0716846,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 13,
+      "observation_hash": "ce6586891877067c",
+      "action": {
+        "op": "fill",
+        "target": "institution",
+        "value": "Stanford"
+      },
+      "action_type": "execution",
+      "timestamp": 1789957832.4912796,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 14,
+      "observation_hash": "51c394c60c2bdb6a",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789957832.9266236,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 15,
+      "observation_hash": "51c394c60c2bdb6a",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789957833.3488104,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 16,
+      "observation_hash": "51c394c60c2bdb6a",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789957833.788225,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 17,
+      "observation_hash": "51c394c60c2bdb6a",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789957834.2240372,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 18,
+      "observation_hash": "51c394c60c2bdb6a",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789957834.6760767,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D1_01_s42_826445",
+      "agent": "V1_RandomSafeProbe",
+      "step": 19,
+      "observation_hash": "51c394c60c2bdb6a",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789957835.1321166,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    }
+  ],
+  "discovered_edges": []
+}

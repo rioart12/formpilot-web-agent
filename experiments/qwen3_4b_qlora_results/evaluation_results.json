@@ -1,0 +1,13 @@
+{
+  "base_model_json_validity": 100.0,
+  "base_model_intent_accuracy": 0.0,
+  "base_model_overall_accuracy": 0.0,
+  "fine_tuned_json_validity": 100.0,
+  "fine_tuned_intent_accuracy": 100.0,
+  "fine_tuned_target_accuracy": 100.0,
+  "fine_tuned_overall_accuracy": 100.0,
+  "reality_check_intent_accuracy": 61.607142857142854,
+  "reality_check_overall_accuracy": 30.357142857142858,
+  "fresh_generalization_accuracy": 44.0,
+  "avg_inference_latency_ms": 9233.97
+}

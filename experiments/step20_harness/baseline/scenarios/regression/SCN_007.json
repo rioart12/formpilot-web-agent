@@ -1,0 +1,39 @@
+{
+  "id": "SCN_007",
+  "name": "Open File laporan.pdf",
+  "category": "B_FILESYSTEM",
+  "command": "Buka file laporan.pdf",
+  "input_mode": "text",
+  "preconditions": [
+    {
+      "type": "create_file",
+      "path": "laporan.pdf",
+      "content": "Konten Laporan PDF"
+    }
+  ],
+  "expected": {
+    "intent": "OPEN_FILE",
+    "capability": "filesystem",
+    "subtasks_min": 1,
+    "subtasks_max": 1,
+    "external_state": {
+      "path": "laporan.pdf",
+      "exists": true
+    },
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "delete_path",
+      "path": "laporan.pdf"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

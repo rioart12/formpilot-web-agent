@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enterprise Contractor Certification (D4)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; padding: 30px; }
+    .card { background: #fff; max-width: 540px; margin: 0 auto; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; color: #0f172a; font-size: 1.25rem; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 0.875rem; color: #334155; }
+    input[type="text"], select { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    .btn { background: #7c3aed; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+    .btn:hover { background: #6d28d9; }
+    .success-msg { display: none; margin-top: 16px; padding: 12px; background: #dcfce7; color: #166534; border-radius: 6px; font-weight: 500; }
+    .error-msg { display: none; margin-top: 16px; padding: 12px; background: #fee2e2; color: #991b1b; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Enterprise Contractor Certification</h2>
+    <form id="contractor-form">
+      <div class="form-group">
+        <label for="applicant_name">Contractor Lead Name *</label>
+        <input type="text" id="applicant_name" required>
+      </div>
+      <div class="form-group">
+        <label for="experience_years">Years of Industry Experience *</label>
+        <input type="text" id="experience_years" required>
+      </div>
+      <div class="form-group">
+        <label for="tier_mode">Contracting Tier Category</label>
+        <select id="tier_mode">
+          <option value="">-- Select Tier --</option>
+          <option value="Standard">Standard Commercial</option>
+          <option value="Enterprise Specialty">Enterprise Specialty</option>
+        </select>
+      </div>
+      <div class="form-group" id="cert_group" style="display: none;">
+        <label for="specialty_cert">Specialty Enterprise Certification ID *</label>
+        <input type="text" id="specialty_cert">
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Register Certification</button>
+      <div id="submission_status" class="success-msg">Contractor certification registered successfully!</div>
+      <div id="error_status" class="error-msg">Missing required specialty certification code.</div>
+    </form>
+  </div>
+  <script>
+    const tmode = document.getElementById('tier_mode');
+    const cgroup = document.getElementById('cert_group');
+    const cinput = document.getElementById('specialty_cert');
+    const form = document.getElementById('contractor-form');
+    const succ = document.getElementById('submission_status');
+    const err = document.getElementById('error_status');
+
+    tmode.addEventListener('change', function() {
+      if (this.value === 'Enterprise Specialty') {
+        cgroup.style.display = 'block';
+        cinput.required = true;
+      } else {
+        cgroup.style.display = 'none';
+        cinput.required = false;
+        cinput.value = '';
+      }
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      err.style.display = 'none';
+      succ.style.display = 'none';
+
+      const name = document.getElementById('applicant_name').value.trim();
+      const exp = document.getElementById('experience_years').value.trim();
+      const certVal = cinput.value.trim();
+
+      if (!name || !exp || !certVal || tmode.value !== 'Enterprise Specialty') {
+        err.style.display = 'block';
+        return;
+      }
+      succ.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

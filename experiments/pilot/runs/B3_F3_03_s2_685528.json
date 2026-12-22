@@ -1,0 +1,338 @@
+{
+  "metrics": {
+    "run_id": "B3_F3_03_s2_685528",
+    "agent_id": "B3",
+    "form_id": "F3_03",
+    "category": "F3",
+    "random_seed": 2,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 20,
+    "backtracking_count": 8,
+    "probe_cost": 16,
+    "completion_steps": 20,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "02d2132e689ac1c9",
+      "action": {
+        "op": "fill",
+        "target": "shipper_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923687.1065543,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "02d2132e689ac1c9",
+      "action": {
+        "op": "fill",
+        "target": "shipper_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923687.1065543,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 2,
+      "observation_hash": "02d2132e689ac1c9",
+      "action": {
+        "op": "fill",
+        "target": "shipper_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923688.239114,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "02d2132e689ac1c9",
+      "action": {
+        "op": "fill",
+        "target": "shipper_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923688.240124,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "02d2132e689ac1c9",
+      "action": {
+        "op": "fill",
+        "target": "shipper_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923689.4295778,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 5,
+      "observation_hash": "02d2132e689ac1c9",
+      "action": {
+        "op": "fill",
+        "target": "shipper_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923689.4295778,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 6,
+      "observation_hash": "02d2132e689ac1c9",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": "Yes"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923690.6436038,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 7,
+      "observation_hash": "5c9da6103301d556",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923690.6436038,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 8,
+      "observation_hash": "5c9da6103301d556",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": "No"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923691.778406,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 9,
+      "observation_hash": "5c9da6103301d556",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923691.7794073,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 10,
+      "observation_hash": "5c9da6103301d556",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": "Yes"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923692.9099965,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 11,
+      "observation_hash": "5c9da6103301d556",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923692.9099965,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 12,
+      "observation_hash": "5c9da6103301d556",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": "Yes"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923693.8861501,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 13,
+      "observation_hash": "5c9da6103301d556",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923693.8861501,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 14,
+      "observation_hash": "5c9da6103301d556",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": "No"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923694.7249222,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 15,
+      "observation_hash": "5c9da6103301d556",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923694.7249222,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 16,
+      "observation_hash": "5c9da6103301d556",
+      "action": {
+        "op": "fill",
+        "target": "shipper_name",
+        "value": "Ian Malcolm"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923695.252681,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 17,
+      "observation_hash": "31b5c189dc179dbb",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": "Yes"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923695.7037702,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 18,
+      "observation_hash": "5c14a15f27806cbf",
+      "action": {
+        "op": "fill",
+        "target": "un_dg_code",
+        "value": "UN-3481"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923696.2032723,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F3_03_s2_685528",
+      "agent": "B3",
+      "step": 19,
+      "observation_hash": "1b8ea13008671b04",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923696.7237413,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

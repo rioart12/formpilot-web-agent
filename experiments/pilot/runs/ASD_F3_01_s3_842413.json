@@ -1,0 +1,346 @@
+{
+  "metrics": {
+    "run_id": "ASD_F3_01_s3_842413",
+    "agent_id": "ASD",
+    "form_id": "F3_01",
+    "category": "F3",
+    "random_seed": 3,
+    "task_success": true,
+    "dependency_precision": 0.36363636363636365,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.5333333333333333,
+    "true_positives": 4,
+    "false_positives": 7,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 2,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "fill",
+        "target": "filer_name",
+        "value": "Helena Vance"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0841
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F3_01_s3_842413",
+      "agent": "ASD",
+      "step": 0,
+      "observation_hash": "9204074ac03e4685",
+      "action": {
+        "op": "fill",
+        "target": "filer_name",
+        "value": "Helena Vance"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923843.2616012,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.0841,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 1,
+      "probe": {
+        "op": "select",
+        "target": "residency_status",
+        "value": "Expatriate"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0768,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0649
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F3_01_s3_842413",
+      "agent": "ASD",
+      "step": 1,
+      "observation_hash": "f192af6bb914cf47",
+      "action": {
+        "op": "select",
+        "target": "residency_status",
+        "value": "Expatriate"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923843.7009237,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'Expatriate'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 1,
+      "score": 0.0649,
+      "inferred_effects": [
+        "REVEALS",
+        "REVEALS",
+        "REQUIRES",
+        "REQUIRES",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F3_01_s3_842413",
+      "agent": "ASD",
+      "step": 2,
+      "observation_hash": "696d79a0a7792cf3",
+      "action": {
+        "op": "fill",
+        "target": "foreign_tin",
+        "value": "DE-9948271"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923844.304643,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for foreign_tin",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "filer_name",
+        "residency_status"
+      ],
+      "remaining_goals": [
+        "foreign_tin",
+        "tax_treaty_country"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "foreign_tin",
+          "value": "DE-9948271",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for foreign_tin"
+        },
+        "goal_affected": "foreign_tin",
+        "supporting_edges": [],
+        "current_context": {
+          "filer_name": "Helena Vance",
+          "residency_status": "Expatriate"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F3_01_s3_842413",
+      "agent": "ASD",
+      "step": 3,
+      "observation_hash": "313275f3d87b8401",
+      "action": {
+        "op": "fill",
+        "target": "tax_treaty_country",
+        "value": "Germany"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923844.8773572,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for tax_treaty_country",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "filer_name",
+        "residency_status",
+        "foreign_tin"
+      ],
+      "remaining_goals": [
+        "tax_treaty_country"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "tax_treaty_country",
+          "value": "Germany",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for tax_treaty_country"
+        },
+        "goal_affected": "tax_treaty_country",
+        "supporting_edges": [],
+        "current_context": {
+          "filer_name": "Helena Vance",
+          "residency_status": "Expatriate",
+          "foreign_tin": "DE-9948271"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F3_01_s3_842413",
+      "agent": "ASD",
+      "step": 4,
+      "observation_hash": "df598d46568c20a9",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923845.5105252,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "filer_name",
+        "residency_status",
+        "foreign_tin",
+        "tax_treaty_country"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "filer_name": "Helena Vance",
+          "residency_status": "Expatriate",
+          "foreign_tin": "DE-9948271",
+          "tax_treaty_country": "Germany"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "filer_name",
+      "condition_value": "Helena Vance",
+      "effect": "CHANGES_VALIDATION",
+      "target": "filer_name",
+      "first_observed_step": 0
+    },
+    {
+      "source": "residency_status",
+      "condition_value": "Expatriate",
+      "effect": "REVEALS",
+      "target": "foreign_tin",
+      "first_observed_step": 1
+    },
+    {
+      "source": "residency_status",
+      "condition_value": "Expatriate",
+      "effect": "REVEALS",
+      "target": "tax_treaty_country",
+      "first_observed_step": 1
+    },
+    {
+      "source": "residency_status",
+      "condition_value": "Expatriate",
+      "effect": "REQUIRES",
+      "target": "foreign_tin",
+      "first_observed_step": 1
+    },
+    {
+      "source": "residency_status",
+      "condition_value": "Expatriate",
+      "effect": "REQUIRES",
+      "target": "tax_treaty_country",
+      "first_observed_step": 1
+    },
+    {
+      "source": "residency_status",
+      "condition_value": "Expatriate",
+      "effect": "CHANGES_VALIDATION",
+      "target": "residency_status",
+      "first_observed_step": 1
+    },
+    {
+      "source": "residency_status",
+      "condition_value": "Expatriate",
+      "effect": "CHANGES_VALIDATION",
+      "target": "foreign_tin",
+      "first_observed_step": 1
+    },
+    {
+      "source": "residency_status",
+      "condition_value": "Expatriate",
+      "effect": "CHANGES_VALIDATION",
+      "target": "tax_treaty_country",
+      "first_observed_step": 1
+    },
+    {
+      "source": "foreign_tin",
+      "condition_value": "DE-9948271",
+      "effect": "CHANGES_VALIDATION",
+      "target": "foreign_tin",
+      "first_observed_step": 2
+    },
+    {
+      "source": "tax_treaty_country",
+      "condition_value": "Germany",
+      "effect": "CHANGES_VALIDATION",
+      "target": "tax_treaty_country",
+      "first_observed_step": 3
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 4
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "quantization": "4-bit (NF4) + double quantization",
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "down_proj",
+    "gate_proj",
+    "k_proj",
+    "o_proj",
+    "q_proj",
+    "up_proj",
+    "v_proj"
+  ],
+  "learning_rate": 0.0002,
+  "train_epochs": 2,
+  "effective_batch_size": 16,
+  "visible_gpus": 1,
+  "compute_dtype": "torch.float16",
+  "max_length": 768,
+  "loss_masking": "assistant_only",
+  "decoding": "greedy",
+  "seed": 42,
+  "trainable_parameters": 33030144,
+  "total_parameters": 4055498240,
+  "trainable_percentage": 0.8144534171959104,
+  "protected_exact_input_leakage": 0
+}

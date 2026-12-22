@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FormPilot: Architecture & Empirical Benchmark Results</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body {
+      background-color: var(--color-canvas, #0d1117);
+      color: var(--color-fg-default, #c9d1d9);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 32px 48px;
+      box-sizing: border-box;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--color-border-muted, #30363d);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    .badge-row {
+      display: flex;
+      gap: 12px;
+    }
+    .badge {
+      background: rgba(46, 160, 67, 0.15);
+      border: 1px solid rgba(46, 160, 67, 0.4);
+      color: #3fb950;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      flex: 1;
+    }
+    .card {
+      background: var(--color-canvas-subtle, #161b22);
+      border: 1px solid var(--color-border-default, #30363d);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-fg-default, #c9d1d9);
+      margin-bottom: 18px;
+    }
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .bench-table th, .bench-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #21262d;
+    }
+    .bench-table th {
+      color: #8b949e;
+      font-weight: 600;
+      background: rgba(110, 118, 129, 0.05);
+    }
+    .pass-tag {
+      color: #3fb950;
+      font-weight: 700;
+    }
+    .fail-tag {
+      color: #f85149;
+      font-weight: 700;
+    }
+    .arch-pillar {
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: #090d13;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+    }
+    .pillar-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: #58a6ff;
+      margin-bottom: 4px;
+    }
+    .pillar-desc {
+      font-size: 13px;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+    .stats-footer {
+      display: flex;
+      justify-content: space-around;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+    .stat-num {
+      font-size: 26px;
+      font-weight: 700;
+      color: #58a6ff;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header class="summary-header">
+    <div>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 600;">FormPilot</h1>
+      <div style="font-size: 14px; color: #8b949e; margin-top: 4px;">
+        Production Architecture & Empirical Validation Summary
+      </div>
+    </div>
+    <div class="badge-row">
+      <span class="badge">182 / 182 Tests Passing</span>
+      <span class="badge" style="color: #58a6ff; border-color: rgba(31, 111, 235, 0.4); background: rgba(31, 111, 235, 0.15);">MCP 2025-11-25</span>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <div class="card">
+      <div class="card-title">DynamicFormBench Empirical Benchmark (150 Trials)</div>
+      <table class="bench-table">
+        <thead>
+          <tr>
+            <th>Scenario Archetype</th>
+            <th>FormPilot (ASD)</th>
+            <th>Standard Agent Baseline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>D1 Academic Scholarship (Single Trigger)</td>
+            <td class="pass-tag">100% (25/25)</td>
+            <td class="fail-tag">12% (3/25)</td>
+          </tr>
+          <tr>
+            <td>D2 Commercial Banking (Multi-Branch)</td>
+            <td class="pass-tag">100% (25/25)</td>
+            <td class="fail-tag">8% (2/25)</td>
+          </tr>
+          <tr>
+            <td>D3 Municipal Permit (Cascading Deps)</td>
+            <td class="pass-tag">100% (25/25)</td>
+            <td class="fail-tag">16% (4/25)</td>
+          </tr>
+          <tr>
+            <td>D4 Clinical Trial (Cross-Field Invariants)</td>
+            <td class="pass-tag">100% (25/25)</td>
+            <td class="fail-tag">12% (3/25)</td>
+          </tr>
+          <tr>
+            <td>D5 Conditional Loan (Dependent Thresholds)</td>
+            <td class="pass-tag">100% (25/25)</td>
+            <td class="fail-tag">8% (2/25)</td>
+          </tr>
+          <tr>
+            <td>D7 Heavy Freight (Decoy Attributes)</td>
+            <td class="pass-tag">100% (25/25)</td>
+            <td class="fail-tag">16% (4/25)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-size: 13px; color: #8b949e; margin-top: 14px; line-height: 1.4;">
+        Baseline agents fail when mandatory inputs are conditional. FormPilot actively probes latent state to discover triggers dynamically.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Core Technical Pillars</div>
+      
+      <div class="arch-pillar">
+        <div class="pillar-title">1. Active State-Effect Discovery (ASD)</div>
+        <div class="pillar-desc">
+          Safe atomic exploratory probing with baseline rollback, observing DOM state deltas to register empirical causal rules in a behavioral graph.
+        </div>
+      </div>
+
+      <div class="arch-pillar">
+        <div class="pillar-title">2. Canonical Model Context Protocol Server</div>
+        <div class="pillar-desc">
+          Official 2025-11-25 specification over Streamable HTTP. 12 canonical tools for inspection, probing, filling, validation, and confirmation.
+        </div>
+      </div>
+
+      <div class="arch-pillar">
+        <div class="pillar-title">3. Amazon Bedrock & Safety Governance</div>
+        <div class="pillar-desc">
+          Claude 3.5 Sonnet Converse API for semantic hypothesis generation with graceful deterministic fallback. Pre-submission review gate ensures human control.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="stats-footer">
+    <div style="text-align: center;">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Completion Rate on Dynamic Forms</div>
+    </div>
+    <div style="text-align: center;">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Canonical MCP Tools</div>
+    </div>
+    <div style="text-align: center;">
+      <div class="stat-num">25.96 ms</div>
+      <div class="stat-label">Streamable HTTP MCP Latency</div>
+    </div>
+    <div style="text-align: center;">
+      <div class="stat-num">182 / 182</div>
+      <div class="stat-label">Verified Automated Test Suite</div>
+    </div>
+  </footer>
+</body>
+</html>

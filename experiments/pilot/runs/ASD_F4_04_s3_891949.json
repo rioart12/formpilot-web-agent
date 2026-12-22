@@ -1,0 +1,429 @@
+{
+  "metrics": {
+    "run_id": "ASD_F4_04_s3_891949",
+    "agent_id": "ASD",
+    "form_id": "F4_04",
+    "category": "F4",
+    "random_seed": 3,
+    "task_success": true,
+    "dependency_precision": 0.2,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.33333333333333337,
+    "true_positives": 3,
+    "false_positives": 12,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 6,
+    "backtracking_count": 0,
+    "probe_cost": 3,
+    "completion_steps": 6,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "fill",
+        "target": "borrower_entity",
+        "value": "Apex Industrial Holdings LLC"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0841
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F4_04_s3_891949",
+      "agent": "ASD",
+      "step": 0,
+      "observation_hash": "08390cbd358682b1",
+      "action": {
+        "op": "fill",
+        "target": "borrower_entity",
+        "value": "Apex Industrial Holdings LLC"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923892.770256,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.0841,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 1,
+      "probe": {
+        "op": "select",
+        "target": "property_category",
+        "value": "Commercial"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0768,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0649
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F4_04_s3_891949",
+      "agent": "ASD",
+      "step": 1,
+      "observation_hash": "ea76b9c5c3641246",
+      "action": {
+        "op": "select",
+        "target": "property_category",
+        "value": "Commercial"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923893.2878103,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'Commercial'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 1,
+      "score": 0.0649,
+      "inferred_effects": [
+        "REVEALS",
+        "REQUIRES",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 2,
+      "probe": {
+        "op": "select",
+        "target": "zoning_classification",
+        "value": "Industrial"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.1536,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0457
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F4_04_s3_891949",
+      "agent": "ASD",
+      "step": 2,
+      "observation_hash": "fb6960f1a1669e96",
+      "action": {
+        "op": "select",
+        "target": "zoning_classification",
+        "value": "Industrial"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923893.7242367,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'Industrial'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 2,
+      "score": 0.0457,
+      "inferred_effects": [
+        "REVEALS",
+        "REVEALS",
+        "REQUIRES",
+        "REQUIRES",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F4_04_s3_891949",
+      "agent": "ASD",
+      "step": 3,
+      "observation_hash": "2253a5d3cc28aba3",
+      "action": {
+        "op": "fill",
+        "target": "environmental_audit_no",
+        "value": "EPA-PHASE1-9982"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923894.284243,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for environmental_audit_no",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "borrower_entity",
+        "property_category",
+        "zoning_classification"
+      ],
+      "remaining_goals": [
+        "environmental_audit_no",
+        "auditor_license"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "environmental_audit_no",
+          "value": "EPA-PHASE1-9982",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for environmental_audit_no"
+        },
+        "goal_affected": "environmental_audit_no",
+        "supporting_edges": [],
+        "current_context": {
+          "borrower_entity": "Apex Industrial Holdings LLC",
+          "property_category": "Commercial",
+          "zoning_classification": "Industrial"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F4_04_s3_891949",
+      "agent": "ASD",
+      "step": 4,
+      "observation_hash": "61d464710703e589",
+      "action": {
+        "op": "fill",
+        "target": "auditor_license",
+        "value": "AUD-4412"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923894.7402663,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for auditor_license",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "borrower_entity",
+        "property_category",
+        "zoning_classification",
+        "environmental_audit_no"
+      ],
+      "remaining_goals": [
+        "auditor_license"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "auditor_license",
+          "value": "AUD-4412",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for auditor_license"
+        },
+        "goal_affected": "auditor_license",
+        "supporting_edges": [],
+        "current_context": {
+          "borrower_entity": "Apex Industrial Holdings LLC",
+          "property_category": "Commercial",
+          "zoning_classification": "Industrial",
+          "environmental_audit_no": "EPA-PHASE1-9982"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F4_04_s3_891949",
+      "agent": "ASD",
+      "step": 5,
+      "observation_hash": "e872bb2e4fef85f4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923895.414469,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "borrower_entity",
+        "property_category",
+        "zoning_classification",
+        "environmental_audit_no",
+        "auditor_license"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "borrower_entity": "Apex Industrial Holdings LLC",
+          "property_category": "Commercial",
+          "zoning_classification": "Industrial",
+          "environmental_audit_no": "EPA-PHASE1-9982",
+          "auditor_license": "AUD-4412"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "borrower_entity",
+      "condition_value": "Apex Industrial Holdings LLC",
+      "effect": "CHANGES_VALIDATION",
+      "target": "borrower_entity",
+      "first_observed_step": 0
+    },
+    {
+      "source": "property_category",
+      "condition_value": "Commercial",
+      "effect": "REVEALS",
+      "target": "zoning_classification",
+      "first_observed_step": 1
+    },
+    {
+      "source": "property_category",
+      "condition_value": "Commercial",
+      "effect": "REQUIRES",
+      "target": "zoning_classification",
+      "first_observed_step": 1
+    },
+    {
+      "source": "property_category",
+      "condition_value": "Commercial",
+      "effect": "CHANGES_VALIDATION",
+      "target": "zoning_classification",
+      "first_observed_step": 1
+    },
+    {
+      "source": "property_category",
+      "condition_value": "Commercial",
+      "effect": "CHANGES_VALIDATION",
+      "target": "property_category",
+      "first_observed_step": 1
+    },
+    {
+      "source": "zoning_classification",
+      "condition_value": "Industrial",
+      "effect": "REVEALS",
+      "target": "auditor_license",
+      "first_observed_step": 2
+    },
+    {
+      "source": "zoning_classification",
+      "condition_value": "Industrial",
+      "effect": "REVEALS",
+      "target": "environmental_audit_no",
+      "first_observed_step": 2
+    },
+    {
+      "source": "zoning_classification",
+      "condition_value": "Industrial",
+      "effect": "REQUIRES",
+      "target": "auditor_license",
+      "first_observed_step": 2
+    },
+    {
+      "source": "zoning_classification",
+      "condition_value": "Industrial",
+      "effect": "REQUIRES",
+      "target": "environmental_audit_no",
+      "first_observed_step": 2
+    },
+    {
+      "source": "zoning_classification",
+      "condition_value": "Industrial",
+      "effect": "CHANGES_VALIDATION",
+      "target": "zoning_classification",
+      "first_observed_step": 2
+    },
+    {
+      "source": "zoning_classification",
+      "condition_value": "Industrial",
+      "effect": "CHANGES_VALIDATION",
+      "target": "auditor_license",
+      "first_observed_step": 2
+    },
+    {
+      "source": "zoning_classification",
+      "condition_value": "Industrial",
+      "effect": "CHANGES_VALIDATION",
+      "target": "environmental_audit_no",
+      "first_observed_step": 2
+    },
+    {
+      "source": "environmental_audit_no",
+      "condition_value": "EPA-PHASE1-9982",
+      "effect": "CHANGES_VALIDATION",
+      "target": "environmental_audit_no",
+      "first_observed_step": 3
+    },
+    {
+      "source": "auditor_license",
+      "condition_value": "AUD-4412",
+      "effect": "CHANGES_VALIDATION",
+      "target": "auditor_license",
+      "first_observed_step": 4
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 5
+    }
+  ]
+}

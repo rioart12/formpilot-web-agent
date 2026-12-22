@@ -1,0 +1,528 @@
+{
+  "metrics": {
+    "run_id": "VAL_V4_FullASD_D2_01_s42_336286",
+    "variant": "V4_FullASD",
+    "form_id": "D2_01",
+    "seed": 42,
+    "subclass": "Decoy Action",
+    "task_success": true,
+    "completion_steps": 9,
+    "invalid_action_rate": 0.0,
+    "backtracking": 0,
+    "state_effect_precision": 0.2857142857142857,
+    "state_effect_recall": 1.0,
+    "state_effect_f1": 0.4444444444444445,
+    "successful_discovery_rate": 1.0,
+    "probe_count": 4,
+    "unique_probes": 4,
+    "relevant_probe_rate": 0.25,
+    "redundant_probe_rate": 0.0,
+    "probe_cost": 4,
+    "restoration_success_rate": 1.0,
+    "state_divergence": 0,
+    "discovery_necessity": 1.0,
+    "graph_utilization": 11
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "VAL_V4_FullASD_D2_01_s42_336286",
+      "agent_name": "V4_FullASD",
+      "form_id": "D2_01",
+      "task_id": "TASK_D2_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0841
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V4_FullASD_D2_01_s42_336286",
+      "agent": "V4_FullASD",
+      "step": 0,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952337.6552422,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.0841,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 1,
+      "probe": {
+        "op": "fill",
+        "target": "transfer_amount",
+        "value": "75000"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.14,
+        "cost": 1.0,
+        "budget_penalty": 0.1083,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.012
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V4_FullASD_D2_01_s42_336286",
+      "agent": "V4_FullASD",
+      "step": 1,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "fill",
+        "target": "transfer_amount",
+        "value": "75000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952338.6882193,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 1,
+      "score": 0.012,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 2,
+      "probe": {
+        "op": "toggle",
+        "target": "notification_alert",
+        "value": "on"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.2,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.2167,
+        "redundancy_penalty": 0.0,
+        "total_score": -0.1101
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V4_FullASD_D2_01_s42_336286",
+      "agent": "V4_FullASD",
+      "step": 2,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "toggle",
+        "target": "notification_alert",
+        "value": "on"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952339.7465715,
+      "state_changed": false,
+      "rationale": "Deterministic checkbox toggle probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 2,
+      "score": -0.1101,
+      "inferred_effects": [],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 3,
+      "probe": {
+        "op": "select",
+        "target": "transfer_type",
+        "value": "Commercial Treasury"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.2,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.325,
+        "redundancy_penalty": 0.0,
+        "total_score": -0.1372
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V4_FullASD_D2_01_s42_336286",
+      "agent": "V4_FullASD",
+      "step": 3,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "select",
+        "target": "transfer_type",
+        "value": "Commercial Treasury"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952340.7179422,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'Commercial Treasury'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 3,
+      "score": -0.1372,
+      "inferred_effects": [
+        "REVEALS",
+        "REQUIRES",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V4_FullASD_D2_01_s42_336286",
+      "agent": "V4_FullASD",
+      "step": 4,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952341.2197852,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for account_holder",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "account_holder",
+        "transfer_amount",
+        "swift_routing"
+      ],
+      "blocked_goals": [
+        "swift_routing"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "account_holder",
+          "value": "Acme Global Inc",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for account_holder"
+        },
+        "goal_affected": "account_holder",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V4_FullASD_D2_01_s42_336286",
+      "agent": "V4_FullASD",
+      "step": 5,
+      "observation_hash": "6dad20bc0e485b5f",
+      "action": {
+        "op": "fill",
+        "target": "transfer_amount",
+        "value": "75000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952341.7221751,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for transfer_amount",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "account_holder"
+      ],
+      "remaining_goals": [
+        "transfer_amount",
+        "swift_routing"
+      ],
+      "blocked_goals": [
+        "swift_routing"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "transfer_amount",
+          "value": "75000",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for transfer_amount"
+        },
+        "goal_affected": "transfer_amount",
+        "supporting_edges": [],
+        "current_context": {
+          "account_holder": "Acme Global Inc"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V4_FullASD_D2_01_s42_336286",
+      "agent": "V4_FullASD",
+      "step": 6,
+      "observation_hash": "2f5f299d83dea5bc",
+      "action": {
+        "op": "select",
+        "target": "transfer_type",
+        "value": "Commercial Treasury"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952342.21468,
+      "state_changed": true,
+      "rationale": "Precondition to unlock blocked goal swift_routing",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "account_holder",
+        "transfer_amount"
+      ],
+      "remaining_goals": [
+        "swift_routing"
+      ],
+      "blocked_goals": [
+        "swift_routing"
+      ],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "transfer_type",
+          "value": "Commercial Treasury",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Precondition to unlock blocked goal swift_routing"
+        },
+        "goal_affected": "unlocks_swift_routing",
+        "supporting_edges": [
+          "0cad3515fca5bfe3",
+          "81ce4fdb80d20a36"
+        ],
+        "current_context": {
+          "account_holder": "Acme Global Inc",
+          "transfer_amount": "75000"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V4_FullASD_D2_01_s42_336286",
+      "agent": "V4_FullASD",
+      "step": 7,
+      "observation_hash": "e91df90a2dfef137",
+      "action": {
+        "op": "fill",
+        "target": "swift_routing",
+        "value": "CHASUS33"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952342.7105675,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for swift_routing",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "account_holder",
+        "transfer_amount"
+      ],
+      "remaining_goals": [
+        "swift_routing"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "swift_routing",
+          "value": "CHASUS33",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for swift_routing"
+        },
+        "goal_affected": "swift_routing",
+        "supporting_edges": [],
+        "current_context": {
+          "account_holder": "Acme Global Inc",
+          "transfer_amount": "75000",
+          "transfer_type": "Commercial Treasury"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V4_FullASD_D2_01_s42_336286",
+      "agent": "V4_FullASD",
+      "step": 8,
+      "observation_hash": "63f8951b32f4a7ee",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952343.2341754,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "account_holder",
+        "transfer_amount",
+        "swift_routing"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "account_holder": "Acme Global Inc",
+          "transfer_amount": "75000",
+          "transfer_type": "Commercial Treasury",
+          "swift_routing": "CHASUS33"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": 0,
+  "discovered_edges": [
+    {
+      "source": "account_holder",
+      "condition_value": "Acme Global Inc",
+      "effect": "CHANGES_VALIDATION",
+      "target": "account_holder"
+    },
+    {
+      "source": "transfer_amount",
+      "condition_value": "75000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "transfer_amount"
+    },
+    {
+      "source": "transfer_type",
+      "condition_value": "Commercial Treasury",
+      "effect": "REVEALS",
+      "target": "swift_routing"
+    },
+    {
+      "source": "transfer_type",
+      "condition_value": "Commercial Treasury",
+      "effect": "REQUIRES",
+      "target": "swift_routing"
+    },
+    {
+      "source": "transfer_type",
+      "condition_value": "Commercial Treasury",
+      "effect": "CHANGES_VALIDATION",
+      "target": "swift_routing"
+    },
+    {
+      "source": "transfer_amount",
+      "condition_value": "75000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "transfer_amount"
+    },
+    {
+      "source": "transfer_type",
+      "condition_value": "Commercial Treasury",
+      "effect": "REVEALS",
+      "target": "swift_routing"
+    },
+    {
+      "source": "transfer_type",
+      "condition_value": "Commercial Treasury",
+      "effect": "REQUIRES",
+      "target": "swift_routing"
+    },
+    {
+      "source": "transfer_type",
+      "condition_value": "Commercial Treasury",
+      "effect": "CHANGES_VALIDATION",
+      "target": "swift_routing"
+    },
+    {
+      "source": "swift_routing",
+      "condition_value": "CHASUS33",
+      "effect": "CHANGES_VALIDATION",
+      "target": "swift_routing"
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner"
+    }
+  ]
+}

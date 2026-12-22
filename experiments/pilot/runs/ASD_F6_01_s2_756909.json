@@ -1,0 +1,312 @@
+{
+  "metrics": {
+    "run_id": "ASD_F6_01_s2_756909",
+    "agent_id": "ASD",
+    "form_id": "F6_01",
+    "category": "F6",
+    "random_seed": 2,
+    "task_success": true,
+    "dependency_precision": 0.2857142857142857,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.4444444444444445,
+    "true_positives": 2,
+    "false_positives": 5,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "ASD_F6_01_s2_756909",
+      "agent": "ASD",
+      "step": 0,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "fill",
+        "target": "monthly_income",
+        "value": "1000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923758.0915864,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for monthly_income",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "monthly_income",
+        "loan_amount",
+        "loan_term_months",
+        "guarantor_name"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "monthly_income",
+          "value": "1000",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for monthly_income"
+        },
+        "goal_affected": "monthly_income",
+        "supporting_edges": [],
+        "current_context": {
+          "loan_term_months": "12"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F6_01_s2_756909",
+      "agent": "ASD",
+      "step": 1,
+      "observation_hash": "99438fc0492bf856",
+      "action": {
+        "op": "fill",
+        "target": "loan_amount",
+        "value": "10000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923759.100031,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for loan_amount",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "monthly_income"
+      ],
+      "remaining_goals": [
+        "loan_amount",
+        "loan_term_months",
+        "guarantor_name"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "loan_amount",
+          "value": "10000",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for loan_amount"
+        },
+        "goal_affected": "loan_amount",
+        "supporting_edges": [],
+        "current_context": {
+          "monthly_income": "1000",
+          "loan_term_months": "12"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F6_01_s2_756909",
+      "agent": "ASD",
+      "step": 2,
+      "observation_hash": "b6cfa5c0738ff453",
+      "action": {
+        "op": "fill",
+        "target": "guarantor_name",
+        "value": "Robert Smith"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923759.7001443,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for guarantor_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "monthly_income",
+        "loan_amount"
+      ],
+      "remaining_goals": [
+        "loan_term_months",
+        "guarantor_name"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "guarantor_name",
+          "value": "Robert Smith",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for guarantor_name"
+        },
+        "goal_affected": "guarantor_name",
+        "supporting_edges": [],
+        "current_context": {
+          "monthly_income": "1000",
+          "loan_amount": "10000",
+          "loan_term_months": "12"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F6_01_s2_756909",
+      "agent": "ASD",
+      "step": 3,
+      "observation_hash": "dc61a98e75a69cf5",
+      "action": {
+        "op": "select",
+        "target": "loan_term_months",
+        "value": "24"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923760.1367347,
+      "state_changed": false,
+      "rationale": "Directly satisfy goal for loan_term_months",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "monthly_income",
+        "loan_amount",
+        "guarantor_name"
+      ],
+      "remaining_goals": [
+        "loan_term_months"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "loan_term_months",
+          "value": "24",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for loan_term_months"
+        },
+        "goal_affected": "loan_term_months",
+        "supporting_edges": [],
+        "current_context": {
+          "monthly_income": "1000",
+          "loan_amount": "10000",
+          "loan_term_months": "12",
+          "guarantor_name": "Robert Smith"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F6_01_s2_756909",
+      "agent": "ASD",
+      "step": 4,
+      "observation_hash": "04293ff304590c94",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923760.734295,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "monthly_income",
+        "loan_amount",
+        "loan_term_months",
+        "guarantor_name"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "monthly_income": "1000",
+          "loan_amount": "10000",
+          "loan_term_months": "24",
+          "guarantor_name": "Robert Smith"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "monthly_income",
+      "condition_value": "1000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "monthly_income",
+      "first_observed_step": 0
+    },
+    {
+      "source": "loan_amount",
+      "condition_value": "10000",
+      "effect": "REQUIRES",
+      "target": "guarantor_name",
+      "first_observed_step": 1
+    },
+    {
+      "source": "loan_amount",
+      "condition_value": "10000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "guarantor_name",
+      "first_observed_step": 1
+    },
+    {
+      "source": "loan_amount",
+      "condition_value": "10000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "loan_amount",
+      "first_observed_step": 1
+    },
+    {
+      "source": "loan_amount",
+      "condition_value": "10000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 1
+    },
+    {
+      "source": "guarantor_name",
+      "condition_value": "Robert Smith",
+      "effect": "CHANGES_VALIDATION",
+      "target": "guarantor_name",
+      "first_observed_step": 2
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 4
+    }
+  ]
+}

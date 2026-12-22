@@ -1,0 +1,39 @@
+{
+  "count": 1806,
+  "intents": {
+    "OPEN": 1033,
+    "NAVIGATE": 77,
+    "SEARCH": 155,
+    "READ": 62,
+    "MOVE": 40,
+    "DELETE": 70,
+    "RUN": 90,
+    "DOWNLOAD": 95,
+    "COMPOUND_TASK": 26,
+    "COMPARE": 22,
+    "FIND": 23,
+    "COPY": 51,
+    "CREATE": 46,
+    "CHECK": 16
+  },
+  "languages": {
+    "id": 1648,
+    "en": 103,
+    "mixed": 55
+  },
+  "styles": {
+    "casual": 167,
+    "slang": 1493,
+    "formal": 146
+  },
+  "capabilities": {
+    "desktop_app": 865,
+    "browser": 183,
+    "filesystem": 498,
+    "terminal": 216,
+    "multi_capability": 16,
+    "unknown": 28
+  },
+  "avg_input_chars": 33.38,
+  "avg_output_chars": 292.88
+}

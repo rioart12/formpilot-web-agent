@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F3_01: Tax Residency Declaration</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:520px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.hidden-section{display:none;margin-top:12px;padding:16px;background:#f3f4f6;border-radius:6px;border-left:4px solid #6366f1}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Tax Residency Declaration</h2>
+    <form id="tax-form">
+      <div class="form-group"><label for="filer_name">Taxpayer Legal Name *</label><input type="text" id="filer_name" name="filer_name" required></div>
+      <div class="form-group"><label for="residency_status">Residency Classification *</label><select id="residency_status" name="residency_status" required><option value="">-- Select Status --</option><option value="Resident">Domestic Resident</option><option value="Expatriate">Expatriate / Non-Resident</option></select></div>
+      <div id="expat_section" class="hidden-section">
+        <div class="form-group"><label for="foreign_tin">Foreign Taxpayer ID (TIN) *</label><input type="text" id="foreign_tin" name="foreign_tin"></div>
+        <div class="form-group"><label for="tax_treaty_country">Treaty Domicile Jurisdiction *</label><input type="text" id="tax_treaty_country" name="tax_treaty_country"></div>
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Submit Tax Return</button>
+      <div id="submission_status" class="success-msg">Tax declaration submitted successfully!</div>
+    </form>
+  </div>
+  <script>
+    const rs = document.getElementById('residency_status');
+    const es = document.getElementById('expat_section');
+    const ft = document.getElementById('foreign_tin');
+    const tc = document.getElementById('tax_treaty_country');
+    rs.addEventListener('change', function() {
+      if(this.value === 'Expatriate') {
+        es.style.display = 'block'; ft.required = true; tc.required = true;
+      } else {
+        es.style.display = 'none'; ft.required = false; tc.required = false;
+      }
+    });
+    document.getElementById('tax-form').addEventListener('submit', function(e) {
+      e.preventDefault(); document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

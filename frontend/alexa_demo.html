@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FormPilot: Alexa+ Conversational Integration</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body {
+      background-color: var(--color-canvas, #0d1117);
+      color: var(--color-fg-default, #c9d1d9);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 32px 48px;
+      box-sizing: border-box;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .alexa-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--color-border-muted, #30363d);
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+    }
+    .alexa-title-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .alexa-badge {
+      background: rgba(31, 111, 235, 0.15);
+      border: 1px solid rgba(31, 111, 235, 0.4);
+      color: #58a6ff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      flex: 1;
+    }
+    .card {
+      background: var(--color-canvas-subtle, #161b22);
+      border: 1px solid var(--color-border-default, #30363d);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-fg-default, #c9d1d9);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chat-bubble {
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .bubble-user {
+      background: #1f6feb;
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 85%;
+    }
+    .bubble-alexa {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #e6edf3;
+      align-self: flex-start;
+      max-width: 90%;
+    }
+    .speaker-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+      opacity: 0.8;
+    }
+    .tool-trace {
+      background: #090d13;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-size: 13px;
+      color: #7ee787;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .trace-item {
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #21262d;
+    }
+    .trace-time {
+      color: #8b949e;
+      margin-right: 8px;
+    }
+    .trace-tool {
+      color: #58a6ff;
+      font-weight: 600;
+    }
+    .truth-callout {
+      margin-top: 24px;
+      padding: 12px 18px;
+      background: rgba(110, 118, 129, 0.1);
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #8b949e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header class="alexa-header">
+    <div class="alexa-title-group">
+      <h1 style="margin: 0; font-size: 24px; font-weight: 600;">FormPilot</h1>
+      <span class="alexa-badge">Conversational Interface (Alexa+ Compatible)</span>
+    </div>
+    <div style="font-size: 14px; color: #8b949e;">
+      MCP Transport: Streamable HTTP (2025-11-25) &bull; Latency: 25.96 ms
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <div class="card">
+      <div class="card-title">
+        <span>Voice Interaction Sequence</span>
+      </div>
+      <div style="display: flex; flex-direction: column; flex: 1; justify-content: center;">
+        <div class="chat-bubble bubble-user">
+          <div class="speaker-label">User Voice Request</div>
+          "Alexa, ask FormPilot to complete the scholarship grant application for Dr. Robert Chen at Stanford using grant code LAB-992."
+        </div>
+        <div class="chat-bubble bubble-alexa">
+          <div class="speaker-label">FormPilot via Alexa+</div>
+          "FormPilot inspected the grant application and discovered that selecting Postdoctoral Research reveals the required grant code input. All four fields have been verified. Would you like to confirm submission?"
+        </div>
+        <div class="chat-bubble bubble-user">
+          <div class="speaker-label">User Confirmation</div>
+          "Yes, submit the application."
+        </div>
+        <div class="chat-bubble bubble-alexa">
+          <div class="speaker-label">FormPilot via Alexa+</div>
+          "Application submitted successfully. Live confirmation banner received: Reference SCH-2026-8819."
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Underlying Model Context Protocol Execution</span>
+      </div>
+      <div class="tool-trace">
+        <div class="trace-item">
+          <span class="trace-time">00:01.04</span> <span class="trace-tool">alexa/dispatch_intent</span> &rarr; Target: /forms/d1_01_grant_scholarship.html
+        </div>
+        <div class="trace-item">
+          <span class="trace-time">00:01.42</span> <span class="trace-tool">inspect_form</span> &rarr; Extracted 3 inputs: applicant_name, institution, academic_track
+        </div>
+        <div class="trace-item">
+          <span class="trace-time">00:01.89</span> <span class="trace-tool">map_task_to_fields</span> &rarr; Unfulfilled goal detected: grant_code (LAB-992)
+        </div>
+        <div class="trace-item">
+          <span class="trace-time">00:02.15</span> <span class="trace-tool">execute_safe_probe</span> &rarr; academic_track = "Postdoctoral Research"
+        </div>
+        <div class="trace-item">
+          <span class="trace-time">00:02.48</span> <span class="trace-tool">observe_state_delta</span> &rarr; Verified mutation: #grant_code revealed (+1 input)
+        </div>
+        <div class="trace-item">
+          <span class="trace-time">00:02.80</span> <span class="trace-tool">fill_field</span> &times; 4 &rarr; Populated all inputs with DOM verification
+        </div>
+        <div class="trace-item">
+          <span class="trace-time">00:03.10</span> <span class="trace-tool">validate_form</span> &rarr; Zero constraint errors detected
+        </div>
+        <div class="trace-item">
+          <span class="trace-time">00:03.45</span> <span class="trace-tool">request_submission_confirmation</span> &rarr; Human approval granted
+        </div>
+        <div class="trace-item" style="border-bottom: none;">
+          <span class="trace-time">00:03.88</span> <span class="trace-tool">submit_form</span> &rarr; HTTP 200: Affirmative confirmation observed
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="truth-callout">
+    <span>Integration Status: Full MCP Protocol Conformance verified with official @modelcontextprotocol/sdk. Simulated Alexa+ conversational adapter active.</span>
+    <span style="color: #58a6ff; font-weight: 500;">12 Canonical MCP Tools Active</span>
+  </footer>
+</body>
+</html>

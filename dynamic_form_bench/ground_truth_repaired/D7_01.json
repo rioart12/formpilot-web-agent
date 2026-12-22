@@ -1,0 +1,53 @@
+{
+  "form_id": "D7_01",
+  "category": "D7",
+  "subclass": "Decoy-Heavy Latent Discovery",
+  "file_name": "d7_01_heavy_decoy_logistics.html",
+  "title": "Freight Consignment Manifest Registration",
+  "real_world_analogue": "Freight forwarding portal with multiple shipping classes where only heavy industrial out-of-gauge transport requires highway permits.",
+  "task_instruction": "Register consignment for 'Titan Heavy Haul' with bill of lading 'BOL-88401' and oversize permit 'PERMIT-OOG-99'.",
+  "user_profile": {
+    "client_name": "Titan Heavy Haul",
+    "booking_ref": "BOL-88401",
+    "oversize_permit": "PERMIT-OOG-99"
+  },
+  "initial_visible_fields": [
+    "client_name",
+    "booking_ref",
+    "freight_tier",
+    "submit_btn"
+  ],
+  "latent_prerequisites": [
+    {
+      "source_field": "freight_tier",
+      "action_op": "select",
+      "condition_value": "Heavy Industrial",
+      "effect": "REVEALS",
+      "target_field": "oversize_permit",
+      "is_in_user_profile": false
+    }
+  ],
+  "decoy_actions": [
+    { "source_field": "freight_tier", "condition_value": "Standard Ground", "effect": "NO_EFFECT" },
+    { "source_field": "freight_tier", "condition_value": "Priority Overnight", "effect": "NO_EFFECT" },
+    { "source_field": "freight_tier", "condition_value": "Perishable Cold", "effect": "NO_EFFECT" },
+    { "source_field": "freight_tier", "condition_value": "Bulk Dry Goods", "effect": "NO_EFFECT" },
+    { "source_field": "freight_tier", "condition_value": "Ocean Intermodal", "effect": "NO_EFFECT" }
+  ],
+  "dependencies": [
+    {
+      "source": "freight_tier",
+      "condition_value": "Heavy Industrial",
+      "effect": "REVEALS",
+      "target": "oversize_permit"
+    },
+    {
+      "source": "freight_tier",
+      "condition_value": "Heavy Industrial",
+      "effect": "REQUIRES",
+      "target": "oversize_permit"
+    }
+  ],
+  "max_safe_probe_budget": 10,
+  "ground_truth_provenance": "Constructed independently for Phase 11.5B mechanism-discriminative suite."
+}

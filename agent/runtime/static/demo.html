@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCA — Personal Cognitive Agent — Observable Operational Trace</title>
+  <style>
+/* ============================================================
+   DESIGN TOKENS (pca-tokens.css + refined dark technical palette)
+   Reason: power-user desktop engineering tool for extended use.
+   Semantic colors communicate capability & state only.
+============================================================ */
+:root {
+  --bg-0: #0f1011;
+  --bg-1: #131416;
+  --bg-2: #181a1d;
+  --bg-3: #1d2024;
+  --line-1: #24282d;
+  --line-2: #31363d;
+  --text-1: #f1f3f5;
+  --text-2: #a3a9b1;
+  --text-3: #6f7781;
+
+  /* Semantic execution colors */
+  --plan: #8b6bd9;
+  --browser: #4b8df8;
+  --filesystem: #d6a21e;
+  --desktop: #23a8e6;
+  --terminal: #28b77b;
+  --verify: #31c77a;
+  --warning: #ef9a2f;
+  --danger: #e55353;
+  --waiting: #555d67;
+
+  /* Legacy token aliases for reducer compatibility */
+  --bg-base: var(--bg-0);
+  --bg-surface: var(--bg-1);
+  --bg-raised: var(--bg-2);
+  --bg-elevated: var(--bg-3);
+  --border-dim: var(--line-1);
+  --border-def: var(--line-2);
+  --text-hi: var(--text-1);
+  --text-mid: var(--text-2);
+  --text-lo: var(--text-3);
+  --c-plan: var(--plan);
+  --c-browser: var(--browser);
+  --c-fs: var(--filesystem);
+  --c-desktop: var(--desktop);
+  --c-term: var(--terminal);
+  --c-ok: var(--verify);
+  --c-verif: #eab308;
+  --c-blocked: var(--warning);
+  --c-fail: var(--danger);
+  --c-wait: var(--waiting);
+  --c-voice: #a78bfa;
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+
+  --shadow-panel: 0 8px 30px rgba(0, 0, 0, 0.28);
+  --transition-fast: 120ms ease;
+  --transition: 180ms ease;
+}
+
+/* ============================================================
+   RESET & BASE STYLING
+============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--plan);
+  outline-offset: 2px;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-size: 13px;
+  background: var(--bg-0);
+  color: var(--text-1);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-1);
+  border-radius: var(--radius-xs);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--line-2);
+}
+
+/* ============================================================
+   APP SHELL
+============================================================ */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-0);
+}
+
+/* ============================================================
+   SIDEBAR (Collapsible: ~220px expanded, 56px collapsed)
+============================================================ */
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: var(--bg-1);
+  border-right: 1px solid var(--line-1);
+  display: flex;
+  flex-direction: column;
+  transition: width var(--transition), min-width var(--transition);
+  position: relative;
+  z-index: 20;
+  user-select: none;
+}
+
+.sidebar.collapsed {
+  width: 56px;
+  min-width: 56px;
+}
+
+.sidebar-header {
+  height: 48px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line-1);
+  gap: 8px;
+}
+
+.sidebar.collapsed .sidebar-header {
+  padding: 0 12px;
+  justify-content: center;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.brand-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-3);
+  border: 1px solid var(--line-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--plan);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  transition: opacity var(--transition);
+}
+.sidebar.collapsed .brand-text {
+  display: none;
+}
+
+.btn-sidebar-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.btn-sidebar-toggle:hover {
+  color: var(--text-1);
+  background: var(--bg-2);
+}
+.sidebar.collapsed .btn-sidebar-toggle {
+  display: none;
+}
+
+/* Nav Items */
+.sidebar-nav {
+  flex: 1;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-y: auto;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--text-1);
+  background: var(--bg-2);
+}
+
+.nav-link.active {
+  color: var(--text-1);
+  background: var(--bg-3);
+  border-color: var(--line-2);
+  font-weight: 600;
+}
+
+.nav-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.nav-link-txt {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sidebar.collapsed .nav-link-txt {
+  display: none;
+}
+
+.nav-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--bg-3);
+  border: 1px solid var(--line-1);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.sidebar.collapsed .nav-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  font-size: 0;
+  background: var(--plan);
+  border: none;
+}
+
+.sidebar.collapsed .nav-link {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding: 10px 8px;
+  border-top: 1px solid var(--line-1);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.status-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--text-3);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+.status-mini:hover {
+  background: var(--bg-2);
+  color: var(--text-2);
+}
+.sidebar.collapsed .status-mini {
+  justify-content: center;
+  padding: 8px 0;
+}
+.sidebar.collapsed .status-mini span:not(.dot) {
+  display: none;
+}
+
+/* ============================================================
+   MAIN CONTENT AREA
+============================================================ */
+.main-wrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-0);
+}
+
+/* Top App Bar */
+.top-bar {
+  height: 48px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line-1);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.btn-icon-collapse {
+  background: transparent;
+  border: 1px solid var(--line-1);
+  color: var(--text-2);
+  padding: 5px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.btn-icon-collapse:hover {
+  background: var(--bg-2);
+  color: var(--text-1);
+}
+.sidebar.collapsed + .main-wrapper .btn-icon-collapse {
+  display: flex;
+}
+
+.view-heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+.view-subheading {
+  font-size: 11px;
+  color: var(--text-3);
+  border-left: 1px solid var(--line-1);
+  padding-left: 10px;
+  white-space: nowrap;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.chip-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-2);
+  padding: 3px 8px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-xs);
+  background: var(--bg-2);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-ok { background: var(--verify); }
+.dot-warn { background: var(--warning); }
+.dot-danger { background: var(--danger); }
+.dot-dim { background: var(--text-3); }
+.dot-plan { background: var(--plan); }
+
+/* Center Views Container */
+.views-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.view-pane {
+  flex: 1;
+  min-width: 0;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.view-pane.active {
+  display: flex;
+}
+
+/* ============================================================
+   VIEW 1: HOME (COMMAND WORKSPACE + OBSERVATORY)
+============================================================ */
+.home-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+/* Command Composer */
+.composer-card {
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-panel);
+}
+
+.composer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.composer-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.composer-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-tool {
+  background: transparent;
+  border: 1px solid var(--line-1);
+  color: var(--text-2);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.btn-tool:hover {
+  background: var(--bg-2);
+  color: var(--text-1);
+  border-color: var(--line-2);
+}
+
+.composer-body {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.composer-input {
+  flex: 1;
+  min-height: 64px;
+  max-height: 160px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-1);
+  background: var(--bg-0);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  resize: none;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+.composer-input:focus {
+  border-color: var(--plan);
+}
+.composer-input::placeholder {
+  color: var(--text-3);
+}
+
+.composer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-primary {
+  background: var(--plan);
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: opacity var(--transition-fast);
+}
+.btn-primary:hover {
+  opacity: 0.9;
+}
+.btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-mic-ctrl {
+  background: var(--bg-2);
+  border: 1px solid var(--line-1);
+  color: var(--text-2);
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+.btn-mic-ctrl:hover {
+  color: var(--text-1);
+  background: var(--bg-3);
+}
+.btn-mic-ctrl.listening {
+  background: rgba(229, 83, 83, 0.12);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn-mic-ctrl.transcribing {
+  background: rgba(234, 179, 8, 0.12);
+  border-color: #eab308;
+  color: #eab308;
+}
+
+.btn-stop-ctrl {
+  background: rgba(229, 83, 83, 0.15);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-stop-ctrl:hover {
+  background: rgba(229, 83, 83, 0.25);
+}
+
+/* Voice Banner */
+.voice-indicator-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: rgba(139, 107, 217, 0.08);
+  border: 1px solid rgba(139, 107, 217, 0.25);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--text-1);
+}
+.voice-indicator-banner.active {
+  display: flex;
+}
+.voice-waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+}
+.waveform-bar {
+  width: 2px;
+  height: 6px;
+  background: var(--plan);
+  border-radius: 1px;
+}
+.voice-indicator-banner.listening .waveform-bar {
+  animation: wave 1s ease-in-out infinite alternate;
+}
+.voice-indicator-banner.listening .waveform-bar:nth-child(2) { animation-delay: 0.2s; }
+.voice-indicator-banner.listening .waveform-bar:nth-child(3) { animation-delay: 0.4s; }
+.voice-indicator-banner.listening .waveform-bar:nth-child(4) { animation-delay: 0.1s; }
+.voice-indicator-banner.listening .waveform-bar:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes wave {
+  0% { height: 4px; }
+  100% { height: 14px; }
+}
+
+/* Examples popup menu */
+.examples-menu {
+  display: none;
+  position: absolute;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  box-shadow: var(--shadow-panel);
+  z-index: 50;
+  width: 260px;
+}
+.examples-menu.open {
+  display: block;
+}
+.example-item {
+  padding: 6px 8px;
+  font-size: 11px;
+  color: var(--text-2);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.example-item:hover {
+  background: var(--bg-3);
+  color: var(--text-1);
+}
+
+/* ------------------------------------------------------------
+   IDLE STATE (When no task is actively executing)
+------------------------------------------------------------ */
+.idle-grid {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .idle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.idle-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.welcome-box {
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.welcome-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.welcome-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.welcome-tagline {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* Quick Action Launchers */
+.quick-launch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.quick-launch-card {
+  background: var(--bg-2);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all var(--transition-fast);
+}
+.quick-launch-card:hover {
+  background: var(--bg-3);
+  border-color: var(--line-2);
+  transform: translateY(-1px);
+}
+
+.ql-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.ql-desc {
+  font-size: 11px;
+  color: var(--text-3);
+  line-height: 1.35;
+}
+
+/* Recent Activity on Home */
+.recent-card {
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  gap: 12px;
+}
+.activity-row:hover {
+  background: var(--bg-3);
+  border-color: var(--line-2);
+}
+
+.act-main {
+  flex: 1;
+  min-width: 0;
+}
+.act-text {
+  font-size: 12px;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.act-meta {
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 1px;
+}
+
+.act-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+}
+.act-badge.completed { background: rgba(49, 199, 122, 0.15); color: var(--verify); }
+.act-badge.failed { background: rgba(229, 83, 83, 0.15); color: var(--danger); }
+.act-badge.running { background: rgba(75, 141, 248, 0.15); color: var(--browser); }
+
+/* System Context Widget */
+.system-context-card {
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.context-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-1);
+}
+.context-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ctx-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.ctx-val {
+  font-size: 12px;
+  color: var(--text-1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ctx-sub {
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+/* ------------------------------------------------------------
+   ACTIVE TASK EXECUTION OBSERVATORY
+------------------------------------------------------------ */
+.active-observatory {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+.active-observatory.active {
+  display: flex;
+}
+
+.task-banner {
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.task-info-block {
+  flex: 1;
+  min-width: 200px;
+}
+.task-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.task-current-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-top: 2px;
+}
+
+.task-metrics {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Human Handoff Banner */
+.handoff-banner {
+  display: none;
+  background: rgba(239, 154, 47, 0.1);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.handoff-banner.active {
+  display: flex;
+}
+.handoff-text h4 {
+  font-size: 12px;
+  color: var(--warning);
+  font-weight: 600;
+}
+.handoff-text p {
+  font-size: 11px;
+  color: var(--text-2);
+  margin-top: 2px;
+}
+.handoff-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Execution Map Canvas */
+.map-viewport {
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: auto;
+}
+
+.map-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-1);
+  padding: 2px 4px;
+  border-radius: var(--radius-xs);
+  z-index: 10;
+}
+
+.map-scale-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform var(--transition-fast);
+  transform-origin: top center;
+  width: 100%;
+}
+
+/* Phase Grouping for large tasks (50+ subtasks) */
+.phase-group {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+  margin: 6px 0;
+  overflow: hidden;
+}
+.phase-header {
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.phase-header:hover {
+  background: var(--bg-3);
+  color: var(--text-1);
+}
+.phase-content {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-0);
+  border-top: 1px solid var(--line-1);
+}
+.phase-group.collapsed .phase-content {
+  display: none;
+}
+
+/* Sequential and Branching Execution Nodes */
+.execution-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.node-connector {
+  width: 1px;
+  height: 18px;
+  background: var(--line-2);
+  flex-shrink: 0;
+}
+.node-connector.ok { background: var(--verify); }
+.node-connector.fail { background: var(--danger); }
+.node-connector.run { background: var(--browser); }
+
+.ex-block {
+  width: 250px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-1);
+  border-left: 3px solid var(--waiting);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+.ex-block:hover {
+  background: var(--bg-3);
+  border-color: var(--line-2);
+}
+.ex-block.selected {
+  border-color: var(--plan);
+  border-left-color: var(--plan);
+  background: var(--bg-3);
+}
+
+/* State-driven left borders */
+.ex-block[data-s="WAITING"],
+.ex-block[data-s="SKIPPED"]   { border-left-color: var(--waiting); }
+.ex-block[data-s="PLANNED"]   { border-left-color: var(--plan); }
+.ex-block[data-s="RUNNING"],
+.ex-block[data-s="OBSERVING"] { border-left-color: var(--browser); }
+.ex-block[data-s="VERIFYING"] { border-left-color: var(--c-verif); }
+.ex-block[data-s="RETRYING"]  { border-left-color: var(--c-verif); }
+.ex-block[data-s="RECOVERING"]{ border-left-color: var(--warning); }
+.ex-block[data-s="COMPLETED"] { border-left-color: var(--verify); }
+.ex-block[data-s="FAILED"],
+.ex-block[data-s="CANCELLED"] { border-left-color: var(--danger); }
+.ex-block[data-s="BLOCKED"]   { border-left-color: var(--warning); }
+
+/* Capability overrides */
+.ex-block[data-cap="browser"][data-s="RUNNING"] { border-left-color: var(--browser); }
+.ex-block[data-cap="filesystem"][data-s="RUNNING"] { border-left-color: var(--filesystem); }
+.ex-block[data-cap="desktop_app"][data-s="RUNNING"] { border-left-color: var(--desktop); }
+.ex-block[data-cap="terminal"][data-s="RUNNING"] { border-left-color: var(--terminal); }
+
+/* Subtle pulse for active node */
+@keyframes active-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+.ex-block[data-s="RUNNING"],
+.ex-block[data-s="VERIFYING"],
+.ex-block[data-s="RETRYING"],
+.ex-block[data-s="RECOVERING"] {
+  animation: active-pulse 2s ease-in-out infinite;
+}
+
+.eb-cap-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.eb-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eb-desc {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 10px;
+}
+.eb-status-text {
+  font-weight: 600;
+}
+.eb-dur {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   VIEW 2: TASKS HISTORY PAGE
+============================================================ */
+.tasks-content {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.table-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+.filter-tab {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
+}
+.filter-tab.active {
+  background: var(--bg-3);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.search-input {
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--text-1);
+  outline: none;
+  width: 220px;
+}
+.search-input:focus {
+  border-color: var(--plan);
+}
+
+.data-table-container {
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.data-table th {
+  background: var(--bg-2);
+  color: var(--text-3);
+  font-weight: 600;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-1);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.data-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-1);
+  color: var(--text-2);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr:hover td {
+  background: var(--bg-2);
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+/* ============================================================
+   VIEW 3: MEMORY PAGE (USER MODEL + EXPERIENCE ENGINE)
+============================================================ */
+.memory-content {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+.mem-card {
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mem-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mem-key {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.badge-status {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  letter-spacing: 0.05em;
+}
+.badge-status.CONFIRMED { background: rgba(49, 199, 122, 0.15); color: var(--verify); }
+.badge-status.OBSERVED  { background: rgba(75, 141, 248, 0.15); color: var(--browser); }
+.badge-status.INFERRED  { background: rgba(239, 154, 47, 0.15); color: var(--warning); }
+.badge-status.CANDIDATE { background: rgba(139, 107, 217, 0.15); color: var(--plan); }
+.badge-status.SUPERSEDED{ background: var(--bg-3); color: var(--text-3); }
+
+.mem-val {
+  font-size: 12px;
+  color: var(--text-2);
+  background: var(--bg-2);
+  padding: 6px 8px;
+  border-radius: var(--radius-xs);
+  font-family: ui-monospace, "Cascadia Code", monospace;
+  word-break: break-all;
+}
+
+.mem-evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+.mem-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   VIEW 4: APPS PAGE
+============================================================ */
+.apps-content {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.app-card {
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--desktop);
+}
+
+.app-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.app-exe {
+  font-size: 10px;
+  color: var(--text-3);
+  font-family: monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-caps {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   VIEW 5: FILES PAGE (AUTHORIZED ROOTS EXPLORER)
+============================================================ */
+.files-content {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.file-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.bc-item {
+  cursor: pointer;
+  color: var(--text-3);
+}
+.bc-item:hover {
+  color: var(--text-1);
+}
+.bc-item.current {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+/* ============================================================
+   RIGHT PANEL: LIVE CONTEXT & STEP INSPECTOR
+============================================================ */
+.right-panel {
+  width: 310px;
+  min-width: 310px;
+  background: var(--bg-1);
+  border-left: 1px solid var(--line-1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rp-header {
+  height: 48px;
+  border-bottom: 1px solid var(--line-1);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.rp-body {
+  flex: 1;
+  padding: 14px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rp-key {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-3);
+  letter-spacing: 0.05em;
+}
+
+.rp-val {
+  font-size: 12px;
+  color: var(--text-1);
+}
+.rp-val.mono {
+  font-family: monospace;
+}
+
+.evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.evidence-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-2);
+  background: var(--bg-2);
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  border-left: 2px solid var(--verify);
+}
+
+/* Future Computer Vision UI Prep */
+.vision-prep-box {
+  background: var(--bg-2);
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vp-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.vp-status {
+  color: var(--warning);
+}
+.vp-desc {
+  font-size: 11px;
+  color: var(--text-3);
+  line-height: 1.4;
+}
+
+/* In-flight Interventions */
+.intervention-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.btn-intervention {
+  flex: 1;
+  padding: 5px;
+  font-size: 11px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  color: var(--text-2);
+  cursor: pointer;
+  text-align: center;
+}
+.btn-intervention:hover {
+  background: var(--bg-3);
+  color: var(--text-1);
+}
+
+/* Modals */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open {
+  display: flex;
+}
+.modal-card {
+  width: 90%;
+  max-width: 540px;
+  background: var(--bg-1);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+}
+.modal-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-body {
+  padding: 16px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.modal-footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--line-1);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ============================================================
+       SIDEBAR
+  ============================================================ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-badge">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="brand-text">PCA</span>
+      </div>
+      <button class="btn-sidebar-toggle" id="btn-sidebar-toggle" title="Collapse sidebar (Ctrl+[)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-link active" data-view="home" id="nav-btn-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.8 12 3l9 7.8"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+        <span class="nav-link-txt">Home</span>
+      </a>
+
+      <a class="nav-link" data-view="tasks" id="nav-btn-tasks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg>
+        <span class="nav-link-txt">Tasks</span>
+        <span class="nav-badge" id="tasks-badge">0</span>
+      </a>
+
+      <a class="nav-link" data-view="memory" id="nav-btn-memory">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l3 3v10l-3 3H8l-3-3V7l3-3Z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+        <span class="nav-link-txt">Memory</span>
+      </a>
+
+      <a class="nav-link" data-view="apps" id="nav-btn-apps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+        <span class="nav-link-txt">Apps</span>
+      </a>
+
+      <a class="nav-link" data-view="files" id="nav-btn-files">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2h6.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9Z"/></svg>
+        <span class="nav-link-txt">Files</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-mini" id="btn-status-modal" title="Click for System Diagnostics">
+        <span class="dot dot-ok" id="status-mini-dot"></span>
+        <span id="status-mini-txt">Online · Ready</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       MAIN WRAPPER
+  ============================================================ -->
+  <div class="main-wrapper">
+
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="btn-icon-collapse" id="btn-icon-expand" title="Expand sidebar">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
+        <span class="view-heading" id="current-view-title">Personal Cognitive Agent</span>
+        <span class="view-subheading">Observable Operational Trace</span>
+      </div>
+
+      <div class="top-bar-right">
+        <div class="chip-status" id="topbar-status-chip">
+          <span class="dot dot-ok" id="health-dot"></span>
+          <span id="health-lbl">Online</span>
+        </div>
+        <div class="chip-status" id="badge-voice">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <span id="voice-chip-lbl">Voice Ready</span>
+        </div>
+        <div class="chip-status" id="badge-reflect" style="display: none; color: var(--plan);">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8l3 3v10l-3 3H8l-3-3V7l3-3Z"/></svg>
+          <span>Memory Updated</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Views Container -->
+    <div class="views-container">
+
+      <!-- ========================================================
+           VIEW 1: HOME
+      ======================================================== -->
+      <main class="view-pane active" id="view-home">
+        <div class="home-content">
+
+          <!-- Command Composer -->
+          <div class="composer-card">
+            <div class="composer-header">
+              <span class="composer-tag">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                Command
+              </span>
+              <div class="composer-tools">
+                <button class="btn-tool" id="btn-examples-trigger">Examples ▾</button>
+                <div class="examples-menu" id="examples-menu">
+                  <div class="example-item" data-cmd="Buka Chrome, cari paper tentang Graph RAG, download PDF, rename, lalu pindahkan ke folder Research.">1. Research Graph RAG Paper</div>
+                  <div class="example-item" data-cmd="Buka Calculator, hitung 1024 * 768, verifikasi hasilnya.">2. Desktop App (Calculator)</div>
+                  <div class="example-item" data-cmd="Periksa status branch git dan verifikasi clean workspace.">3. Terminal Git Check</div>
+                  <div class="example-item" data-cmd="Organisir file download PDF ke Documents/Research dan verifikasi keberadaannya.">4. Filesystem Organize</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="composer-body">
+              <textarea class="composer-input" id="cmd-ta" placeholder="Tell PCA what you want to accomplish... (Press Enter to execute, Shift+Enter for new line)"></textarea>
+              <div class="composer-actions">
+                <button class="btn-primary" id="btn-run">
+                  <span>Run</span>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </button>
+                <button class="btn-mic-ctrl" id="btn-mic" title="Push-to-talk voice input">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+                  <span>Mic</span>
+                </button>
+                <button class="btn-stop-ctrl" id="btn-stop">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                  <span>Stop</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Voice Activity Banner -->
+            <div class="voice-indicator-banner" id="voice-banner">
+              <span id="voice-status-text">Microphone listening...</span>
+              <div class="voice-waveform">
+                <span class="waveform-bar"></span>
+                <span class="waveform-bar"></span>
+                <span class="waveform-bar"></span>
+                <span class="waveform-bar"></span>
+                <span class="waveform-bar"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- IDLE STATE (Non-empty welcome & system context) -->
+          <div class="idle-grid" id="home-idle">
+            <div class="idle-left">
+              <div class="welcome-box">
+                <div class="welcome-title-row">
+                  <div>
+                    <h2 class="welcome-title">Ready to operate your computer.</h2>
+                    <p class="welcome-tagline">Natural language instructions are compiled into verified desktop actions.</p>
+                  </div>
+                </div>
+
+                <div class="quick-launch-grid">
+                  <div class="quick-launch-card" data-cmd="Buka Chrome, cari paper tentang Graph RAG, download PDF, rename, lalu pindahkan ke folder Research.">
+                    <div class="ql-head">
+                      <span style="color: var(--browser);">◉</span> Research
+                    </div>
+                    <div class="ql-desc">Search papers & download to folder</div>
+                  </div>
+
+                  <div class="quick-launch-card" data-cmd="Buka Calculator, hitung 1024 * 768, verifikasi hasilnya.">
+                    <div class="ql-head">
+                      <span style="color: var(--desktop);">◉</span> Desktop
+                    </div>
+                    <div class="ql-desc">Launch and verify Windows apps</div>
+                  </div>
+
+                  <div class="quick-launch-card" data-cmd="Organisir file download PDF ke Documents/Research dan verifikasi keberadaannya.">
+                    <div class="ql-head">
+                      <span style="color: var(--filesystem);">◉</span> Files
+                    </div>
+                    <div class="ql-desc">Traverse & organize authorized roots</div>
+                  </div>
+
+                  <div class="quick-launch-card" data-cmd="Periksa status branch git dan verifikasi clean workspace.">
+                    <div class="ql-head">
+                      <span style="color: var(--terminal);">◉</span> Terminal
+                    </div>
+                    <div class="ql-desc">Execute PowerShell commands safely</div>
+                  </div>
+
+                  <div class="quick-launch-card" id="ql-voice">
+                    <div class="ql-head">
+                      <span style="color: var(--plan);">◉</span> Voice
+                    </div>
+                    <div class="ql-desc">Push-to-talk cognitive voice control</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Activity Card -->
+              <div class="recent-card">
+                <div class="section-title-row">
+                  <span class="section-title">Recent Activity</span>
+                  <span style="font-size: 10px; color: var(--text-3);" id="recent-count-lbl">0 tasks</span>
+                </div>
+                <div class="activity-list" id="recent-activity-list">
+                  <div style="font-size: 11px; color: var(--text-3); padding: 8px;">No recent tasks recorded yet. Submit a command to begin.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- System Context Widget -->
+            <div class="system-context-card">
+              <span class="section-title">System Context</span>
+
+              <div class="context-item">
+                <span class="ctx-lbl">Browser Profiles</span>
+                <div class="ctx-val">
+                  <span id="ctx-browser-txt">Chrome & Edge Detected</span>
+                  <span class="dot dot-ok"></span>
+                </div>
+                <span class="ctx-sub" id="ctx-browser-profiles">Auto-discovering profiles...</span>
+              </div>
+
+              <div class="context-item">
+                <span class="ctx-lbl">Authorized Roots</span>
+                <div class="ctx-val">
+                  <span id="ctx-fs-roots">Desktop, Documents, Downloads</span>
+                  <span class="dot dot-ok"></span>
+                </div>
+                <span class="ctx-sub">Sandboxed & Protected System Dirs</span>
+              </div>
+
+              <div class="context-item">
+                <span class="ctx-lbl">Microphone & Voice Engine</span>
+                <div class="ctx-val">
+                  <span id="ctx-voice-engine">Edge TTS / Whisper STT</span>
+                  <span class="dot dot-ok"></span>
+                </div>
+                <span class="ctx-sub">Push-to-talk ready</span>
+              </div>
+
+              <div class="context-item">
+                <span class="ctx-lbl">LLM Interpreter</span>
+                <div class="ctx-val">
+                  <span id="ctx-llm-status">Hybrid Router (FastPath + LLM)</span>
+                  <span class="dot dot-ok"></span>
+                </div>
+                <span class="ctx-sub">Zero-delay deterministic execution</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVE TASK: EXECUTION OBSERVATORY -->
+          <div class="active-observatory" id="home-active">
+            <div class="task-banner">
+              <div class="task-info-block">
+                <span class="task-label">Current Objective</span>
+                <div class="task-current-text" id="task-title-display">—</div>
+              </div>
+              <div class="task-metrics">
+                <span class="chip-status" id="task-status-chip">
+                  <span class="dot dot-ok" id="task-status-dot"></span>
+                  <span id="task-status-lbl">RUNNING</span>
+                </span>
+                <span class="chip-status" id="task-progress-chip">0 / 0 steps</span>
+                <span class="chip-status" id="task-timer-chip">0.0s</span>
+              </div>
+              <div class="task-ctrl-row">
+                <button class="btn-tool" id="btn-focus-step">Focus Active</button>
+                <button class="btn-tool" id="btn-toggle-phases">Toggle Phases</button>
+              </div>
+            </div>
+
+            <!-- Human Handoff Banner (Shown when manual login/auth needed) -->
+            <div class="handoff-banner" id="handoff-banner">
+              <div class="handoff-text">
+                <h4>Browser Authentication Required</h4>
+                <p>Chrome window is open. Please complete authentication manually. PCA will automatically resume once the page is ready.</p>
+              </div>
+              <div class="handoff-actions">
+                <button class="btn-primary" style="background: var(--warning); color: #000;" id="btn-handoff-resume">Resume Detection</button>
+                <button class="btn-tool" id="btn-handoff-cancel">Cancel Task</button>
+              </div>
+            </div>
+
+            <!-- Execution Map Viewport -->
+            <div class="map-viewport" id="map-viewport">
+              <div class="map-toolbar">
+                <button class="btn-tool" id="btn-zoom-out">−</button>
+                <span style="font-size: 10px; color: var(--text-2); padding: 0 4px;" id="zoom-lbl">100%</span>
+                <button class="btn-tool" id="btn-zoom-in">+</button>
+                <button class="btn-tool" id="btn-zoom-reset">Reset</button>
+              </div>
+
+              <div class="map-scale-container" id="map-scale-container">
+                <div class="execution-flow" id="execution-flow-root">
+                  <!-- Execution nodes and connectors will be rendered here dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      <!-- ========================================================
+           VIEW 2: TASKS PAGE
+      ======================================================== -->
+      <main class="view-pane" id="view-tasks">
+        <div class="tasks-content">
+          <div class="table-filter-bar">
+            <div class="filter-tabs">
+              <div class="filter-tab active" data-filter="all">All Tasks</div>
+              <div class="filter-tab" data-filter="completed">Completed</div>
+              <div class="filter-tab" data-filter="failed">Failed / Blocked</div>
+            </div>
+            <input type="text" class="search-input" id="tasks-search" placeholder="Filter tasks by objective...">
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Task Objective</th>
+                  <th>Status</th>
+                  <th>Verified Steps</th>
+                  <th>Duration</th>
+                  <th>Started</th>
+                </tr>
+              </thead>
+              <tbody id="tasks-table-body">
+                <tr><td colspan="5" style="text-align: center; color: var(--text-3); padding: 20px;">Loading tasks history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- ========================================================
+           VIEW 3: MEMORY PAGE
+      ======================================================== -->
+      <main class="view-pane" id="view-memory">
+        <div class="memory-content">
+          <div class="table-filter-bar">
+            <div class="filter-tabs">
+              <div class="filter-tab active" data-mem-tab="user_model">User Model</div>
+              <div class="filter-tab" data-mem-tab="experiences">Experiences</div>
+            </div>
+            <button class="btn-tool" id="btn-refresh-memory">Refresh Memory</button>
+          </div>
+
+          <div class="memory-grid" id="memory-grid">
+            <!-- Memory cards rendered dynamically -->
+          </div>
+        </div>
+      </main>
+
+      <!-- ========================================================
+           VIEW 4: APPS PAGE
+      ======================================================== -->
+      <main class="view-pane" id="view-apps">
+        <div class="apps-content">
+          <div class="table-filter-bar">
+            <span class="section-title">Detected Windows Applications</span>
+            <input type="text" class="search-input" id="apps-search" placeholder="Search application or alias...">
+          </div>
+
+          <div class="apps-grid" id="apps-grid">
+            <!-- App cards rendered dynamically -->
+          </div>
+        </div>
+      </main>
+
+      <!-- ========================================================
+           VIEW 5: FILES PAGE
+      ======================================================== -->
+      <main class="view-pane" id="view-files">
+        <div class="files-content">
+          <div class="file-toolbar">
+            <div class="breadcrumbs" id="files-breadcrumbs">
+              <span class="bc-item current">Authorized Roots</span>
+            </div>
+            <button class="btn-tool" id="btn-refresh-files">Refresh</button>
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>Size</th>
+                  <th>Last Modified</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="files-table-body">
+                <tr><td colspan="5" style="text-align: center; color: var(--text-3); padding: 20px;">Loading authorized roots...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+    </div><!-- .views-container -->
+
+  </div><!-- .main-wrapper -->
+
+  <!-- ============================================================
+       RIGHT PANEL: LIVE CONTEXT & STEP INSPECTOR
+  ============================================================ -->
+  <aside class="right-panel">
+    <div class="rp-header">
+      <span id="rp-title">Live Context</span>
+    </div>
+
+    <div class="rp-body" id="rp-body">
+      <!-- Default Live Context when no node is selected -->
+      <div id="rp-live-context">
+        <div class="rp-section">
+          <span class="rp-key">Agent State</span>
+          <div class="rp-val" id="rp-agent-state">Idle · Ready for commands</div>
+        </div>
+
+        <div class="rp-section">
+          <span class="rp-key">Discovered Profiles</span>
+          <div class="rp-val" id="rp-profile-list">Detecting browser profiles...</div>
+        </div>
+
+        <div class="rp-section">
+          <span class="rp-key">Sandbox Safety</span>
+          <div class="rp-val" style="color: var(--verify);">Protected System Folders Active</div>
+        </div>
+
+        <div class="rp-section">
+          <div class="vision-prep-box">
+            <div class="vp-title">
+              <span>Computer Vision</span>
+              <span class="vp-status">Not enabled</span>
+            </div>
+            <div class="vp-desc">Computer-use vision capability is inactive in this build. External verification relies strictly on OS processes, window handles, filesystem artifacts, and browser DOM state.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step Detail View when a node is selected -->
+      <div id="rp-step-detail" style="display: none;">
+        <div class="rp-section">
+          <span class="rp-key">Action Title</span>
+          <div class="rp-val" style="font-weight: 600;" id="rp-step-title">—</div>
+        </div>
+
+        <div class="rp-section">
+          <span class="rp-key">Capability & Status</span>
+          <div style="display: flex; gap: 6px; align-items: center; margin-top: 2px;">
+            <span class="chip-status" id="rp-step-cap">Unknown</span>
+            <span class="chip-status" id="rp-step-status">WAITING</span>
+          </div>
+        </div>
+
+        <div class="rp-section">
+          <span class="rp-key">Description / Target</span>
+          <div class="rp-val" id="rp-step-desc">—</div>
+        </div>
+
+        <div class="rp-section" id="rp-section-verif" style="display: none;">
+          <span class="rp-key">Verification Result</span>
+          <div class="rp-val" id="rp-step-verif-msg" style="color: var(--verify);">—</div>
+          <div class="evidence-list" id="rp-step-evidence" style="margin-top: 4px;"></div>
+        </div>
+
+        <div class="rp-section" id="rp-section-error" style="display: none;">
+          <span class="rp-key" style="color: var(--danger);">Error Information</span>
+          <div class="rp-val" style="color: var(--danger);" id="rp-step-error-msg">—</div>
+        </div>
+
+        <!-- Intervention controls for pending steps -->
+        <div class="rp-section" id="rp-section-interventions" style="display: none;">
+          <span class="rp-key">In-Flight Interventions</span>
+          <div class="intervention-actions">
+            <button class="btn-intervention" id="btn-intervene-skip">Skip Step</button>
+            <button class="btn-intervention" id="btn-intervene-pause">Pause Task</button>
+          </div>
+        </div>
+
+        <!-- Clarification / Confirmation Block -->
+        <div class="rp-section" id="rp-section-user-action" style="display: none;">
+          <span class="rp-key" style="color: var(--warning);" id="rp-user-action-title">User Input Required</span>
+          <div class="rp-val" id="rp-user-action-desc" style="margin-bottom: 6px;">Please confirm this action.</div>
+          <div id="rp-user-action-controls" style="display: flex; gap: 6px;"></div>
+        </div>
+
+        <div class="rp-section" style="margin-top: 8px;">
+          <button class="btn-tool" style="width: 100%;" id="btn-deselect-step">Close Detail</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+</div><!-- .app-shell -->
+
+<!-- File Preview Modal -->
+<div class="modal-overlay" id="file-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span style="font-weight: 600; font-size: 13px;" id="file-modal-title">File Preview</span>
+      <button class="btn-tool" id="btn-close-file-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <pre style="font-family: monospace; font-size: 11px; white-space: pre-wrap; word-break: break-all;" id="file-modal-content"></pre>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-tool" id="btn-reveal-in-explorer">Reveal in Explorer</button>
+      <button class="btn-primary" id="btn-dismiss-file-modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Diagnostics Modal -->
+<div class="modal-overlay" id="diag-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span style="font-weight: 600; font-size: 13px;">PCA Runtime Diagnostics</span>
+      <button class="btn-tool" id="btn-close-diag-modal">✕</button>
+    </div>
+    <div class="modal-body" id="diag-modal-body">
+      Loading diagnostics...
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" id="btn-dismiss-diag-modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   PCA OBSERVATORY STATE & REAL-TIME EVENT STREAMING
+   Strictly event-driven, zero simulated states.
+============================================================ */
+
+const $ = id => document.getElementById(id);
+
+// Application State
+const AppState = {
+  activeView: 'home',
+  taskId: null,
+  taskStatus: null,
+  steps: [],
+  selectedStepId: null,
+  recentTasks: [],
+  discoveredApps: [],
+  currentFilesPath: '',
+  zoomLevel: 100,
+  phasesCollapsed: false,
+  voiceState: 'idle',
+  ws: null,
+  pollTimer: null,
+  startTime: null,
+  timerInterval: null,
+};
+
+// Capability Display Configuration
+const CAP_CONFIG = {
+  browser:     { label: 'Browser',     color: 'var(--browser)' },
+  filesystem:  { label: 'Filesystem',  color: 'var(--filesystem)' },
+  desktop_app: { label: 'Desktop App', color: 'var(--desktop)' },
+  terminal:    { label: 'Terminal',    color: 'var(--terminal)' },
+  voice:       { label: 'Voice',       color: 'var(--c-voice)' },
+  understand:  { label: 'Understand',  color: 'var(--plan)' },
+  plan:        { label: 'Plan',        color: 'var(--plan)' },
+  verify:      { label: 'Verify',      color: 'var(--verify)' },
+  unknown:     { label: 'Action',      color: 'var(--text-3)' }
+};
+
+// Status normalizer (matches Step 21 reducer contract)
+function toNodeStatus(raw) {
+  const MAP = {
+    PENDING: 'WAITING', CREATED: 'WAITING', WAITING: 'WAITING',
+    PLANNED: 'PLANNED',
+    RUNNING: 'RUNNING', IN_PROGRESS: 'RUNNING', EXECUTING: 'RUNNING',
+    UNDERSTANDING: 'RUNNING', PLANNING: 'RUNNING', OBSERVING: 'OBSERVING',
+    VERIFYING: 'VERIFYING',
+    RETRYING: 'RETRYING',
+    RECOVERING: 'RECOVERING',
+    COMPLETED: 'COMPLETED', VERIFIED: 'COMPLETED',
+    FAILED: 'FAILED',
+    BLOCKED: 'BLOCKED', AWAITING_USER: 'BLOCKED',
+    SKIPPED: 'SKIPPED',
+    CANCELLED: 'CANCELLED', STOPPED: 'CANCELLED',
+  };
+  return MAP[raw] || 'WAITING';
+}
+
+function connCls(status) {
+  if (status === 'COMPLETED' || status === 'VERIFIED') return 'ok';
+  if (status === 'FAILED' || status === 'CANCELLED') return 'fail';
+  if (['RUNNING', 'OBSERVING', 'VERIFYING', 'RETRYING', 'RECOVERING'].includes(status)) return 'run';
+  return '';
+}
+
+// ------------------------------------------------------------
+// VIEW NAVIGATION
+// ------------------------------------------------------------
+function initNavigation() {
+  const links = document.querySelectorAll('.nav-link');
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      const view = link.dataset.view;
+      switchView(view);
+    });
+  });
+
+  // Sidebar toggle
+  $('btn-sidebar-toggle').addEventListener('click', toggleSidebar);
+  $('btn-icon-expand').addEventListener('click', toggleSidebar);
+
+  // Examples menu trigger
+  const exTrigger = $('btn-examples-trigger');
+  const exMenu = $('examples-menu');
+  exTrigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    exMenu.classList.toggle('open');
+  });
+  document.addEventListener('click', () => exMenu.classList.remove('open'));
+
+  document.querySelectorAll('.example-item').forEach(item => {
+    item.addEventListener('click', () => {
+      $('cmd-ta').value = item.dataset.cmd;
+      exMenu.classList.remove('open');
+      $('cmd-ta').focus();
+    });
+  });
+
+  // Quick launch cards
+  document.querySelectorAll('.quick-launch-card').forEach(card => {
+    if (card.dataset.cmd) {
+      card.addEventListener('click', () => {
+        $('cmd-ta').value = card.dataset.cmd;
+        executeTask();
+      });
+    }
+  });
+
+  $('ql-voice').addEventListener('click', () => {
+    handleMic();
+  });
+}
+
+function toggleSidebar() {
+  $('sidebar').classList.toggle('collapsed');
+}
+
+function switchView(viewName) {
+  AppState.activeView = viewName;
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.toggle('active', l.dataset.view === viewName);
+  });
+  document.querySelectorAll('.view-pane').forEach(p => {
+    p.classList.toggle('active', p.id === `view-${viewName}`);
+  });
+
+  const titles = {
+    home: 'Personal Cognitive Agent',
+    tasks: 'Task Execution History',
+    memory: 'Structured Cognitive Memory',
+    apps: 'Detected Desktop Applications',
+    files: 'Authorized Filesystem Explorer'
+  };
+  $('current-view-title').textContent = titles[viewName] || 'PCA';
+
+  // Lazy load data for selected view
+  if (viewName === 'tasks') loadTasksHistory();
+  if (viewName === 'memory') loadMemoryView();
+  if (viewName === 'apps') loadAppsView();
+  if (viewName === 'files') loadFilesView();
+}
+
+// ------------------------------------------------------------
+// WEBSOCKET & BRAIN EVENT REDUCER
+// ------------------------------------------------------------
+function connectWS() {
+  if (AppState.ws) {
+    try { AppState.ws.close(); } catch (_) {}
+  }
+  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const ws = new WebSocket(`${proto}//${location.host}/ws/agent`);
+  AppState.ws = ws;
+
+  let pingInterval;
+  ws.onopen = () => {
+    pingInterval = setInterval(() => {
+      if (ws.readyState === 1) ws.send('ping');
+    }, 20000);
+  };
+
+  ws.onmessage = ev => {
+    try {
+      const data = JSON.parse(ev.data);
+      onBrainEvent(data);
+    } catch (_) {}
+  };
+
+  ws.onclose = () => {
+    clearInterval(pingInterval);
+    setTimeout(connectWS, 3000);
+  };
+}
+
+function upsert(partial) {
+  const idx = AppState.steps.findIndex(s => s.id === partial.id);
+  if (idx === -1) {
+    AppState.steps.push({
+      id: partial.id,
+      parent_id: partial.parent_id ?? null,
+      order: partial.order ?? 99,
+      capability: partial.capability || 'unknown',
+      title: partial.title || 'Action',
+      description: partial.description || '',
+      status: partial.status || 'WAITING',
+      duration_ms: partial.duration_ms ?? null,
+      verification: partial.verification ?? null,
+      error: partial.error ?? null,
+      clarify: partial.clarify ?? null,
+      confirm: partial.confirm ?? null,
+    });
+  } else {
+    const cur = AppState.steps[idx];
+    AppState.steps[idx] = {
+      ...cur,
+      ...partial,
+      status: partial.status ? partial.status : cur.status,
+      verification: partial.verification !== undefined ? partial.verification : cur.verification,
+      error: partial.error !== undefined ? partial.error : cur.error,
+    };
+  }
+}
+
+function onBrainEvent(e) {
+  const t = e.type;
+  const d = e.data || {};
+
+  if (e.task_id && AppState.taskId && e.task_id !== AppState.taskId && t !== 'TASK_CREATED') {
+    return;
+  }
+
+  switch (t) {
+    case 'TASK_CREATED':
+      AppState.taskId = e.task_id;
+      AppState.taskStatus = 'RUNNING';
+      AppState.steps = [];
+      AppState.selectedStepId = null;
+      AppState.startTime = Date.now();
+      startTimer();
+      setHomeViewActive(true);
+      $('task-title-display').textContent = d.user_input || $('cmd-ta').value || 'Task in progress';
+      upsert({ id: 'sys-understand', order: 0, capability: 'understand', title: 'Understand', description: 'Parsing user intent and context', status: 'RUNNING' });
+      renderExecutionMap();
+      updateTaskMetrics();
+      break;
+
+    case 'TASK_UNDERSTOOD':
+      upsert({ id: 'sys-understand', status: 'COMPLETED', description: 'Intent parsed' });
+      upsert({ id: 'sys-plan', order: 1, capability: 'plan', title: 'Plan', description: 'Synthesizing executable plan', status: 'RUNNING' });
+      renderExecutionMap();
+      updateTaskMetrics();
+      break;
+
+    case 'PLAN_CREATED':
+      upsert({ id: 'sys-plan', status: 'COMPLETED', description: `${(d.subgoals || []).length} steps generated` });
+      if (d.subgoals) {
+        d.subgoals.forEach((sg, i) => {
+          upsert({
+            id: sg.id || `sg-${i}`,
+            order: 10 + i,
+            capability: sg.capability || 'unknown',
+            title: capTitle(sg.capability, sg.action),
+            description: sg.description || '',
+            status: 'PLANNED'
+          });
+        });
+      }
+      renderExecutionMap();
+      updateTaskMetrics();
+      break;
+
+    case 'SUBGOAL_STARTED':
+    case 'ACTION_STARTED':
+      if (d.subgoal_id) {
+        upsert({
+          id: d.subgoal_id,
+          status: 'RUNNING',
+          capability: d.capability || undefined,
+          title: d.action ? capTitle(d.capability, d.action) : undefined,
+        });
+        renderExecutionMap();
+        updateTaskMetrics();
+        if (AppState.selectedStepId === d.subgoal_id) renderStepDetail(d.subgoal_id);
+      }
+      break;
+
+    case 'ACTION_COMPLETED':
+      if (d.subgoal_id) {
+        upsert({ id: d.subgoal_id, status: 'OBSERVING', duration_ms: d.duration_ms || null });
+        renderExecutionMap();
+        updateTaskMetrics();
+      }
+      break;
+
+    case 'VERIFICATION_STARTED':
+      if (d.subgoal_id) {
+        upsert({ id: d.subgoal_id, status: 'VERIFYING' });
+        renderExecutionMap();
+        updateTaskMetrics();
+      }
+      break;
+
+    case 'VERIFICATION_COMPLETED':
+      if (d.subgoal_id) {
+        const vst = (d.verified || d.status === 'VERIFIED') ? 'COMPLETED' : 'FAILED';
+        upsert({
+          id: d.subgoal_id,
+          status: vst,
+          verification: { status: vst, message: d.message || '', evidence: d.evidence || [], verified: !!d.verified }
+        });
+        renderExecutionMap();
+        updateTaskMetrics();
+        if (AppState.selectedStepId === d.subgoal_id) renderStepDetail(d.subgoal_id);
+      }
+      break;
+
+    case 'ACTION_RETRY':
+      if (d.subgoal_id) {
+        upsert({
+          id: d.subgoal_id,
+          status: 'RETRYING',
+          error: `Retry #${d.attempt || 1}: ${d.reason || d.error || 'Retrying action...'}`
+        });
+        renderExecutionMap();
+        updateTaskMetrics();
+      }
+      break;
+
+    case 'ACTION_REPLAN':
+      if (d.subgoal_id) {
+        upsert({
+          id: d.subgoal_id,
+          status: 'RECOVERING',
+          error: `Adaptive recovery: ${d.reason || d.error || 'Re-routing subtask...'}`
+        });
+        renderExecutionMap();
+        updateTaskMetrics();
+      }
+      break;
+
+    case 'EXPERIENCE_CANDIDATE_CREATED':
+      $('badge-reflect').style.display = 'inline-flex';
+      break;
+
+    case 'TASK_COMPLETED':
+      AppState.taskStatus = 'COMPLETED';
+      stopTimer();
+      AppState.steps.forEach(s => {
+        if (['RUNNING', 'OBSERVING', 'VERIFYING', 'PLANNED', 'RETRYING', 'RECOVERING'].includes(s.status)) s.status = 'COMPLETED';
+      });
+      renderExecutionMap();
+      updateTaskMetrics();
+      $('btn-stop').style.display = 'none';
+      $('btn-run').disabled = false;
+      $('btn-run').querySelector('span').textContent = 'Run';
+      $('badge-reflect').style.display = 'inline-flex';
+      loadRecentTasks();
+      break;
+
+    case 'TASK_FAILED':
+      AppState.taskStatus = 'FAILED';
+      stopTimer();
+      let hasFailed = false;
+      AppState.steps.forEach(s => {
+        if (['RUNNING', 'OBSERVING', 'VERIFYING', 'RETRYING', 'RECOVERING'].includes(s.status)) {
+          s.status = 'FAILED';
+          s.error = d.reason || 'Task failed';
+          hasFailed = true;
+        }
+      });
+      if (!hasFailed && AppState.steps.length) {
+        const last = AppState.steps.find(s => s.status !== 'COMPLETED') || AppState.steps[AppState.steps.length - 1];
+        if (last) { last.status = 'FAILED'; last.error = d.reason || 'Task failed'; }
+      }
+      AppState.steps.forEach(s => {
+        if (['WAITING', 'PLANNED'].includes(s.status)) s.status = 'SKIPPED';
+      });
+      renderExecutionMap();
+      updateTaskMetrics();
+      $('btn-stop').style.display = 'none';
+      $('btn-run').disabled = false;
+      $('btn-run').querySelector('span').textContent = 'Run';
+      loadRecentTasks();
+      break;
+
+    case 'TASK_BLOCKED':
+    case 'USER_CLARIFICATION_REQUIRED':
+    case 'USER_CONFIRMATION_REQUIRED': {
+      AppState.taskStatus = 'AWAITING_USER';
+      const targetId = d.subgoal_id || (AppState.steps.find(s => ['RUNNING', 'OBSERVING', 'WAITING', 'PLANNED'].includes(s.status)) || {}).id;
+      if (targetId) {
+        upsert({
+          id: targetId,
+          status: 'BLOCKED',
+          clarify: t === 'USER_CLARIFICATION_REQUIRED' ? d : null,
+          confirm: t === 'USER_CONFIRMATION_REQUIRED' ? d : null,
+        });
+        renderExecutionMap();
+        updateTaskMetrics();
+        selectStep(targetId);
+      }
+      break;
+    }
+
+    case 'VOICE_STATE_CHANGED':
+      setVoiceState(d.state);
+      break;
+
+    case 'VOICE_TRANSCRIBED':
+      if (d.text) {
+        $('cmd-ta').value = d.text;
+        setVoiceState('idle');
+      }
+      break;
+  }
+}
+
+function capTitle(cap, action) {
+  if (action) {
+    return action.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  }
+  const titles = {
+    browser: 'Open Browser',
+    desktop_app: 'Launch Desktop App',
+    filesystem: 'Filesystem Operation',
+    terminal: 'Execute Terminal Command',
+    understand: 'Understand Intent',
+    plan: 'Generate Plan'
+  };
+  return titles[cap] || 'Execute Action';
+}
+
+// ------------------------------------------------------------
+// HOME VIEW: EXECUTION MAP & METRICS
+// ------------------------------------------------------------
+function setHomeViewActive(hasActiveTask) {
+  $('home-idle').style.display = hasActiveTask ? 'none' : 'grid';
+  $('home-active').classList.toggle('active', hasActiveTask);
+}
+
+function updateTaskMetrics() {
+  const total = AppState.steps.length;
+  const verified = AppState.steps.filter(s => s.status === 'COMPLETED').length;
+  $('task-progress-chip').textContent = `${verified} / ${total} steps`;
+
+  const status = AppState.taskStatus || 'IDLE';
+  $('task-status-lbl').textContent = status;
+  const dot = $('task-status-dot');
+  dot.className = 'dot';
+  if (status === 'COMPLETED') dot.classList.add('dot-ok');
+  else if (status === 'FAILED') dot.classList.add('dot-danger');
+  else if (status === 'BLOCKED' || status === 'AWAITING_USER') dot.classList.add('dot-warn');
+  else dot.classList.add('dot-plan');
+}
+
+function startTimer() {
+  stopTimer();
+  AppState.timerInterval = setInterval(() => {
+    if (!AppState.startTime) return;
+    const elapsed = ((Date.now() - AppState.startTime) / 1000).toFixed(1);
+    $('task-timer-chip').textContent = `${elapsed}s`;
+  }, 100);
+}
+
+function stopTimer() {
+  if (AppState.timerInterval) {
+    clearInterval(AppState.timerInterval);
+    AppState.timerInterval = null;
+  }
+}
+
+function renderExecutionMap() {
+  const root = $('execution-flow-root');
+  root.innerHTML = '';
+
+  const steps = [...AppState.steps].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  if (!steps.length) return;
+
+  // Render nodes with vertical rail connectors
+  steps.forEach((step, idx) => {
+    const isRunning = ['RUNNING', 'OBSERVING'].includes(step.status);
+    const nodeStatus = toNodeStatus(step.status);
+
+    const block = document.createElement('div');
+    block.className = `ex-block ${AppState.selectedStepId === step.id ? 'selected' : ''}`;
+    block.dataset.id = step.id;
+    block.dataset.s = nodeStatus;
+    block.dataset.cap = step.capability || 'unknown';
+
+    const capInfo = CAP_CONFIG[step.capability] || CAP_CONFIG.unknown;
+    const durStr = step.duration_ms ? `${(step.duration_ms / 1000).toFixed(1)}s` : '';
+
+    block.innerHTML = `
+      <div class="eb-cap-label">
+        <span style="color: ${capInfo.color};">◉ ${capInfo.label}</span>
+        ${step.status === 'COMPLETED' ? '<span style="color: var(--verify);">✓</span>' : ''}
+      </div>
+      <div class="eb-title">${esc(step.title)}</div>
+      <div class="eb-desc">${esc(step.description || '')}</div>
+      <div class="eb-footer">
+        <span class="eb-status-text" style="color: ${getStatusColor(step.status)};">${step.status}</span>
+        <span class="eb-dur">${durStr}</span>
+      </div>
+    `;
+
+    block.addEventListener('click', () => selectStep(step.id));
+    root.appendChild(block);
+
+    // Connector if not last step
+    if (idx < steps.length - 1) {
+      const conn = document.createElement('div');
+      conn.className = `node-connector ${connCls(step.status)}`;
+      root.appendChild(conn);
+    }
+  });
+}
+
+function getStatusColor(status) {
+  if (['COMPLETED', 'VERIFIED'].includes(status)) return 'var(--verify)';
+  if (['FAILED', 'CANCELLED'].includes(status)) return 'var(--danger)';
+  if (['RUNNING', 'OBSERVING'].includes(status)) return 'var(--browser)';
+  if (['VERIFYING', 'RETRYING'].includes(status)) return '#eab308';
+  if (['BLOCKED', 'RECOVERING'].includes(status)) return 'var(--warning)';
+  return 'var(--text-3)';
+}
+
+function selectStep(stepId) {
+  AppState.selectedStepId = stepId;
+  document.querySelectorAll('.ex-block').forEach(b => {
+    b.classList.toggle('selected', b.dataset.id === stepId);
+  });
+  renderStepDetail(stepId);
+}
+
+function renderStepDetail(stepId) {
+  const step = AppState.steps.find(s => s.id === stepId);
+  if (!step) {
+    $('rp-live-context').style.display = 'block';
+    $('rp-step-detail').style.display = 'none';
+    $('rp-title').textContent = 'Live Context';
+    return;
+  }
+
+  $('rp-live-context').style.display = 'none';
+  $('rp-step-detail').style.display = 'block';
+  $('rp-title').textContent = 'Step Detail';
+
+  $('rp-step-title').textContent = step.title;
+  $('rp-step-cap').textContent = (CAP_CONFIG[step.capability] || CAP_CONFIG.unknown).label;
+  $('rp-step-status').textContent = step.status;
+  $('rp-step-desc').textContent = step.description || 'No description provided';
+
+  // Verification evidence
+  const secVerif = $('rp-section-verif');
+  const evList = $('rp-step-evidence');
+  evList.innerHTML = '';
+  if (step.verification) {
+    secVerif.style.display = 'block';
+    $('rp-step-verif-msg').textContent = step.verification.message || 'Verification complete';
+    const evidence = step.verification.evidence || [];
+    evidence.forEach(ev => {
+      const itm = document.createElement('div');
+      itm.className = 'evidence-item';
+      itm.innerHTML = `<span>✓</span><span>${esc(String(ev))}</span>`;
+      evList.appendChild(itm);
+    });
+  } else {
+    secVerif.style.display = 'none';
+  }
+
+  // Error
+  const secErr = $('rp-section-error');
+  if (step.error) {
+    secErr.style.display = 'block';
+    $('rp-step-error-msg').textContent = step.error;
+  } else {
+    secErr.style.display = 'none';
+  }
+
+  // Interventions for planned steps
+  const secIntervene = $('rp-section-interventions');
+  if (['PLANNED', 'WAITING'].includes(step.status)) {
+    secIntervene.style.display = 'block';
+  } else {
+    secIntervene.style.display = 'none';
+  }
+
+  // Clarification or Confirmation
+  const secUser = $('rp-section-user-action');
+  const ctrlContainer = $('rp-user-action-controls');
+  ctrlContainer.innerHTML = '';
+  if (step.clarify) {
+    secUser.style.display = 'block';
+    $('rp-user-action-title').textContent = 'Clarification Required';
+    $('rp-user-action-desc').textContent = step.clarify.message || 'Select an option:';
+    const choices = step.clarify.choices || step.clarify.options || [];
+    choices.forEach(ch => {
+      const b = document.createElement('button');
+      b.className = 'btn-tool';
+      b.textContent = ch;
+      b.addEventListener('click', () => submitClarify(ch));
+      ctrlContainer.appendChild(b);
+    });
+  } else if (step.confirm) {
+    secUser.style.display = 'block';
+    $('rp-user-action-title').textContent = 'User Confirmation Required';
+    $('rp-user-action-desc').textContent = step.confirm.message || 'Confirm elevated execution?';
+    const btnYes = document.createElement('button');
+    btnYes.className = 'btn-primary';
+    btnYes.textContent = 'Confirm';
+    btnYes.addEventListener('click', () => submitConfirm(true));
+    const btnNo = document.createElement('button');
+    btnNo.className = 'btn-tool';
+    btnNo.textContent = 'Cancel';
+    btnNo.addEventListener('click', () => submitConfirm(false));
+    ctrlContainer.appendChild(btnYes);
+    ctrlContainer.appendChild(btnNo);
+  } else {
+    secUser.style.display = 'none';
+  }
+}
+
+// ------------------------------------------------------------
+// TASK SUBMISSION & CONTROL
+// ------------------------------------------------------------
+async function executeTask() {
+  const input = $('cmd-ta').value.trim();
+  if (!input) return;
+
+  $('btn-run').disabled = true;
+  $('btn-run').querySelector('span').textContent = 'Submitting...';
+  $('btn-stop').style.display = 'inline-flex';
+
+  AppState.steps = [];
+  AppState.selectedStepId = null;
+  AppState.taskId = null;
+  AppState.taskStatus = 'RUNNING';
+  $('badge-reflect').style.display = 'none';
+
+  try {
+    const res = await fetch('/api/agent/task', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ input })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    AppState.taskId = data.task_id;
+    setHomeViewActive(true);
+    pollTaskState(data.task_id);
+  } catch (err) {
+    alert(`Could not start task: ${err.message}`);
+    $('btn-run').disabled = false;
+    $('btn-run').querySelector('span').textContent = 'Run';
+    $('btn-stop').style.display = 'none';
+  }
+}
+
+async function stopCurrentTask() {
+  if (!AppState.taskId) return;
+  try {
+    await fetch(`/api/agent/task/${AppState.taskId}/stop`, { method: 'POST' });
+  } catch (_) {}
+  $('btn-stop').style.display = 'none';
+  $('btn-run').disabled = false;
+  $('btn-run').querySelector('span').textContent = 'Run';
+  AppState.taskStatus = 'FAILED';
+  stopTimer();
+  updateTaskMetrics();
+}
+
+async function submitClarify(choice) {
+  if (!AppState.taskId) return;
+  try {
+    await fetch(`/api/agent/task/${AppState.taskId}/clarify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ choice })
+    });
+    const s = AppState.steps.find(st => st.clarify);
+    if (s) { s.clarify = null; s.status = 'RUNNING'; }
+    renderExecutionMap();
+    renderStepDetail(AppState.selectedStepId);
+  } catch (_) {}
+}
+
+async function submitConfirm(confirmed) {
+  if (!AppState.taskId) return;
+  try {
+    await fetch(`/api/agent/task/${AppState.taskId}/confirm`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirmed })
+    });
+    const s = AppState.steps.find(st => st.confirm);
+    if (s) { s.confirm = null; s.status = confirmed ? 'RUNNING' : 'BLOCKED'; }
+    renderExecutionMap();
+    renderStepDetail(AppState.selectedStepId);
+  } catch (_) {}
+}
+
+async function pollTaskState(taskId) {
+  if (AppState.pollTimer) clearInterval(AppState.pollTimer);
+  AppState.pollTimer = setInterval(async () => {
+    if (!AppState.taskId || AppState.taskId !== taskId) {
+      clearInterval(AppState.pollTimer);
+      return;
+    }
+    try {
+      const res = await fetch(`/api/agent/task/${taskId}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (['COMPLETED', 'FAILED'].includes(data.status)) {
+        clearInterval(AppState.pollTimer);
+        AppState.taskStatus = data.status;
+        stopTimer();
+        updateTaskMetrics();
+        loadRecentTasks();
+      }
+    } catch (_) {}
+  }, 2000);
+}
+
+// ------------------------------------------------------------
+// VOICE INTERACTION UX
+// ------------------------------------------------------------
+async function handleMic() {
+  if (AppState.voiceState === 'idle') {
+    try {
+      const r = await fetch('/api/voice/listen/start', { method: 'POST' });
+      if (r.ok) setVoiceState('listening');
+    } catch (_) {}
+  } else if (AppState.voiceState === 'listening') {
+    try {
+      setVoiceState('transcribing');
+      const r = await fetch('/api/voice/listen/stop', { method: 'POST' });
+      if (r.ok) {
+        const d = await r.json();
+        if (d.text) $('cmd-ta').value = d.text;
+      }
+      setVoiceState('idle');
+    } catch (_) {
+      setVoiceState('idle');
+    }
+  }
+}
+
+function setVoiceState(state) {
+  AppState.voiceState = state;
+  const btn = $('btn-mic');
+  const banner = $('voice-banner');
+  const txt = $('voice-status-text');
+
+  btn.classList.remove('listening', 'transcribing');
+  banner.classList.remove('active', 'listening');
+
+  if (state === 'listening') {
+    btn.classList.add('listening');
+    banner.classList.add('active', 'listening');
+    txt.textContent = 'Listening for your voice command...';
+  } else if (state === 'transcribing') {
+    btn.classList.add('transcribing');
+    banner.classList.add('active');
+    txt.textContent = 'Transcribing voice audio via local model...';
+  }
+}
+
+// ------------------------------------------------------------
+// DATA LOADERS FOR VIEWS (TASKS, MEMORY, APPS, FILES)
+// ------------------------------------------------------------
+async function loadRecentTasks() {
+  try {
+    const res = await fetch('/api/agent/tasks?limit=5');
+    if (!res.ok) return;
+    const data = await res.json();
+    const tasks = data.tasks || [];
+    AppState.recentTasks = tasks;
+
+    const list = $('recent-activity-list');
+    $('recent-count-lbl').textContent = `${tasks.length} recent`;
+    if (!tasks.length) {
+      list.innerHTML = '<div style="font-size: 11px; color: var(--text-3); padding: 8px;">No recent tasks recorded yet.</div>';
+      return;
+    }
+    list.innerHTML = '';
+    tasks.forEach(t => {
+      const row = document.createElement('div');
+      row.className = 'activity-row';
+      const stCls = (t.status || '').toLowerCase();
+      row.innerHTML = `
+        <div class="act-main">
+          <div class="act-text">${esc(t.user_input)}</div>
+          <div class="act-meta">${t.verified_steps}/${t.total_steps} verified · ${t.duration_s}s</div>
+        </div>
+        <span class="act-badge ${stCls}">${t.status}</span>
+      `;
+      row.addEventListener('click', () => {
+        switchView('tasks');
+      });
+      list.appendChild(row);
+    });
+
+    $('tasks-badge').textContent = tasks.length;
+  } catch (_) {}
+}
+
+async function loadTasksHistory() {
+  const tbody = $('tasks-table-body');
+  try {
+    const res = await fetch('/api/agent/tasks?limit=50');
+    if (!res.ok) return;
+    const data = await res.json();
+    const tasks = data.tasks || [];
+    if (!tasks.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-3); padding: 20px;">No task history found.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = '';
+    tasks.forEach(t => {
+      const tr = document.createElement('tr');
+      const dateStr = t.created_at ? new Date(t.created_at * 1000).toLocaleTimeString() : '—';
+      tr.innerHTML = `
+        <td style="font-weight: 500; color: var(--text-1);">${esc(t.user_input)}</td>
+        <td><span class="badge-status ${t.status}">${t.status}</span></td>
+        <td>${t.verified_steps} / ${t.total_steps}</td>
+        <td>${t.duration_s}s</td>
+        <td>${dateStr}</td>
+      `;
+      tr.addEventListener('click', async () => {
+        // Inspect historical task
+        try {
+          const detailRes = await fetch(`/api/agent/task/${t.task_id}`);
+          if (detailRes.ok) {
+            const detail = await detailRes.json();
+            AppState.taskId = detail.task_id;
+            AppState.taskStatus = detail.status;
+            AppState.steps = (detail.subgoals || []).map((sg, i) => ({
+              id: sg.id,
+              order: i,
+              capability: sg.capability,
+              title: capTitle(sg.capability, sg.action),
+              description: sg.description,
+              status: sg.status,
+              verification: detail.verification
+            }));
+            switchView('home');
+            setHomeViewActive(true);
+            $('task-title-display').textContent = detail.user_input;
+            renderExecutionMap();
+            updateTaskMetrics();
+          }
+        } catch (_) {}
+      });
+      tbody.appendChild(tr);
+    });
+  } catch (_) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--danger); padding: 20px;">Failed to load task history.</td></tr>';
+  }
+}
+
+async function loadMemoryView() {
+  const grid = $('memory-grid');
+  grid.innerHTML = '<div style="color: var(--text-3); padding: 20px;">Loading structured memory...</div>';
+  try {
+    const res = await fetch('/api/agent/memory');
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    grid.innerHTML = '';
+
+    const items = data.user_model || [];
+    const exps = data.experiences || [];
+
+    if (!items.length && !exps.length) {
+      grid.innerHTML = '<div style="color: var(--text-3); padding: 20px;">No memory entries recorded yet. Learned user preferences and reflection patterns will appear here.</div>';
+      return;
+    }
+
+    items.forEach(itm => {
+      const card = document.createElement('div');
+      card.className = 'mem-card';
+      card.innerHTML = `
+        <div class="mem-head">
+          <span class="mem-key">${esc(itm.key)}</span>
+          <span class="badge-status ${itm.status}">${itm.status}</span>
+        </div>
+        <div class="mem-val">${esc(JSON.stringify(itm.value))}</div>
+        <div class="mem-evidence-list">
+          <div>Scope: ${itm.scope || 'USER'} · Category: ${itm.category || 'PREFERENCE'}</div>
+          <div>Source: ${esc(itm.source || 'direct_observation')}</div>
+        </div>
+        ${itm.status !== 'CONFIRMED' ? `
+          <div class="mem-actions">
+            <button class="btn-tool" onclick="confirmMemoryItem('${itm.id}', 'knowledge')">Confirm Knowledge</button>
+          </div>
+        ` : ''}
+      `;
+      grid.appendChild(card);
+    });
+
+    exps.forEach(exp => {
+      const card = document.createElement('div');
+      card.className = 'mem-card';
+      card.innerHTML = `
+        <div class="mem-head">
+          <span class="mem-key">${esc(exp.task_signature || 'Learned Pattern')}</span>
+          <span class="badge-status ${exp.status}">${exp.status}</span>
+        </div>
+        <div class="mem-val">${esc(exp.task_description || '')}</div>
+        <div class="mem-evidence-list">
+          <div>Confidence: ${(exp.confidence * 100).toFixed(0)}% · Use count: ${exp.use_count || 0}</div>
+          <div>Lessons: ${esc((exp.lessons || []).join('; ') || 'Workflow succeeded.')}</div>
+        </div>
+        ${exp.status !== 'CONFIRMED' ? `
+          <div class="mem-actions">
+            <button class="btn-tool" onclick="confirmMemoryItem('${exp.id}', 'experience')">Confirm Pattern</button>
+          </div>
+        ` : ''}
+      `;
+      grid.appendChild(card);
+    });
+  } catch (_) {
+    grid.innerHTML = '<div style="color: var(--danger); padding: 20px;">Failed to load memory store.</div>';
+  }
+}
+
+async function confirmMemoryItem(id, type) {
+  try {
+    const res = await fetch('/api/agent/memory/confirm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, type })
+    });
+    if (res.ok) {
+      loadMemoryView();
+    }
+  } catch (_) {}
+}
+
+async function loadAppsView() {
+  const grid = $('apps-grid');
+  grid.innerHTML = '<div style="color: var(--text-3); padding: 20px;">Scanning desktop applications...</div>';
+  try {
+    const res = await fetch('/api/agent/apps');
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    const apps = data.apps || [];
+    AppState.discoveredApps = apps;
+    renderAppsGrid(apps);
+  } catch (_) {
+    grid.innerHTML = '<div style="color: var(--danger); padding: 20px;">Failed to scan desktop applications.</div>';
+  }
+}
+
+function renderAppsGrid(apps) {
+  const grid = $('apps-grid');
+  grid.innerHTML = '';
+  if (!apps.length) {
+    grid.innerHTML = '<div style="color: var(--text-3); padding: 20px;">No applications matching query.</div>';
+    return;
+  }
+  apps.forEach(app => {
+    const card = document.createElement('div');
+    card.className = 'app-card';
+    card.innerHTML = `
+      <div class="app-title-row">
+        <div class="app-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+        </div>
+        <div>
+          <div class="app-name">${esc(app.name)}</div>
+          <div class="app-exe">${esc(app.executable_path || '')}</div>
+        </div>
+      </div>
+      <div class="app-caps">
+        <span class="badge-status OBSERVED">desktop_app</span>
+        ${(app.aliases || []).map(al => `<span class="chip-status">${esc(al)}</span>`).join('')}
+      </div>
+      <div style="margin-top: auto; display: flex; justify-content: flex-end;">
+        <button class="btn-tool" onclick="launchAppTask('${esc(app.name)}')">Launch via PCA</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function launchAppTask(appName) {
+  $('cmd-ta').value = `Buka ${appName} dan verifikasi jendela aplikasi aktif.`;
+  switchView('home');
+  $('cmd-ta').focus();
+}
+
+async function loadFilesView(dirPath = '') {
+  AppState.currentFilesPath = dirPath;
+  const tbody = $('files-table-body');
+  tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-3); padding: 20px;">Reading filesystem...</td></tr>';
+  try {
+    const url = dirPath ? `/api/filesystem/browse?path=${encodeURIComponent(dirPath)}` : '/api/filesystem/browse';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    const entries = data.entries || [];
+
+    // Render breadcrumbs
+    const bcContainer = $('files-breadcrumbs');
+    bcContainer.innerHTML = '';
+    const rootSpan = document.createElement('span');
+    rootSpan.className = `bc-item ${!dirPath ? 'current' : ''}`;
+    rootSpan.textContent = 'Authorized Roots';
+    rootSpan.addEventListener('click', () => loadFilesView(''));
+    bcContainer.appendChild(rootSpan);
+
+    if (dirPath) {
+      const parts = dirPath.split(/[\\\/]/).filter(Boolean);
+      let cumPath = '';
+      parts.forEach((part, i) => {
+        const sep = document.createElement('span');
+        sep.textContent = ' / ';
+        sep.style.color = 'var(--text-3)';
+        bcContainer.appendChild(sep);
+
+        cumPath = i === 0 && dirPath.includes(':') ? `${part}\\` : `${cumPath}\\${part}`;
+        const item = document.createElement('span');
+        item.className = `bc-item ${i === parts.length - 1 ? 'current' : ''}`;
+        item.textContent = part;
+        const targetPath = cumPath;
+        item.addEventListener('click', () => loadFilesView(targetPath));
+        bcContainer.appendChild(item);
+      });
+    }
+
+    if (!entries.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-3); padding: 20px;">Directory is empty.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = '';
+    entries.forEach(ent => {
+      const tr = document.createElement('tr');
+      const sizeStr = ent.is_dir ? '—' : ent.size !== null ? `${(ent.size / 1024).toFixed(1)} KB` : '—';
+      const mtimeStr = ent.modified_at ? new Date(ent.modified_at * 1000).toLocaleDateString() : '—';
+      tr.innerHTML = `
+        <td style="font-weight: 500; color: var(--text-1); display: flex; align-items: center; gap: 6px;">
+          <span>${ent.is_dir ? '📁' : '📄'}</span>
+          <span>${esc(ent.name)}</span>
+        </td>
+        <td>${ent.is_dir ? 'Directory' : (ent.extension || 'File')}</td>
+        <td>${sizeStr}</td>
+        <td>${mtimeStr}</td>
+        <td>
+          <button class="btn-tool" onclick="event.stopPropagation(); revealPath('${esc(ent.path)}')">Reveal</button>
+        </td>
+      `;
+
+      tr.addEventListener('click', () => {
+        if (ent.is_dir) {
+          loadFilesView(ent.path);
+        } else {
+          previewFile(ent.path);
+        }
+      });
+      tbody.appendChild(tr);
+    });
+  } catch (_) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--danger); padding: 20px;">Failed to read authorized path.</td></tr>';
+  }
+}
+
+async function revealPath(path) {
+  try {
+    await fetch('/api/filesystem/reveal', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path })
+    });
+  } catch (_) {}
+}
+
+async function previewFile(path) {
+  try {
+    const res = await fetch(`/api/filesystem/preview?path=${encodeURIComponent(path)}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    $('file-modal-title').textContent = data.name;
+    $('file-modal-content').textContent = data.content;
+    $('btn-reveal-in-explorer').onclick = () => revealPath(data.path);
+    $('file-modal').classList.add('open');
+  } catch (_) {}
+}
+
+// ------------------------------------------------------------
+// SYSTEM DIAGNOSTICS & CONTEXT
+// ------------------------------------------------------------
+async function loadSystemHealth() {
+  try {
+    const res = await fetch('/api/agent/health');
+    if (!res.ok) return;
+    const diag = await res.json();
+
+    const healthy = diag.status === 'healthy';
+    $('health-dot').className = `dot ${healthy ? 'dot-ok' : 'dot-warn'}`;
+    $('health-lbl').textContent = healthy ? 'Online' : 'Degraded';
+    $('status-mini-dot').className = `dot ${healthy ? 'dot-ok' : 'dot-warn'}`;
+    $('status-mini-txt').textContent = healthy ? 'Online · Ready' : 'Degraded';
+    $('rp-agent-state').textContent = healthy ? 'Healthy · Ready for commands' : 'Running in restricted environment';
+
+    // Profiles check
+    const profRes = await fetch('/api/browser/profiles');
+    if (profRes.ok) {
+      const pData = await profRes.json();
+      const count = pData.count || 0;
+      $('ctx-browser-profiles').textContent = `${count} browser profiles discovered`;
+      $('rp-profile-list').textContent = `${count} browser profiles safe to use`;
+    }
+
+    // Roots check
+    const rootsRes = await fetch('/api/filesystem/roots');
+    if (rootsRes.ok) {
+      const rData = await rootsRes.json();
+      const roots = rData.roots || [];
+      $('ctx-fs-roots').textContent = `${roots.length} authorized folders`;
+    }
+  } catch (_) {}
+}
+
+function showDiagnosticsModal() {
+  fetch('/api/agent/health')
+    .then(r => r.json())
+    .then(data => {
+      $('diag-modal-body').innerHTML = `<pre style="font-family: monospace; font-size: 11px;">${JSON.stringify(data, null, 2)}</pre>`;
+      $('diag-modal').classList.add('open');
+    })
+    .catch(() => {
+      $('diag-modal-body').textContent = 'Unable to fetch diagnostics.';
+      $('diag-modal').classList.add('open');
+    });
+}
+
+// Helpers
+function esc(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Zoom controls
+function setupZoomControls() {
+  const container = $('map-scale-container');
+  $('btn-zoom-in').addEventListener('click', () => {
+    AppState.zoomLevel = Math.min(130, AppState.zoomLevel + 10);
+    applyZoom();
+  });
+  $('btn-zoom-out').addEventListener('click', () => {
+    AppState.zoomLevel = Math.max(70, AppState.zoomLevel - 10);
+    applyZoom();
+  });
+  $('btn-zoom-reset').addEventListener('click', () => {
+    AppState.zoomLevel = 100;
+    applyZoom();
+  });
+}
+
+function applyZoom() {
+  $('zoom-lbl').textContent = `${AppState.zoomLevel}%`;
+  $('map-scale-container').style.transform = `scale(${AppState.zoomLevel / 100})`;
+}
+
+// Init Event Listeners
+window.addEventListener('DOMContentLoaded', () => {
+  initNavigation();
+  connectWS();
+  loadSystemHealth();
+  loadRecentTasks();
+  setupZoomControls();
+
+  $('btn-run').addEventListener('click', executeTask);
+  $('btn-stop').addEventListener('click', stopCurrentTask);
+  $('btn-mic').addEventListener('click', handleMic);
+  $('btn-status-modal').addEventListener('click', showDiagnosticsModal);
+
+  $('btn-close-file-modal').addEventListener('click', () => $('file-modal').classList.remove('open'));
+  $('btn-dismiss-file-modal').addEventListener('click', () => $('file-modal').classList.remove('open'));
+  $('btn-close-diag-modal').addEventListener('click', () => $('diag-modal').classList.remove('open'));
+  $('btn-dismiss-diag-modal').addEventListener('click', () => $('diag-modal').classList.remove('open'));
+  $('btn-deselect-step').addEventListener('click', () => selectStep(null));
+
+  $('cmd-ta').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      executeTask();
+    }
+  });
+
+  // Search input listeners
+  $('apps-search').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase();
+    const filtered = AppState.discoveredApps.filter(a =>
+      a.name.toLowerCase().includes(q) || (a.aliases || []).some(al => al.toLowerCase().includes(q))
+    );
+    renderAppsGrid(filtered);
+  });
+
+  $('btn-refresh-memory').addEventListener('click', loadMemoryView);
+  $('btn-refresh-files').addEventListener('click', () => loadFilesView(AppState.currentFilesPath));
+
+  // Focus active step button
+  $('btn-focus-step').addEventListener('click', () => {
+    const active = AppState.steps.find(s => ['RUNNING', 'OBSERVING', 'VERIFYING', 'BLOCKED'].includes(s.status));
+    if (active) selectStep(active.id);
+  });
+});
+</script>
+</body>
+</html>

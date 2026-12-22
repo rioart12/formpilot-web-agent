@@ -1,0 +1,38 @@
+{
+  "id": "SCN_018",
+  "name": "Open Notepad Then Create Folder",
+  "category": "F_MULTI_CAPABILITY",
+  "command": "Buka Notepad lalu buat folder harness_demo",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "MULTI_CAPABILITY",
+    "capability": "desktop_app",
+    "subtasks_min": 2,
+    "subtasks_max": 2,
+    "external_state": {
+      "process": "notepad.exe",
+      "path": "harness_demo",
+      "exists": true
+    },
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "terminate_process",
+      "name": "notepad.exe"
+    },
+    {
+      "type": "delete_path",
+      "path": "harness_demo"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

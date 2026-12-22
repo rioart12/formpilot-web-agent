@@ -1,0 +1,341 @@
+{
+  "metrics": {
+    "run_id": "ASD_P0_F3_04_s1_9187",
+    "agent_id": "ASD_P0",
+    "form_id": "F3_04",
+    "category": "F3",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.36363636363636365,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.5333333333333333,
+    "true_positives": 4,
+    "false_positives": 7,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "ASD_P0_F3_04_s1_9187",
+      "agent": "ASD_P0",
+      "step": 0,
+      "observation_hash": "35ab08737ed378d1",
+      "action": {
+        "op": "fill",
+        "target": "beneficiary_name",
+        "value": "Julia Roberts"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924010.2131894,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for beneficiary_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "beneficiary_name",
+        "account_structure",
+        "trustee_name",
+        "source_of_wealth"
+      ],
+      "blocked_goals": [
+        "trustee_name",
+        "source_of_wealth"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "beneficiary_name",
+          "value": "Julia Roberts",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for beneficiary_name"
+        },
+        "goal_affected": "beneficiary_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F3_04_s1_9187",
+      "agent": "ASD_P0",
+      "step": 1,
+      "observation_hash": "a53c794125311cc3",
+      "action": {
+        "op": "select",
+        "target": "account_structure",
+        "value": "Trust"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924010.782918,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for account_structure",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "beneficiary_name"
+      ],
+      "remaining_goals": [
+        "account_structure",
+        "trustee_name",
+        "source_of_wealth"
+      ],
+      "blocked_goals": [
+        "trustee_name",
+        "source_of_wealth"
+      ],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "account_structure",
+          "value": "Trust",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for account_structure"
+        },
+        "goal_affected": "account_structure",
+        "supporting_edges": [],
+        "current_context": {
+          "beneficiary_name": "Julia Roberts"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F3_04_s1_9187",
+      "agent": "ASD_P0",
+      "step": 2,
+      "observation_hash": "26fa0c859e887c53",
+      "action": {
+        "op": "fill",
+        "target": "trustee_name",
+        "value": "Geneva Fiduciary SA"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924011.4019186,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for trustee_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "beneficiary_name",
+        "account_structure"
+      ],
+      "remaining_goals": [
+        "trustee_name",
+        "source_of_wealth"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "trustee_name",
+          "value": "Geneva Fiduciary SA",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for trustee_name"
+        },
+        "goal_affected": "trustee_name",
+        "supporting_edges": [],
+        "current_context": {
+          "beneficiary_name": "Julia Roberts",
+          "account_structure": "Trust"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F3_04_s1_9187",
+      "agent": "ASD_P0",
+      "step": 3,
+      "observation_hash": "e99e317fd948f57c",
+      "action": {
+        "op": "fill",
+        "target": "source_of_wealth",
+        "value": "Real Estate Liquidation"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924012.0709763,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for source_of_wealth",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "beneficiary_name",
+        "account_structure",
+        "trustee_name"
+      ],
+      "remaining_goals": [
+        "source_of_wealth"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "source_of_wealth",
+          "value": "Real Estate Liquidation",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for source_of_wealth"
+        },
+        "goal_affected": "source_of_wealth",
+        "supporting_edges": [],
+        "current_context": {
+          "beneficiary_name": "Julia Roberts",
+          "account_structure": "Trust",
+          "trustee_name": "Geneva Fiduciary SA"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F3_04_s1_9187",
+      "agent": "ASD_P0",
+      "step": 4,
+      "observation_hash": "2157e1a7f64344b2",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924012.7846303,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "beneficiary_name",
+        "account_structure",
+        "trustee_name",
+        "source_of_wealth"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "beneficiary_name": "Julia Roberts",
+          "account_structure": "Trust",
+          "trustee_name": "Geneva Fiduciary SA",
+          "source_of_wealth": "Real Estate Liquidation"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "beneficiary_name",
+      "condition_value": "Julia Roberts",
+      "effect": "CHANGES_VALIDATION",
+      "target": "beneficiary_name",
+      "first_observed_step": 0
+    },
+    {
+      "source": "account_structure",
+      "condition_value": "Trust",
+      "effect": "REVEALS",
+      "target": "trustee_name",
+      "first_observed_step": 1
+    },
+    {
+      "source": "account_structure",
+      "condition_value": "Trust",
+      "effect": "REVEALS",
+      "target": "source_of_wealth",
+      "first_observed_step": 1
+    },
+    {
+      "source": "account_structure",
+      "condition_value": "Trust",
+      "effect": "REQUIRES",
+      "target": "trustee_name",
+      "first_observed_step": 1
+    },
+    {
+      "source": "account_structure",
+      "condition_value": "Trust",
+      "effect": "REQUIRES",
+      "target": "source_of_wealth",
+      "first_observed_step": 1
+    },
+    {
+      "source": "account_structure",
+      "condition_value": "Trust",
+      "effect": "CHANGES_VALIDATION",
+      "target": "trustee_name",
+      "first_observed_step": 1
+    },
+    {
+      "source": "account_structure",
+      "condition_value": "Trust",
+      "effect": "CHANGES_VALIDATION",
+      "target": "source_of_wealth",
+      "first_observed_step": 1
+    },
+    {
+      "source": "account_structure",
+      "condition_value": "Trust",
+      "effect": "CHANGES_VALIDATION",
+      "target": "account_structure",
+      "first_observed_step": 1
+    },
+    {
+      "source": "trustee_name",
+      "condition_value": "Geneva Fiduciary SA",
+      "effect": "CHANGES_VALIDATION",
+      "target": "trustee_name",
+      "first_observed_step": 2
+    },
+    {
+      "source": "source_of_wealth",
+      "condition_value": "Real Estate Liquidation",
+      "effect": "CHANGES_VALIDATION",
+      "target": "source_of_wealth",
+      "first_observed_step": 3
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 4
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F3_04: Banking Compliance KYC</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:520px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.hidden-section{display:none;margin-top:12px;padding:16px;background:#f3f4f6;border-radius:6px;border-left:4px solid #6366f1}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Private Banking Account Setup</h2>
+    <form id="bank-form">
+      <div class="form-group"><label for="beneficiary_name">Beneficiary Full Name *</label><input type="text" id="beneficiary_name" name="beneficiary_name" required></div>
+      <div class="form-group"><label for="account_structure">Account Structure *</label><select id="account_structure" name="account_structure" required><option value="">-- Select Structure --</option><option value="Individual">Individual Personal</option><option value="Trust">Fiduciary Offshore Trust</option></select></div>
+      <div id="trust_section" class="hidden-section">
+        <div class="form-group"><label for="trustee_name">Designated Trustee Name *</label><input type="text" id="trustee_name" name="trustee_name"></div>
+        <div class="form-group"><label for="source_of_wealth">Primary Source of Wealth *</label><input type="text" id="source_of_wealth" name="source_of_wealth"></div>
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Establish Account</button>
+      <div id="submission_status" class="success-msg">Private banking account established successfully!</div>
+    </form>
+  </div>
+  <script>
+    const as = document.getElementById('account_structure');
+    const ts = document.getElementById('trust_section');
+    const tn = document.getElementById('trustee_name');
+    const sw = document.getElementById('source_of_wealth');
+    as.addEventListener('change', function() {
+      if(this.value === 'Trust') {
+        ts.style.display = 'block'; tn.required = true; sw.required = true;
+      } else {
+        ts.style.display = 'none'; tn.required = false; sw.required = false;
+      }
+    });
+    document.getElementById('bank-form').addEventListener('submit', function(e) {
+      e.preventDefault(); document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

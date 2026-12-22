@@ -1,0 +1,167 @@
+{
+  "metrics": {
+    "run_id": "VAL_V0_NoProbe_D5_01_s42_399447",
+    "variant": "V0_NoProbe",
+    "form_id": "D5_01",
+    "seed": 42,
+    "subclass": "Conditional Validation Dependency",
+    "task_success": false,
+    "completion_steps": 2,
+    "invalid_action_rate": 0.0,
+    "backtracking": 0,
+    "state_effect_precision": 0.0,
+    "state_effect_recall": 0.0,
+    "state_effect_f1": 0.0,
+    "successful_discovery_rate": 0.0,
+    "probe_count": 0,
+    "unique_probes": 0,
+    "relevant_probe_rate": 0.0,
+    "redundant_probe_rate": 0.0,
+    "probe_cost": 0,
+    "restoration_success_rate": 1.0,
+    "state_divergence": 0,
+    "discovery_necessity": 1.0,
+    "graph_utilization": 0
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "VAL_V0_NoProbe_D5_01_s42_399447",
+      "agent_name": "V0_NoProbe",
+      "form_id": "D5_01",
+      "task_id": "TASK_D5_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "run_id": "VAL_V0_NoProbe_D5_01_s42_399447",
+      "agent": "V0_NoProbe",
+      "step": 0,
+      "observation_hash": "525b79ba5393df60",
+      "action": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952400.2748451,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for business_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "business_name",
+        "requested_amount",
+        "guarantor_id"
+      ],
+      "blocked_goals": [
+        "guarantor_id"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "business_name",
+          "value": "Apex Enterprises",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for business_name"
+        },
+        "goal_affected": "business_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V0_NoProbe_D5_01_s42_399447",
+      "agent": "V0_NoProbe",
+      "step": 1,
+      "observation_hash": "aec11719ffdc0b0c",
+      "action": {
+        "op": "fill",
+        "target": "requested_amount",
+        "value": "600000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952400.8167045,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for requested_amount",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "business_name"
+      ],
+      "remaining_goals": [
+        "requested_amount",
+        "guarantor_id"
+      ],
+      "blocked_goals": [
+        "guarantor_id"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "requested_amount",
+          "value": "600000",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for requested_amount"
+        },
+        "goal_affected": "requested_amount",
+        "supporting_edges": [],
+        "current_context": {
+          "business_name": "Apex Enterprises"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V0_NoProbe_D5_01_s42_399447",
+      "agent": "V0_NoProbe",
+      "step": 2,
+      "observation_hash": "6663d19c3cdd7ac3",
+      "action": {
+        "op": "noop",
+        "target": "none",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952400.8319283,
+      "state_changed": false,
+      "event": "replan",
+      "mode": "EXECUTION",
+      "no_feasible_plan": true,
+      "is_complete": false,
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": 0,
+  "discovered_edges": [
+    {
+      "source": "business_name",
+      "condition_value": "Apex Enterprises",
+      "effect": "CHANGES_VALIDATION",
+      "target": "business_name"
+    },
+    {
+      "source": "requested_amount",
+      "condition_value": "600000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "requested_amount"
+    }
+  ]
+}

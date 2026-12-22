@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FormPilot: Autonomous State-Discovery Form Automation</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="product-mode" data-theme="dark">
+
+  <!-- Top Application Bar -->
+  <header class="app-header">
+    <div class="brand-section">
+      <a href="#landing-hero" class="brand-logo-link" title="FormPilot Home">
+        <span class="brand-logo">FormPilot</span>
+      </a>
+      <div class="product-identity-pill">
+        <span class="form-title" id="form-title-display">Academic Research Grant Application</span>
+        <span class="form-category" id="form-category-display">Interactive Form</span>
+      </div>
+    </div>
+
+    <div class="status-section">
+      <div class="tech-indicator-group" id="tech-indicator-group" title="Amazon Bedrock and Model Context Protocol (MCP) Status">
+        <span class="tech-pill" id="tech-bedrock"><span class="tech-dot active"></span>Bedrock: Active</span>
+        <span class="tech-pill" id="tech-mcp"><span class="tech-dot active"></span>MCP: Streamable HTTP (2025-11-25)</span>
+        <span class="tech-pill" id="tech-agent"><span class="tech-dot ready"></span>Agent: Ready</span>
+      </div>
+
+      <div class="status-badge ready" id="execution-status-badge">
+        <span class="status-dot"></span>
+        <span id="status-text">READY</span>
+      </div>
+
+      <div class="header-controls">
+        <button class="btn btn-icon" id="btn-theme-toggle" type="button" title="Toggle Light / Dark Theme" aria-label="Toggle Theme">
+          <span class="theme-icon-indicator" aria-hidden="true">&#9681;</span>
+        </button>
+        <button class="btn" id="btn-step" title="Execute next atomic action (Space)" disabled>
+          Step <span class="kbd-hint">Space</span>
+        </button>
+        <button class="btn" id="btn-pause" title="Pause or resume execution (Ctrl+P)" disabled>
+          Pause <span class="kbd-hint">^P</span>
+        </button>
+        <button class="btn btn-takeover" id="btn-takeover" title="Take manual human control (Ctrl+T)" disabled>
+          Take Control <span class="kbd-hint">^T</span>
+        </button>
+        <button class="btn btn-primary btn-start-action" id="btn-start-header">
+          Run FormPilot
+        </button>
+        <a href="#architecture-section" class="btn btn-ghost" title="View technical architecture and execution flow">
+          Architecture
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Landing Hero Section -->
+  <section class="landing-hero" id="landing-hero">
+    <div class="hero-container">
+      <div class="hero-copy-block">
+        <div class="hero-tagline-pill">BROWSER AUTOMATION AGENT</div>
+        <h1 class="hero-headline">An agent that understands how web forms behave.</h1>
+        <p class="hero-description">
+          Give it a URL and a task. FormPilot fills what it can, safely discovers hidden state changes when necessary, and completes the form from observed browser state.
+        </p>
+        <div class="hero-actions">
+          <a href="#workspace-section" class="btn btn-primary btn-hero-cta" id="btn-try-formpilot">
+            Try FormPilot
+          </a>
+          <a href="#architecture-section" class="btn btn-secondary btn-hero-cta" id="btn-see-how-it-works">
+            See how it works
+          </a>
+        </div>
+      </div>
+
+      <!-- Real Workflow Demonstration Card -->
+      <div class="hero-visual-card">
+        <div class="workflow-card-header">
+          <span class="workflow-card-title">AUTONOMOUS STATE-EFFECT DISCOVERY LOOP</span>
+          <span class="workflow-status-tag">Deterministic</span>
+        </div>
+        <div class="workflow-pipeline">
+          <div class="pipeline-step">
+            <span class="step-num">01</span>
+            <span class="step-label">Hidden Target</span>
+            <span class="step-sub">#grant_code absent in DOM</span>
+          </div>
+          <span class="pipeline-arrow">&rarr;</span>
+          <div class="pipeline-step">
+            <span class="step-num">02</span>
+            <span class="step-label">Safe Probe</span>
+            <span class="step-sub">Select Postdoctoral Track</span>
+          </div>
+          <span class="pipeline-arrow">&rarr;</span>
+          <div class="pipeline-step active-revealed">
+            <span class="step-num">03</span>
+            <span class="step-label">Field Revealed</span>
+            <span class="step-sub">DOM delta: +1 input</span>
+          </div>
+          <span class="pipeline-arrow">&rarr;</span>
+          <div class="pipeline-step active-confirmed">
+            <span class="step-num">04</span>
+            <span class="step-label">Verified Effect</span>
+            <span class="step-sub">Recorded in behavioral graph</span>
+          </div>
+          <span class="pipeline-arrow">&rarr;</span>
+          <div class="pipeline-step">
+            <span class="step-num">05</span>
+            <span class="step-label">Form Complete</span>
+            <span class="step-sub">Affirmative submission banner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Operational Workspace -->
+  <section class="workspace-section" id="workspace-section">
+
+    <!-- Task & URL Input Panel -->
+    <div class="task-input-panel">
+      <div class="task-input-grid">
+        <div class="input-group url-group">
+          <label for="input-target-url" class="field-label">TARGET FORM URL</label>
+          <div class="url-input-wrapper">
+            <input type="text" id="input-target-url" class="text-input" placeholder="https://example.com/form or /forms/d1_01_grant_scholarship.html" value="/forms/d1_01_grant_scholarship.html" aria-label="Target Form URL">
+          </div>
+        </div>
+
+        <div class="input-group task-group">
+          <div class="task-label-row">
+            <label for="input-task-instruction" class="field-label">WHAT SHOULD FORMPILOT DO?</label>
+            <span class="voice-sim-badge" id="voice-sim-badge" title="Natural language input routed via Model Context Protocol (Alexa+ Compatible)"><span class="voice-sim-dot">&#9679;</span> Conversational Mode (Alexa+ Compatible)</span>
+          </div>
+          <div class="task-input-wrapper">
+            <textarea id="input-task-instruction" class="text-input task-textarea" rows="2" placeholder="Describe the task in plain language (e.g. Complete this scholarship application for Dr. Robert Chen from Stanford using lab grant code LAB-992.)" aria-label="Natural Language Task">Complete this scholarship application for Dr. Robert Chen from Stanford using lab grant code LAB-992.</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Examples Row & Primary Action Bar -->
+      <div class="task-options-bar">
+        <div class="presets-group">
+          <span class="presets-label">Examples:</span>
+          <button type="button" class="preset-pill active" data-url="/forms/d1_01_grant_scholarship.html" data-task="Complete this scholarship application for Dr. Robert Chen from Stanford using lab grant code LAB-992." data-title="Academic Research Grant Application" data-cat="Interactive Form">Grant Application</button>
+          <button type="button" class="preset-pill" data-url="/forms/d7_01_heavy_decoy_logistics.html" data-task="Register consignment for 'Titan Heavy Haul' with bill of lading 'BOL-88401' and oversize permit 'PERMIT-OOG-99'." data-title="Freight Consignment Manifest Registration" data-cat="Regulatory Compliance">Freight Consignment</button>
+          <button type="button" class="preset-pill" data-url="/forms/d5_01_conditional_validation_loan.html" data-task="Submit facility request for 'Apex Enterprises' for amount '600000' and corporate guarantor identifier 'GUAR-101'." data-title="Commercial Credit Line Facility Application" data-cat="Financial Credit">Commercial Credit</button>
+          <button type="button" class="preset-pill" data-url="/forms/d2_01_commercial_banking.html" data-task="Authorize wire transfer for 'Acme Global Inc' for amount '75000' with SWIFT code 'CHASUS33'." data-title="Corporate Wire Transfer Execution" data-cat="Financial Operations">Wire Transfer</button>
+        </div>
+
+        <div class="options-group">
+          <label class="demo-mode-toggle" title="When enabled, FormPilot automatically submits once validation passes.">
+            <input type="checkbox" id="check-demo-mode" checked>
+            <span class="toggle-text">Demo Auto-Submit</span>
+          </label>
+          <button class="btn btn-primary btn-start-action" id="btn-start-product">
+            Run FormPilot
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace-container">
+
+      <!-- Left Pane: Live Form Viewport (60% width, visually dominant) -->
+      <section class="viewport-pane">
+        <div class="viewport-header">
+          <div class="viewport-title-group">
+            <span class="viewport-dot"></span>
+            <span class="viewport-title">LIVE FORM VIEWPORT</span>
+          </div>
+          <span class="viewport-target" id="viewport-target-url">/forms/d1_01_grant_scholarship.html</span>
+        </div>
+
+        <div class="form-frame-wrapper">
+          <iframe id="live-form-frame" src="/forms/d1_01_grant_scholarship.html" sandbox="allow-scripts allow-forms allow-same-origin" title="Live Dynamic Form Viewport"></iframe>
+          <div class="action-overlay" id="action-overlay"></div>
+        </div>
+      </section>
+
+      <!-- Right Pane: Agent Discovery Workbench (40% width) -->
+      <aside class="workbench-pane">
+
+        <!-- Pre-Submission Human Confirmation Review Gate -->
+        <div class="workbench-card confirmation-card" id="submission-confirmation-card" style="display: none;">
+          <div class="card-header confirmation-header">
+            <span class="card-title confirmation-title">READY TO SUBMIT</span>
+            <span class="card-counter confirmation-badge">Human Review Gate</span>
+          </div>
+          <div class="confirmation-body">
+            <p id="confirmation-summary-text">
+              Form validation passed. Discovered workflow dependency satisfied. Review filled values in viewport before final submission.
+            </p>
+            <div class="confirmation-actions">
+              <button class="btn btn-primary" id="btn-confirm-submit">
+                Confirm & Submit
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 1: What FormPilot Learned -->
+        <div class="workbench-card product-learned-card">
+          <div class="card-header">
+            <span class="card-title">WHAT FORMPILOT LEARNED</span>
+            <span class="card-counter" id="product-learned-count">0 dependencies</span>
+          </div>
+          <div id="product-learned-container">
+            <div class="empty-state">
+              No hidden dependencies discovered yet. When safe probing reveals dynamic fields, the discovered relationship will appear here.
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: User Model Knowledge -->
+        <div class="workbench-card user-model-card" id="user-model-card">
+          <div class="card-header">
+            <span class="card-title">USER MODEL</span>
+            <span class="card-counter" id="user-model-count">0 items</span>
+          </div>
+          <div id="user-model-container">
+            <div class="empty-state">
+              No user preferences learned yet.
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Capability Governance & Permissions -->
+        <div class="workbench-card permission-card" id="permission-card">
+          <div class="card-header">
+            <span class="card-title">CAPABILITY PERMISSIONS</span>
+            <span class="card-counter" id="permission-card-count">Active</span>
+          </div>
+          <div id="permission-container" style="padding: 10px 12px;">
+            <div class="empty-state">Loading permissions...</div>
+          </div>
+        </div>
+
+        <!-- Section 2: State Evidence (Expandable 3-State Epistemic Model) -->
+        <div class="workbench-card product-evidence-card">
+          <div class="card-header">
+            <span class="card-title">STATE EVIDENCE</span>
+            <button class="btn-text-action" id="btn-toggle-evidence" type="button">View Evidence</button>
+          </div>
+          <div class="triad-container" id="product-evidence-container" style="display: none;">
+            <!-- Stage 1: Hypothesis -->
+            <div class="triad-box hypothesis">
+              <div class="triad-label">[HYPOTHESIS] Prior Suggestion (Unverified)</div>
+              <div class="triad-content" id="triad-hypothesis-text">Awaiting form inspection...</div>
+            </div>
+
+            <!-- Stage 2: Observed Delta -->
+            <div class="triad-box delta">
+              <div class="triad-label">[OBSERVED DELTA] Measured DOM Mutation</div>
+              <div class="triad-content">
+                <div id="triad-delta-before">Before: target field hidden</div>
+                <div id="triad-delta-after">After: awaiting probe execution</div>
+                <div class="triad-summary" id="triad-delta-summary">&Delta;: 0 fields changed</div>
+              </div>
+            </div>
+
+            <!-- Stage 3: Confirmed Effect -->
+            <div class="triad-box confirmed">
+              <div class="triad-label">[CONFIRMED EFFECT] Verified State Effect</div>
+              <div class="triad-content" id="triad-confirmed-text">No confirmed effect from this probe.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Agent Activity Stream -->
+        <div class="workbench-card activity-card">
+          <div class="card-header">
+            <span class="card-title">AGENT ACTIVITY</span>
+            <div class="activity-header-meta">
+              <span class="mcp-active-tool-tag" id="mcp-active-tool-tag" style="display: none;">
+                <span class="mcp-dot"></span><span id="mcp-active-tool-name">inspect_form</span>
+              </span>
+              <span class="card-counter">Real-time</span>
+            </div>
+          </div>
+          <div class="event-stream" id="product-event-stream">
+            <div class="event-row">
+              <span class="event-time">--:--:--</span>
+              <span class="event-tag tag-init">READY</span>
+              <span class="event-summary">Click 'Run FormPilot' to inspect form and complete task.</span>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+  </section>
+
+  <!-- Technical Architecture & Methodology Section -->
+  <section class="architecture-section" id="architecture-section">
+    <div class="arch-container">
+      <div class="arch-header">
+        <h2 class="arch-title">Technical Architecture & Execution Flow</h2>
+        <p class="arch-sub">
+          FormPilot operates as an autonomous agent connecting natural-language intent to verified browser DOM state via the Model Context Protocol.
+        </p>
+      </div>
+
+      <div class="arch-flow-diagram">
+        <div class="arch-node">
+          <div class="node-title">User Input</div>
+          <div class="node-desc">Target URL + Natural Task</div>
+        </div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node">
+          <div class="node-title">Form Inspection</div>
+          <div class="node-desc">Schema & Control Extraction</div>
+        </div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node">
+          <div class="node-title">Decision Gate</div>
+          <div class="node-desc">Direct Fill vs State Discovery</div>
+        </div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node active-highlight">
+          <div class="node-title">Active State Discovery</div>
+          <div class="node-desc">Safe Probe & DOM Delta Observation</div>
+        </div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node">
+          <div class="node-title">Causal Graph</div>
+          <div class="node-desc">Empirical Rule Verified</div>
+        </div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node">
+          <div class="node-title">Dynamic Re-plan</div>
+          <div class="node-desc">Native Element Dispatches</div>
+        </div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node">
+          <div class="node-title">Validation & Submit</div>
+          <div class="node-desc">Human Gate & Confirmation</div>
+        </div>
+      </div>
+
+      <div class="arch-specs-grid">
+        <div class="spec-card">
+          <div class="spec-label">PROTOCOL SPECIFICATION</div>
+          <div class="spec-val">MCP 2025-11-25</div>
+          <div class="spec-sub">Streamable HTTP Transport with Session Isolation</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">CANONICAL TOOLS</div>
+          <div class="spec-val">12 MCP Tools</div>
+          <div class="spec-sub">Inspect, Map, Probe, Delta, Fill, Validate, Confirm, Submit</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">BENCHMARK PERFORMANCE</div>
+          <div class="spec-val">100% Completion</div>
+          <div class="spec-sub">150 Trials across 6 dynamic categories vs 12% baseline</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">RELIABILITY HEALTH</div>
+          <div class="spec-val">182 / 182 Tests Passed</div>
+          <div class="spec-sub">Full regression and E2E test verification</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Completion Modal -->
+  <div class="modal-backdrop" id="completion-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-title completion-title">
+        <span>&#10004;</span> Application Submitted Successfully
+      </div>
+      <div class="modal-body">
+        <p class="modal-task-heading" id="modal-task-title">Dynamic Web Form</p>
+        
+        <div class="modal-metrics-card">
+          <div class="metrics-heading">DISCOVERED RELATIONSHIP:</div>
+          <div id="modal-learned-summary">• None</div>
+          <div class="metrics-footer" id="modal-metrics-summary">
+            4 steps • 1 safe probe • 1 relevant dependency discovered
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blocked Action / Capability Boundary Modal -->
+  <div class="modal-backdrop" id="blocked-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-title error-title">
+        <span>&#9888;</span> Execution Paused: Capability Boundary Detected
+      </div>
+      <div class="modal-body">
+        <p id="blocked-modal-message">
+          Dual-condition conjunctive dependency detected. Single-variable atomic probing cannot unlock this field because two controls must be selected simultaneously.
+        </p>
+        <div class="modal-recommendation-card">
+          <div class="rec-heading">RECOMMENDED ACTION:</div>
+          <div>Take manual control to configure prerequisite fields or authorize human completion.</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-takeover" id="btn-modal-takeover">Take Control (Manual Fill)</button>
+        <button class="btn" id="btn-blocked-modal-close">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Mode Logic -->
+  <script src="/product.js"></script>
+</body>
+</html>

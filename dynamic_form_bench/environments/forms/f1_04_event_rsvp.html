@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F1_04: Event RSVP</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:500px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Tech Conference RSVP</h2>
+    <form id="rsvp-form">
+      <div class="form-group"><label for="attendee_name">Attendee Full Name *</label><input type="text" id="attendee_name" name="attendee_name" required></div>
+      <div class="form-group"><label for="attendee_email">Work Email *</label><input type="email" id="attendee_email" name="attendee_email" required></div>
+      <div class="form-group"><label for="dietary_preference">Dietary Preference</label><select id="dietary_preference" name="dietary_preference"><option value="None">None</option><option value="Vegetarian">Vegetarian</option><option value="Vegan">Vegan</option><option value="GlutenFree">Gluten Free</option></select></div>
+      <div class="form-group"><label for="tshirt_size">T-Shirt Size *</label><select id="tshirt_size" name="tshirt_size" required><option value="">-- Size --</option><option value="S">Small</option><option value="M">Medium</option><option value="L">Large</option><option value="XL">X-Large</option></select></div>
+      <button type="submit" id="submit_btn" class="btn">Register RSVP</button>
+      <div id="submission_status" class="success-msg">RSVP registered successfully!</div>
+    </form>
+  </div>
+  <script>document.getElementById('rsvp-form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('submission_status').style.display='block';});</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+{
+  "metrics": {
+    "run_id": "ASD_F1_04_s1_468232",
+    "agent_id": "ASD",
+    "form_id": "F1_04",
+    "category": "F1",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 4,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "ASD_F1_04_s1_468232",
+      "agent": "ASD",
+      "step": 0,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "fill",
+        "target": "attendee_name",
+        "value": "Diana Prince"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923469.2493517,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for attendee_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "attendee_name",
+        "attendee_email",
+        "dietary_preference",
+        "tshirt_size"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "attendee_name",
+          "value": "Diana Prince",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for attendee_name"
+        },
+        "goal_affected": "attendee_name",
+        "supporting_edges": [],
+        "current_context": {
+          "dietary_preference": "None"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_04_s1_468232",
+      "agent": "ASD",
+      "step": 1,
+      "observation_hash": "0d5bc2774368e58f",
+      "action": {
+        "op": "fill",
+        "target": "attendee_email",
+        "value": "diana@themyscira.org"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923469.8123813,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for attendee_email",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "attendee_name"
+      ],
+      "remaining_goals": [
+        "attendee_email",
+        "dietary_preference",
+        "tshirt_size"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "attendee_email",
+          "value": "diana@themyscira.org",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for attendee_email"
+        },
+        "goal_affected": "attendee_email",
+        "supporting_edges": [],
+        "current_context": {
+          "attendee_name": "Diana Prince",
+          "dietary_preference": "None"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_04_s1_468232",
+      "agent": "ASD",
+      "step": 2,
+      "observation_hash": "afe808d3fb0e9658",
+      "action": {
+        "op": "select",
+        "target": "tshirt_size",
+        "value": "M"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923470.2670918,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for tshirt_size",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "attendee_name",
+        "attendee_email"
+      ],
+      "remaining_goals": [
+        "dietary_preference",
+        "tshirt_size"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "tshirt_size",
+          "value": "M",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for tshirt_size"
+        },
+        "goal_affected": "tshirt_size",
+        "supporting_edges": [],
+        "current_context": {
+          "attendee_name": "Diana Prince",
+          "attendee_email": "diana@themyscira.org",
+          "dietary_preference": "None"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_04_s1_468232",
+      "agent": "ASD",
+      "step": 3,
+      "observation_hash": "ba7b104f5a6dd881",
+      "action": {
+        "op": "select",
+        "target": "dietary_preference",
+        "value": "Vegetarian"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923470.7774968,
+      "state_changed": false,
+      "rationale": "Directly satisfy goal for dietary_preference",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "attendee_name",
+        "attendee_email",
+        "tshirt_size"
+      ],
+      "remaining_goals": [
+        "dietary_preference"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "dietary_preference",
+          "value": "Vegetarian",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for dietary_preference"
+        },
+        "goal_affected": "dietary_preference",
+        "supporting_edges": [],
+        "current_context": {
+          "attendee_name": "Diana Prince",
+          "attendee_email": "diana@themyscira.org",
+          "dietary_preference": "None",
+          "tshirt_size": "M"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_04_s1_468232",
+      "agent": "ASD",
+      "step": 4,
+      "observation_hash": "6bcd5b66ba731271",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923471.324344,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "attendee_name",
+        "attendee_email",
+        "dietary_preference",
+        "tshirt_size"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "attendee_name": "Diana Prince",
+          "attendee_email": "diana@themyscira.org",
+          "dietary_preference": "Vegetarian",
+          "tshirt_size": "M"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "attendee_name",
+      "condition_value": "Diana Prince",
+      "effect": "CHANGES_VALIDATION",
+      "target": "attendee_name",
+      "first_observed_step": 0
+    },
+    {
+      "source": "attendee_email",
+      "condition_value": "diana@themyscira.org",
+      "effect": "CHANGES_VALIDATION",
+      "target": "attendee_email",
+      "first_observed_step": 1
+    },
+    {
+      "source": "tshirt_size",
+      "condition_value": "M",
+      "effect": "CHANGES_VALIDATION",
+      "target": "tshirt_size",
+      "first_observed_step": 2
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 4
+    }
+  ]
+}

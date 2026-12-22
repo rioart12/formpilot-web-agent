@@ -1,0 +1,33 @@
+{
+  "id": "SCN_005",
+  "name": "Create Folder harness_demo",
+  "category": "B_FILESYSTEM",
+  "command": "Buat folder harness_demo",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "CREATE_DIR",
+    "capability": "filesystem",
+    "subtasks_min": 1,
+    "subtasks_max": 1,
+    "external_state": {
+      "path": "harness_demo",
+      "exists": true
+    },
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "delete_path",
+      "path": "harness_demo"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

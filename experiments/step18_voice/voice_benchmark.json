@@ -1,0 +1,81 @@
+{
+  "benchmark_name": "PCA Step 18 Voice Interaction Benchmark",
+  "timestamp": 1790521460.156886,
+  "hardware_environment": {
+    "os": "Windows 11",
+    "architecture": "x86_64",
+    "python_version": "3.10.1"
+  },
+  "metrics": {
+    "microphone": {
+      "available": true,
+      "detection_latency_ms": 51.099
+    },
+    "tts": {
+      "windows_sapi_available": true,
+      "latencies_ms": {
+        "sapi_short_prompt": 414.41,
+        "sapi_medium_sentence": 157.85,
+        "sapi_stop_interrupt": 95.81,
+        "mock_tts": 0.014
+      }
+    },
+    "stt": {
+      "mock_stt_latency_ms": 0.019,
+      "whisper_available": true,
+      "whisper_model": "base",
+      "whisper_device": "cpu",
+      "whisper_compute_type": "int8"
+    },
+    "pipeline": {
+      "test_cases": [
+        {
+          "case": "Single Action Desktop App",
+          "spoken_input": "buka kalkulator",
+          "submission_latency_ms": 0.34,
+          "total_processing_latency_ms": 742.59,
+          "formatting_latency_ms": 0.024,
+          "spoken_response": "Kalkulator sudah dibuka.",
+          "selected_capability": "desktop_app",
+          "equivalent_to_typed": true
+        },
+        {
+          "case": "Single Action Desktop App (English)",
+          "spoken_input": "open notepad",
+          "submission_latency_ms": 0.44,
+          "total_processing_latency_ms": 1499.09,
+          "formatting_latency_ms": 0.03,
+          "spoken_response": "Notepad sudah dibuka.",
+          "selected_capability": "desktop_app",
+          "equivalent_to_typed": true
+        },
+        {
+          "case": "Multi-Action Compound Workflow",
+          "spoken_input": "buka Chrome lalu buka google.com",
+          "submission_latency_ms": 1.0,
+          "total_processing_latency_ms": 1649.77,
+          "formatting_latency_ms": 0.041,
+          "spoken_response": "Chrome sudah dibuka.",
+          "selected_capability": "desktop_app",
+          "equivalent_to_typed": true
+        },
+        {
+          "case": "Filesystem Action",
+          "spoken_input": "buat folder research_notes",
+          "submission_latency_ms": 0.46,
+          "total_processing_latency_ms": 744.11,
+          "formatting_latency_ms": 0.019,
+          "spoken_response": "Task gagal dijalankan: Task completed but verification did not confirm the expected outcome..",
+          "selected_capability": "filesystem",
+          "equivalent_to_typed": true
+        }
+      ],
+      "equivalence_score_percent": 100.0
+    },
+    "privacy_audit": {
+      "audio_files_persisted": 0,
+      "audio_leaked_bytes_to_disk": 0,
+      "privacy_compliance": "PASSED (100% ephemeral in-memory processing)"
+    }
+  }
+}

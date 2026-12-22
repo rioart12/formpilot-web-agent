@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "name": "FormPilot",
+  "displayName": "FormPilot",
+  "version": "1.0.0",
+  "type": "mcp",
+  "description": {
+    "shortDescription": "Complete and safely interact with dynamic web forms from natural-language requests.",
+    "fullDescription": "FormPilot is an autonomous agent that completes dynamic web forms by inspecting live DOM controls, mapping intent values, and discovering latent conditional dependencies via active state-effect discovery. It executes safe atomic probes, verifies physical DOM mutations, populates fields with affirmative verification, and enforces human confirmation before final submission."
+  },
+  "mcpServer": {
+    "endpoint": "https://mothers-greensboro-next-frequently.trycloudflare.com/mcp",
+    "transport": "streamable-http",
+    "protocolVersion": "2025-11-25"
+  },
+  "examplePhrases": [
+    "Complete this grant application for Dr. Robert Chen using LAB-992.",
+    "Fill out the wire transfer form for Acme Global Inc for 75000 USD.",
+    "Complete this application and handle any fields that appear after my selections."
+  ],
+  "privacyAndCompliance": {
+    "privacyPolicyUrl": "https://mothers-greensboro-next-frequently.trycloudflare.com/privacy",
+    "termsOfUseUrl": "https://mothers-greensboro-next-frequently.trycloudflare.com/terms",
+    "isChildDirected": false,
+    "containsAds": false
+  },
+  "mediaAssets": {
+    "smallIcon": "assets/icon_108.png",
+    "largeIcon": "assets/icon_512.png"
+  }
+}

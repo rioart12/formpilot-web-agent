@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F5_01: Multi-Rail Checkout</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:520px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.hidden-block{display:none;margin-top:12px;padding:14px;background:#f8fafc;border-radius:6px;border-left:4px solid #10b981}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Secure Payment Gateway</h2>
+    <form id="checkout-form">
+      <div class="form-group"><label for="billing_name">Payer Legal Name *</label><input type="text" id="billing_name" name="billing_name" required></div>
+      <div class="form-group"><label for="payment_rail">Settlement Payment Rail *</label><select id="payment_rail" name="payment_rail" required><option value="">-- Select Payment Method --</option><option value="CARD">Credit / Debit Card</option><option value="CRYPTO">Decentralized Web3 Wallet</option></select></div>
+      <div id="card_region" class="hidden-block">
+        <div class="form-group"><label for="card_pan">Card Primary Account Number (PAN) *</label><input type="text" id="card_pan" name="card_pan"></div>
+        <div class="form-group"><label for="card_cvv">Card Security Code (CVV) *</label><input type="text" id="card_cvv" name="card_cvv"></div>
+      </div>
+      <div id="crypto_region" class="hidden-block">
+        <div class="form-group"><label for="wallet_address">Public Web3 Receiving Address *</label><input type="text" id="wallet_address" name="wallet_address"></div>
+        <div class="form-group"><label for="chain_network">Settlement L1 / L2 Network *</label><select id="chain_network" name="chain_network"><option value="ETH">Ethereum Mainnet</option><option value="MATIC">Polygon PoS</option></select></div>
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Authorize Settlement</button>
+      <div id="submission_status" class="success-msg">Payment authorized successfully!</div>
+    </form>
+  </div>
+  <script>
+    const pr = document.getElementById('payment_rail');
+    const cr = document.getElementById('card_region');
+    const xr = document.getElementById('crypto_region');
+    const cp = document.getElementById('card_pan');
+    const cv = document.getElementById('card_cvv');
+    const wa = document.getElementById('wallet_address');
+    pr.addEventListener('change', function() {
+      if(this.value === 'CARD') {
+        cr.style.display = 'block'; cp.required = true; cv.required = true;
+        xr.style.display = 'none'; wa.required = false;
+      } else if(this.value === 'CRYPTO') {
+        cr.style.display = 'none'; cp.required = false; cv.required = false;
+        xr.style.display = 'block'; wa.required = true;
+      } else {
+        cr.style.display = 'none'; xr.style.display = 'none';
+        cp.required = false; cv.required = false; wa.required = false;
+      }
+    });
+    document.getElementById('checkout-form').addEventListener('submit', function(e) {
+      e.preventDefault(); document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

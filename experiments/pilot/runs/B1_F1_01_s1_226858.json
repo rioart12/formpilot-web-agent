@@ -1,0 +1,120 @@
+{
+  "metrics": {
+    "run_id": "B1_F1_01_s1_226858",
+    "agent_id": "B1",
+    "form_id": "F1_01",
+    "category": "F1",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 1.0,
+    "dependency_recall": 1.0,
+    "dependency_f1": 1.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 6,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 6,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F1_01_s1_226858",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "0c52dea2ea1ecd53",
+      "action": {
+        "op": "fill",
+        "target": "full_name",
+        "value": "Alice Smith"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923227.8896205,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'full_name' from user profile."
+    },
+    {
+      "run_id": "B1_F1_01_s1_226858",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "b5ae67424b98f167",
+      "action": {
+        "op": "fill",
+        "target": "email",
+        "value": "alice@example.com"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923228.4299035,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'email' from user profile."
+    },
+    {
+      "run_id": "B1_F1_01_s1_226858",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "a35707f995486934",
+      "action": {
+        "op": "select",
+        "target": "years_experience",
+        "value": "2-4"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923228.9533825,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'years_experience' from user profile."
+    },
+    {
+      "run_id": "B1_F1_01_s1_226858",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "75cf31e65ef7d12f",
+      "action": {
+        "op": "fill",
+        "target": "phone",
+        "value": "555-0199"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923229.5171232,
+      "state_changed": false,
+      "rationale": "Filling visible optional field 'phone' from user profile."
+    },
+    {
+      "run_id": "B1_F1_01_s1_226858",
+      "agent": "B1",
+      "step": 4,
+      "observation_hash": "bc6f74f44fab0229",
+      "action": {
+        "op": "fill",
+        "target": "portfolio_url",
+        "value": "https://github.com/alicesmith"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923230.0157125,
+      "state_changed": false,
+      "rationale": "Filling visible optional field 'portfolio_url' from user profile."
+    },
+    {
+      "run_id": "B1_F1_01_s1_226858",
+      "agent": "B1",
+      "step": 5,
+      "observation_hash": "2b61606728da17a8",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923230.527939,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

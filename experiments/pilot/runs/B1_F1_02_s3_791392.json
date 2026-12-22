@@ -1,0 +1,105 @@
+{
+  "metrics": {
+    "run_id": "B1_F1_02_s3_791392",
+    "agent_id": "B1",
+    "form_id": "F1_02",
+    "category": "F1",
+    "random_seed": 3,
+    "task_success": true,
+    "dependency_precision": 1.0,
+    "dependency_recall": 1.0,
+    "dependency_f1": 1.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F1_02_s3_791392",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "fill",
+        "target": "customer_name",
+        "value": "Bob Jones"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923792.3404784,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'customer_name' from user profile."
+    },
+    {
+      "run_id": "B1_F1_02_s3_791392",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "b7cb3cdb2ce1b385",
+      "action": {
+        "op": "fill",
+        "target": "contact_email",
+        "value": "bob@example.com"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923792.9646108,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'contact_email' from user profile."
+    },
+    {
+      "run_id": "B1_F1_02_s3_791392",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "317724ab66a05ed3",
+      "action": {
+        "op": "select",
+        "target": "feedback_category",
+        "value": "Support"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923793.499659,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'feedback_category' from user profile."
+    },
+    {
+      "run_id": "B1_F1_02_s3_791392",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "9d30924486fbde89",
+      "action": {
+        "op": "fill",
+        "target": "comments",
+        "value": "Great service but need billing update."
+      },
+      "action_type": "execution",
+      "timestamp": 1789923794.0412714,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'comments' from user profile."
+    },
+    {
+      "run_id": "B1_F1_02_s3_791392",
+      "agent": "B1",
+      "step": 4,
+      "observation_hash": "d6542460e84fee44",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923794.629134,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

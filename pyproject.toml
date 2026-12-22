@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "formpilot-research"
+version = "0.1.0"
+description = "Active State-Effect Discovery for Reliable LLM Agents in Dynamic Web Forms"
+readme = "README.md"
+authors = [{ name = "FormPilot Research Team" }]
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.40.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+    "pydantic>=2.0.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]

@@ -1,0 +1,33 @@
+{
+  "form_id": "F5_04",
+  "category": "F5",
+  "file_name": "f5_04_event_ticketing.html",
+  "title": "Developer Summit Pass Assignment",
+  "task_instruction": "Register technical workshop delegate with name, distributed systems lab, and GitHub handle.",
+  "user_profile": {
+    "delegate_name": "Linus Sterling",
+    "ticket_tier": "Workshop",
+    "track_session": "LabDistributed",
+    "github_handle": "lsterling"
+  },
+  "dependencies": [
+    {
+      "source": "ticket_tier",
+      "condition_value": "Workshop",
+      "effect": "CHANGES_OPTIONS",
+      "target": "track_session"
+    },
+    {
+      "source": "ticket_tier",
+      "condition_value": "Workshop",
+      "effect": "REVEALS",
+      "target": "github_handle"
+    },
+    {
+      "source": "ticket_tier",
+      "condition_value": "Workshop",
+      "effect": "REQUIRES",
+      "target": "github_handle"
+    }
+  ]
+}

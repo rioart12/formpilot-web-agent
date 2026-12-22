@@ -1,0 +1,563 @@
+{
+  "metrics": {
+    "run_id": "B3_F6_04_s3_949254",
+    "agent_id": "B3",
+    "form_id": "F6_04",
+    "category": "F6",
+    "random_seed": 3,
+    "task_success": false,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 2,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 35,
+    "backtracking_count": 8,
+    "probe_cost": 16,
+    "completion_steps": 35,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": "E4",
+    "error_description": "Infinite loop detected: repeated identical action with no state change.",
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "master_passphrase",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923951.2093737,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "master_passphrase",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923951.2093737,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 2,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "master_passphrase",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923952.6098244,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "master_passphrase",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923952.6098244,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "confirm_passphrase",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923953.9435294,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 5,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "confirm_passphrase",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923953.9435294,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 6,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "officer_pin",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923954.927583,
+      "state_changed": false,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 7,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "officer_pin",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923954.927583,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 8,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "key_alias",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923955.785978,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 9,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "key_alias",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923955.785978,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 10,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "key_alias",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923956.6999378,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 11,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "key_alias",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923956.6999378,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 12,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "officer_pin",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923957.5497704,
+      "state_changed": false,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 13,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "officer_pin",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923957.5497704,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 14,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "confirm_passphrase",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923958.8983655,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 15,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "confirm_passphrase",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923958.8983655,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 16,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "key_alias",
+        "value": "HSM-ROOT-CA-01"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923959.353235,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 17,
+      "observation_hash": "5da9028c895764fd",
+      "action": {
+        "op": "fill",
+        "target": "master_passphrase",
+        "value": "CorrectEntropyPassword#99"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923959.9669347,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 18,
+      "observation_hash": "81c169ae8b9b7e12",
+      "action": {
+        "op": "fill",
+        "target": "confirm_passphrase",
+        "value": "CorrectEntropyPassword#99"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923960.6294491,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 19,
+      "observation_hash": "daaabc66c86b04e5",
+      "action": {
+        "op": "fill",
+        "target": "officer_pin",
+        "value": "9921"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923961.0361202,
+      "state_changed": false,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 20,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923961.5114703,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 21,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923961.9447868,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 22,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923962.4085927,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 23,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923962.8754668,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 24,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923963.351395,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 25,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923963.7888381,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 26,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923964.2206025,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 27,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923964.6803608,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 28,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923965.1306329,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 29,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923965.6022227,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 30,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923966.0842345,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 31,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923966.5907857,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 32,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923967.12088,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 33,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923967.60058,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F6_04_s3_949254",
+      "agent": "B3",
+      "step": 34,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923968.0547178,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

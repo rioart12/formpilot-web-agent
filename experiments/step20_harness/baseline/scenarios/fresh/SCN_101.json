@@ -1,0 +1,33 @@
+{
+  "id": "SCN_101",
+  "name": "Fresh Desktop Launch CMD",
+  "category": "A_DESKTOP",
+  "command": "Buka cmd",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "OPEN",
+    "capability": "desktop_app",
+    "subtasks_min": 1,
+    "subtasks_max": 1,
+    "external_state": {
+      "process": "cmd.exe",
+      "running": true
+    },
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "terminate_process",
+      "name": "cmd.exe"
+    }
+  ],
+  "is_fresh": true,
+  "paired_scenario_id": null
+}

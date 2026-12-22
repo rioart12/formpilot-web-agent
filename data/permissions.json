@@ -1,0 +1,52 @@
+[
+  {
+    "id": "PERM_2bcd33f599",
+    "capability": "desktop_app",
+    "action": "launch",
+    "status": "GRANTED",
+    "description": "Restore after test",
+    "granted_at": 1791294203.8365867,
+    "updated_at": 1791294203.8365867,
+    "details": {}
+  },
+  {
+    "id": "PERM_8eaccec7d5",
+    "capability": "desktop_app",
+    "action": null,
+    "status": "GRANTED",
+    "description": "",
+    "granted_at": 1790252941.0769145,
+    "updated_at": 1790252941.0769145,
+    "details": {}
+  },
+  {
+    "id": "PERM_8d8c051ad9",
+    "capability": "terminal",
+    "action": "execute",
+    "status": "GRANTED",
+    "description": "",
+    "granted_at": 1791294205.4691875,
+    "updated_at": 1791294205.4691875,
+    "details": {}
+  },
+  {
+    "id": "PERM_cfc361b272",
+    "capability": "filesystem",
+    "action": "write",
+    "status": "GRANTED",
+    "description": "",
+    "granted_at": 1791294205.4602275,
+    "updated_at": 1791294205.4602275,
+    "details": {}
+  },
+  {
+    "id": "PERM_f348c0a1c6",
+    "capability": "filesystem",
+    "action": "read",
+    "status": "GRANTED",
+    "description": "",
+    "granted_at": 1791294205.4644995,
+    "updated_at": 1791294205.4644995,
+    "details": {}
+  }
+]

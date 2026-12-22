@@ -1,0 +1,1172 @@
+[
+  {
+    "id": "EXP_e9825caf04",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790221369.448405,
+    "updated_at": 1791296721.8120174,
+    "last_used_at": 1791296721.8120174,
+    "use_count": 1935
+  },
+  {
+    "id": "EXP_a06a3eba48",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790221407.0338924,
+    "updated_at": 1791296721.8251436,
+    "last_used_at": 1791296721.8251436,
+    "use_count": 1934
+  },
+  {
+    "id": "EXP_e2ad721edb",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790221549.9121554,
+    "updated_at": 1791296721.8341734,
+    "last_used_at": 1791296721.8341734,
+    "use_count": 1925
+  },
+  {
+    "id": "EXP_c99210f143",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790222705.9889781,
+    "updated_at": 1791296721.8512301,
+    "last_used_at": 1791296721.8512301,
+    "use_count": 1889
+  },
+  {
+    "id": "EXP_cec0ca1be6",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790222967.6790159,
+    "updated_at": 1791296721.8648903,
+    "last_used_at": 1791296721.8648903,
+    "use_count": 1868
+  },
+  {
+    "id": "EXP_73325c810d",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790224145.9878836,
+    "updated_at": 1791296721.8892772,
+    "last_used_at": 1791296721.8892772,
+    "use_count": 1853
+  },
+  {
+    "id": "EXP_2e56441cd2",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790224372.4796941,
+    "updated_at": 1791296721.899992,
+    "last_used_at": 1791296721.899992,
+    "use_count": 1825
+  },
+  {
+    "id": "EXP_d99db5d547",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790224513.5950828,
+    "updated_at": 1791296721.9125352,
+    "last_used_at": 1791296721.9125352,
+    "use_count": 1823
+  },
+  {
+    "id": "EXP_aa1712ead1",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790231722.1281462,
+    "updated_at": 1791296721.9218245,
+    "last_used_at": 1791296721.9218245,
+    "use_count": 1773
+  },
+  {
+    "id": "EXP_834916ece1",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790231769.354687,
+    "updated_at": 1791296721.9328618,
+    "last_used_at": 1791296721.9328618,
+    "use_count": 1760
+  },
+  {
+    "id": "EXP_e587641a79",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790232101.6546643,
+    "updated_at": 1791296721.942896,
+    "last_used_at": 1791296721.942896,
+    "use_count": 1758
+  },
+  {
+    "id": "EXP_488d7a4f68",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790234997.7367854,
+    "updated_at": 1791296721.9593585,
+    "last_used_at": 1791296721.9593585,
+    "use_count": 1702
+  },
+  {
+    "id": "EXP_d48cf11b96",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790236523.4686296,
+    "updated_at": 1791296721.972798,
+    "last_used_at": 1791296721.972798,
+    "use_count": 1702
+  },
+  {
+    "id": "EXP_b12b668793",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790236855.9392822,
+    "updated_at": 1791296721.9830158,
+    "last_used_at": 1791296721.9830158,
+    "use_count": 1668
+  },
+  {
+    "id": "EXP_dc42b4492b",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790237021.9358573,
+    "updated_at": 1791296721.9962902,
+    "last_used_at": 1791296721.9962902,
+    "use_count": 1668
+  },
+  {
+    "id": "EXP_4006483130",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790240237.1714814,
+    "updated_at": 1791296722.0093448,
+    "last_used_at": 1791296722.0093448,
+    "use_count": 1630
+  },
+  {
+    "id": "EXP_cfa0cc1972",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790240651.7584028,
+    "updated_at": 1791296722.0265374,
+    "last_used_at": 1791296722.0265374,
+    "use_count": 1628
+  },
+  {
+    "id": "EXP_c7867aaa90",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790247147.1366994,
+    "updated_at": 1791296722.0395334,
+    "last_used_at": 1791296722.0395334,
+    "use_count": 1611
+  },
+  {
+    "id": "EXP_9a1a14e4f9",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790247346.7676063,
+    "updated_at": 1791296722.0515742,
+    "last_used_at": 1791296722.0515742,
+    "use_count": 1596
+  },
+  {
+    "id": "EXP_2b96d93782",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790248114.2686136,
+    "updated_at": 1791296722.0640273,
+    "last_used_at": 1791296722.0640273,
+    "use_count": 1574
+  },
+  {
+    "id": "EXP_c42c2423c0",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790248212.060405,
+    "updated_at": 1791296722.0890305,
+    "last_used_at": 1791296722.0890305,
+    "use_count": 1545
+  },
+  {
+    "id": "EXP_348d3bb444",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790248960.042107,
+    "updated_at": 1791296722.1037273,
+    "last_used_at": 1791296722.1037273,
+    "use_count": 1543
+  },
+  {
+    "id": "EXP_9acaac90a7",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790250250.855062,
+    "updated_at": 1791296722.1186502,
+    "last_used_at": 1791296722.1186502,
+    "use_count": 1509
+  },
+  {
+    "id": "EXP_5a029dacac",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790252248.8117814,
+    "updated_at": 1791296722.1392114,
+    "last_used_at": 1791296722.1387007,
+    "use_count": 1451
+  },
+  {
+    "id": "EXP_3045e583d2",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790252497.7417946,
+    "updated_at": 1791296722.150217,
+    "last_used_at": 1791296722.150217,
+    "use_count": 1428
+  },
+  {
+    "id": "EXP_b594dfabf1",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790252586.069281,
+    "updated_at": 1791296722.1664176,
+    "last_used_at": 1791296722.1650875,
+    "use_count": 1426
+  },
+  {
+    "id": "EXP_ea8f829b2d",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790253076.0839279,
+    "updated_at": 1791296722.1865559,
+    "last_used_at": 1791296722.1865559,
+    "use_count": 1369
+  },
+  {
+    "id": "EXP_5e8c89668f",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790253164.9704058,
+    "updated_at": 1791296722.200073,
+    "last_used_at": 1791296722.200073,
+    "use_count": 1366
+  },
+  {
+    "id": "EXP_6c68e995e9",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790402812.581631,
+    "updated_at": 1791296722.2169309,
+    "last_used_at": 1791296722.2169309,
+    "use_count": 1259
+  },
+  {
+    "id": "EXP_dded2c2e10",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790495535.0975344,
+    "updated_at": 1791296722.2292159,
+    "last_used_at": 1791296722.2292159,
+    "use_count": 1195
+  },
+  {
+    "id": "EXP_00be4dc4e1",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790495767.3011384,
+    "updated_at": 1791296722.2401326,
+    "last_used_at": 1791296722.2401326,
+    "use_count": 1193
+  },
+  {
+    "id": "EXP_132e8ae2d3",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790497566.401516,
+    "updated_at": 1791296722.2505016,
+    "last_used_at": 1791296722.2505016,
+    "use_count": 1153
+  },
+  {
+    "id": "EXP_53678910a5",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790498980.6279554,
+    "updated_at": 1791296722.260398,
+    "last_used_at": 1791296722.260398,
+    "use_count": 1125
+  },
+  {
+    "id": "EXP_1145a3e5b6",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790503337.409981,
+    "updated_at": 1791296722.274676,
+    "last_used_at": 1791296722.274676,
+    "use_count": 1088
+  },
+  {
+    "id": "EXP_15af7b11d8",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790505150.5232847,
+    "updated_at": 1791296722.2842343,
+    "last_used_at": 1791296722.2842343,
+    "use_count": 1018
+  },
+  {
+    "id": "EXP_b7ed8eee18",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790517363.6430254,
+    "updated_at": 1791296722.2991145,
+    "last_used_at": 1791296722.2991145,
+    "use_count": 899
+  },
+  {
+    "id": "EXP_c2d2cd10e0",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790517570.3322349,
+    "updated_at": 1791296722.3102334,
+    "last_used_at": 1791296722.3102334,
+    "use_count": 862
+  },
+  {
+    "id": "EXP_661b78aad4",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790518165.7077782,
+    "updated_at": 1791296722.3199654,
+    "last_used_at": 1791296722.3199654,
+    "use_count": 821
+  },
+  {
+    "id": "EXP_997591f59a",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790518422.7343025,
+    "updated_at": 1791296722.3317149,
+    "last_used_at": 1791296722.3317149,
+    "use_count": 787
+  },
+  {
+    "id": "EXP_4c4148ac8e",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790519241.0516315,
+    "updated_at": 1791296722.3458433,
+    "last_used_at": 1791296722.3458433,
+    "use_count": 700
+  },
+  {
+    "id": "EXP_8525ff1f2c",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790569094.1824799,
+    "updated_at": 1791296722.362404,
+    "last_used_at": 1791296722.362404,
+    "use_count": 659
+  },
+  {
+    "id": "EXP_a95164d879",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790576702.654198,
+    "updated_at": 1791296722.3752778,
+    "last_used_at": 1791296722.3752778,
+    "use_count": 450
+  },
+  {
+    "id": "EXP_490a15bd27",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790577464.3747237,
+    "updated_at": 1791296722.3895698,
+    "last_used_at": 1791296722.3895698,
+    "use_count": 381
+  },
+  {
+    "id": "EXP_9bac73c2a0",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1790580790.6527886,
+    "updated_at": 1791296722.4021018,
+    "last_used_at": 1791296722.4021018,
+    "use_count": 312
+  },
+  {
+    "id": "EXP_2356288d62",
+    "task_signature": "api_exp_test",
+    "task_description": "API test interaction",
+    "context": {},
+    "actions": [],
+    "observations": [],
+    "outcome": {},
+    "user_feedback": null,
+    "lessons": [
+      "Use API endpoint"
+    ],
+    "scope": "TASK",
+    "scope_id": null,
+    "confidence": 0.8,
+    "status": "VALIDATED",
+    "source": "reflection_engine",
+    "evidence": [
+      "validated_by: validation_check"
+    ],
+    "supersedes": null,
+    "created_at": 1791294233.5368378,
+    "updated_at": 1791296722.4155777,
+    "last_used_at": 1791296722.4155777,
+    "use_count": 29
+  }
+]

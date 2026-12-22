@@ -1,0 +1,34 @@
+{
+  "form_id": "F4_03",
+  "category": "F4",
+  "file_name": "f4_03_hardware_rma.html",
+  "title": "Hardware RMA Cascade",
+  "task_instruction": "Issue RMA for defective power hardware with battery batch ID and depot.",
+  "user_profile": {
+    "device_sku": "ROUTER-AX50",
+    "claim_reason": "Defective",
+    "defect_classification": "Power",
+    "battery_batch_id": "BAT-2024-Q1",
+    "rma_depot": "Depot-Frankfurt"
+  },
+  "dependencies": [
+    {
+      "source": "claim_reason",
+      "condition_value": "Defective",
+      "effect": "REVEALS",
+      "target": "defect_classification"
+    },
+    {
+      "source": "defect_classification",
+      "condition_value": "Power",
+      "effect": "REVEALS",
+      "target": "battery_batch_id"
+    },
+    {
+      "source": "defect_classification",
+      "condition_value": "Power",
+      "effect": "REVEALS",
+      "target": "rma_depot"
+    }
+  ]
+}

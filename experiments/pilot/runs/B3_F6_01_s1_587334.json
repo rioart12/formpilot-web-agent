@@ -1,0 +1,338 @@
+{
+  "metrics": {
+    "run_id": "B3_F6_01_s1_587334",
+    "agent_id": "B3",
+    "form_id": "F6_01",
+    "category": "F6",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 2,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 20,
+    "backtracking_count": 7,
+    "probe_cost": 16,
+    "completion_steps": 20,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "fill",
+        "target": "loan_amount",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923589.1857903,
+      "state_changed": true,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "fill",
+        "target": "loan_amount",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923589.1857903,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 2,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "fill",
+        "target": "guarantor_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923590.4259176,
+      "state_changed": false,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "fill",
+        "target": "guarantor_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923590.4259176,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "fill",
+        "target": "monthly_income",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923591.8223424,
+      "state_changed": true,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 5,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "fill",
+        "target": "monthly_income",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923591.8223424,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 6,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "select",
+        "target": "loan_term_months",
+        "value": "24"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923592.8318954,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 7,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "select",
+        "target": "loan_term_months",
+        "value": "12"
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923592.8318954,
+      "state_changed": false,
+      "rationale": "Restore prior value '12' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 8,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "fill",
+        "target": "monthly_income",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923594.2710884,
+      "state_changed": true,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 9,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "fill",
+        "target": "monthly_income",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923594.2710884,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 10,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "select",
+        "target": "loan_term_months",
+        "value": "36"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923595.2224505,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 11,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "select",
+        "target": "loan_term_months",
+        "value": "12"
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923595.2224505,
+      "state_changed": false,
+      "rationale": "Restore prior value '12' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 12,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "select",
+        "target": "loan_term_months",
+        "value": "36"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923596.170475,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 13,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "select",
+        "target": "loan_term_months",
+        "value": "12"
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923596.170475,
+      "state_changed": false,
+      "rationale": "Restore prior value '12' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 14,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "select",
+        "target": "loan_term_months",
+        "value": "36"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923597.1616364,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 15,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "select",
+        "target": "loan_term_months",
+        "value": "12"
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923597.1616364,
+      "state_changed": false,
+      "rationale": "Restore prior value '12' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 16,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "fill",
+        "target": "monthly_income",
+        "value": "1000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923598.018668,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 17,
+      "observation_hash": "99438fc0492bf856",
+      "action": {
+        "op": "fill",
+        "target": "loan_amount",
+        "value": "10000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923598.804743,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 18,
+      "observation_hash": "b6cfa5c0738ff453",
+      "action": {
+        "op": "fill",
+        "target": "guarantor_name",
+        "value": "Robert Smith"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923599.4199557,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F6_01_s1_587334",
+      "agent": "B3",
+      "step": 19,
+      "observation_hash": "dc61a98e75a69cf5",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923600.0303957,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

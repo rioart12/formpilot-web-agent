@@ -1,0 +1,346 @@
+{
+  "metrics": {
+    "run_id": "ASD_F2_04_s2_667673",
+    "agent_id": "ASD",
+    "form_id": "F2_04",
+    "category": "F2",
+    "random_seed": 2,
+    "task_success": true,
+    "dependency_precision": 0.36363636363636365,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.5333333333333333,
+    "true_positives": 4,
+    "false_positives": 7,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 2,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "fill",
+        "target": "member_name",
+        "value": "George Sterling"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0841
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_04_s2_667673",
+      "agent": "ASD",
+      "step": 0,
+      "observation_hash": "6a6bca35b58e23c4",
+      "action": {
+        "op": "fill",
+        "target": "member_name",
+        "value": "George Sterling"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923668.511433,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.0841,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 1,
+      "probe": {
+        "op": "select",
+        "target": "membership_tier",
+        "value": "VIP"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0768,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0649
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_04_s2_667673",
+      "agent": "ASD",
+      "step": 1,
+      "observation_hash": "c892f5266ab5bf8d",
+      "action": {
+        "op": "select",
+        "target": "membership_tier",
+        "value": "VIP"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923668.9233577,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'VIP'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 1,
+      "score": 0.0649,
+      "inferred_effects": [
+        "REVEALS",
+        "REVEALS",
+        "REQUIRES",
+        "REQUIRES",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_04_s2_667673",
+      "agent": "ASD",
+      "step": 2,
+      "observation_hash": "a231e5f1b9ac475e",
+      "action": {
+        "op": "fill",
+        "target": "concierge_preference",
+        "value": "West Wing Desk"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923669.3854446,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for concierge_preference",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "member_name",
+        "membership_tier"
+      ],
+      "remaining_goals": [
+        "concierge_preference",
+        "lounge_pass_id"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "concierge_preference",
+          "value": "West Wing Desk",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for concierge_preference"
+        },
+        "goal_affected": "concierge_preference",
+        "supporting_edges": [],
+        "current_context": {
+          "member_name": "George Sterling",
+          "membership_tier": "VIP"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_04_s2_667673",
+      "agent": "ASD",
+      "step": 3,
+      "observation_hash": "7906434f929bd84c",
+      "action": {
+        "op": "fill",
+        "target": "lounge_pass_id",
+        "value": "VIP-9941"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923669.9052947,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for lounge_pass_id",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "member_name",
+        "membership_tier",
+        "concierge_preference"
+      ],
+      "remaining_goals": [
+        "lounge_pass_id"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "lounge_pass_id",
+          "value": "VIP-9941",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for lounge_pass_id"
+        },
+        "goal_affected": "lounge_pass_id",
+        "supporting_edges": [],
+        "current_context": {
+          "member_name": "George Sterling",
+          "membership_tier": "VIP",
+          "concierge_preference": "West Wing Desk"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_04_s2_667673",
+      "agent": "ASD",
+      "step": 4,
+      "observation_hash": "038dac79a28a1414",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923670.44732,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "member_name",
+        "membership_tier",
+        "concierge_preference",
+        "lounge_pass_id"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "member_name": "George Sterling",
+          "membership_tier": "VIP",
+          "concierge_preference": "West Wing Desk",
+          "lounge_pass_id": "VIP-9941"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "member_name",
+      "condition_value": "George Sterling",
+      "effect": "CHANGES_VALIDATION",
+      "target": "member_name",
+      "first_observed_step": 0
+    },
+    {
+      "source": "membership_tier",
+      "condition_value": "VIP",
+      "effect": "REVEALS",
+      "target": "concierge_preference",
+      "first_observed_step": 1
+    },
+    {
+      "source": "membership_tier",
+      "condition_value": "VIP",
+      "effect": "REVEALS",
+      "target": "lounge_pass_id",
+      "first_observed_step": 1
+    },
+    {
+      "source": "membership_tier",
+      "condition_value": "VIP",
+      "effect": "REQUIRES",
+      "target": "concierge_preference",
+      "first_observed_step": 1
+    },
+    {
+      "source": "membership_tier",
+      "condition_value": "VIP",
+      "effect": "REQUIRES",
+      "target": "lounge_pass_id",
+      "first_observed_step": 1
+    },
+    {
+      "source": "membership_tier",
+      "condition_value": "VIP",
+      "effect": "CHANGES_VALIDATION",
+      "target": "concierge_preference",
+      "first_observed_step": 1
+    },
+    {
+      "source": "membership_tier",
+      "condition_value": "VIP",
+      "effect": "CHANGES_VALIDATION",
+      "target": "membership_tier",
+      "first_observed_step": 1
+    },
+    {
+      "source": "membership_tier",
+      "condition_value": "VIP",
+      "effect": "CHANGES_VALIDATION",
+      "target": "lounge_pass_id",
+      "first_observed_step": 1
+    },
+    {
+      "source": "concierge_preference",
+      "condition_value": "West Wing Desk",
+      "effect": "CHANGES_VALIDATION",
+      "target": "concierge_preference",
+      "first_observed_step": 2
+    },
+    {
+      "source": "lounge_pass_id",
+      "condition_value": "VIP-9941",
+      "effect": "CHANGES_VALIDATION",
+      "target": "lounge_pass_id",
+      "first_observed_step": 3
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 4
+    }
+  ]
+}

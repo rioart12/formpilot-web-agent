@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F2_02: Vehicle Insurance Quote</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:520px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.hidden-section{display:none;margin-top:12px;padding:16px;background:#f3f4f6;border-radius:6px;border-left:4px solid #3b82f6}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Vehicle Insurance Quote</h2>
+    <form id="insurance-form">
+      <div class="form-group"><label for="vehicle_type">Vehicle Type *</label><select id="vehicle_type" name="vehicle_type" required><option value="">-- Select --</option><option value="Car">Passenger Car</option><option value="Motorcycle">Motorcycle</option></select></div>
+      <div class="form-group"><label for="driver_name">Primary Driver Name *</label><input type="text" id="driver_name" name="driver_name" required></div>
+      <div id="motorcycle_section" class="hidden-section">
+        <div class="form-group"><label for="helmet_brand">DOT Helmet Brand *</label><input type="text" id="helmet_brand" name="helmet_brand"></div>
+        <div class="form-group"><label for="engine_cc">Engine Displacement (CC) *</label><input type="number" id="engine_cc" name="engine_cc"></div>
+      </div>
+      <div id="car_section" class="hidden-section">
+        <div class="form-group"><label for="car_body_type">Car Body Style *</label><select id="car_body_type" name="car_body_type"><option value="Sedan">Sedan</option><option value="SUV">SUV</option></select></div>
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Calculate Quote</button>
+      <div id="submission_status" class="success-msg">Insurance quote calculated successfully!</div>
+    </form>
+  </div>
+  <script>
+    const vt = document.getElementById('vehicle_type');
+    const ms = document.getElementById('motorcycle_section');
+    const cs = document.getElementById('car_section');
+    const hb = document.getElementById('helmet_brand');
+    const cc = document.getElementById('engine_cc');
+    vt.addEventListener('change', function() {
+      if(this.value === 'Motorcycle') {
+        ms.style.display = 'block'; cs.style.display = 'none';
+        hb.required = true; cc.required = true;
+      } else if(this.value === 'Car') {
+        ms.style.display = 'none'; cs.style.display = 'block';
+        hb.required = false; cc.required = false;
+      } else {
+        ms.style.display = 'none'; cs.style.display = 'none';
+        hb.required = false; cc.required = false;
+      }
+    });
+    document.getElementById('insurance-form').addEventListener('submit', function(e) {
+      e.preventDefault(); document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

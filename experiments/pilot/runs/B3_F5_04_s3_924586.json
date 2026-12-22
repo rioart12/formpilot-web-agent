@@ -1,0 +1,338 @@
+{
+  "metrics": {
+    "run_id": "B3_F5_04_s3_924586",
+    "agent_id": "B3",
+    "form_id": "F5_04",
+    "category": "F5",
+    "random_seed": 3,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 20,
+    "backtracking_count": 8,
+    "probe_cost": 16,
+    "completion_steps": 20,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "fill",
+        "target": "delegate_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923926.2095506,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "fill",
+        "target": "delegate_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923926.2095506,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 2,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": "Workshop"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923927.3478963,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923927.3478963,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": "Workshop"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923928.2751107,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 5,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923928.2761152,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 6,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "fill",
+        "target": "delegate_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923929.3737183,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 7,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "fill",
+        "target": "delegate_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923929.3737183,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 8,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": "General"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923930.3680563,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 9,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923930.3680563,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 10,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": "Workshop"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923931.2491493,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 11,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923931.2491493,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 12,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": "General"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923932.3169231,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 13,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923932.3169231,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 14,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": "Workshop"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923933.435494,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 15,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923933.435494,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 16,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "fill",
+        "target": "delegate_name",
+        "value": "Linus Sterling"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923934.0081174,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 17,
+      "observation_hash": "4460201d71bcd3f4",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": "Workshop"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923934.523741,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 18,
+      "observation_hash": "57b05301988dc0f9",
+      "action": {
+        "op": "fill",
+        "target": "github_handle",
+        "value": "lsterling"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923934.8975034,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F5_04_s3_924586",
+      "agent": "B3",
+      "step": 19,
+      "observation_hash": "8a8336b1c1dbc459",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923935.4036481,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

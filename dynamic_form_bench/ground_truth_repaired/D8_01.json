@@ -1,0 +1,50 @@
+{
+  "form_id": "D8_01",
+  "category": "D8",
+  "subclass": "State-Mutating Carrier Discovery",
+  "file_name": "d8_01_mutating_reset_registry.html",
+  "title": "Interstate Motor Carrier Safety Registry",
+  "real_world_analogue": "Commercial transport registry where carrier classification triggers specialized hazardous cargo certificate requirements.",
+  "task_instruction": "Register carrier for 'Silverline Express' with USDOT 'DOT-449102' and PHMSA certificate 'PHMSA-9921'.",
+  "user_profile": {
+    "carrier_name": "Silverline Express",
+    "dot_number": "DOT-449102",
+    "hazmat_reg_number": "PHMSA-9921"
+  },
+  "initial_visible_fields": [
+    "carrier_name",
+    "dot_number",
+    "operator_type",
+    "submit_btn"
+  ],
+  "latent_prerequisites": [
+    {
+      "source_field": "operator_type",
+      "action_op": "select",
+      "condition_value": "Hazardous Bulk",
+      "effect": "REVEALS",
+      "target_field": "hazmat_reg_number",
+      "is_in_user_profile": false
+    }
+  ],
+  "decoy_actions": [
+    { "source_field": "operator_type", "condition_value": "Private Fleet", "effect": "NO_EFFECT" },
+    { "source_field": "operator_type", "condition_value": "Commercial For-Hire", "effect": "NO_EFFECT" }
+  ],
+  "dependencies": [
+    {
+      "source": "operator_type",
+      "condition_value": "Hazardous Bulk",
+      "effect": "REVEALS",
+      "target": "hazmat_reg_number"
+    },
+    {
+      "source": "operator_type",
+      "condition_value": "Hazardous Bulk",
+      "effect": "REQUIRES",
+      "target": "hazmat_reg_number"
+    }
+  ],
+  "max_safe_probe_budget": 6,
+  "ground_truth_provenance": "Constructed independently for Phase 11.5B mechanism-discriminative suite."
+}

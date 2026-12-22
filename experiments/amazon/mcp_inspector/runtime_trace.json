@@ -1,0 +1,35 @@
+{
+  "test_run_id": "RUN_2026-09-21T08-16-08-944Z",
+  "protocol_version": "2025-11-25",
+  "transport": "Streamable HTTP",
+  "endpoint": "http://127.0.0.1:8000/mcp",
+  "overall_status": "VERIFIED_COMPLIANT",
+  "summary_of_tests": {
+    "client_handshake": "PASS",
+    "tool_discovery_12_tools": "PASS",
+    "real_d1_workflow": "PASS",
+    "idempotency_preservation": "PASS",
+    "session_boundary_isolation": "PASS",
+    "error_sanitization": "PASS"
+  },
+  "tools_verified": [
+    "inspect_url",
+    "inspect_form",
+    "interpret_task",
+    "map_task_to_fields",
+    "generate_probe",
+    "execute_safe_probe",
+    "observe_state_delta",
+    "confirm_effect",
+    "fill_field",
+    "validate_form",
+    "request_submission_confirmation",
+    "submit_form"
+  ],
+  "metrics": {
+    "p50_ms": 46.30190000000039,
+    "p95_ms": 645.3603000000003,
+    "max_ms": 1171.1696000000002
+  },
+  "timestamp": "2026-09-21T08:16:08.944Z"
+}

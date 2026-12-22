@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F1_02: Contact & Feedback</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:500px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select,textarea{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Customer Feedback Form</h2>
+    <form id="feedback-form">
+      <div class="form-group"><label for="customer_name">Customer Name *</label><input type="text" id="customer_name" name="customer_name" required></div>
+      <div class="form-group"><label for="contact_email">Email Address *</label><input type="email" id="contact_email" name="contact_email" required></div>
+      <div class="form-group"><label for="feedback_category">Category *</label><select id="feedback_category" name="feedback_category" required><option value="">-- Select --</option><option value="Support">Product Support</option><option value="Billing">Billing Issue</option><option value="Feature">Feature Request</option></select></div>
+      <div class="form-group"><label for="urgency_level">Urgency Level</label><select id="urgency_level" name="urgency_level"><option value="Low">Low</option><option value="Medium">Medium</option><option value="High">High</option></select></div>
+      <div class="form-group"><label for="comments">Comments *</label><input type="text" id="comments" name="comments" required></div>
+      <button type="submit" id="submit_btn" class="btn">Send Feedback</button>
+      <div id="submission_status" class="success-msg">Feedback submitted successfully!</div>
+    </form>
+  </div>
+  <script>document.getElementById('feedback-form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('submission_status').style.display='block';});</script>
+</body>
+</html>

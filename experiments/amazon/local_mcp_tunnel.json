@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-09-22T05:59:23Z",
+  "tunnel_provider": "Cloudflare Tunnel (trycloudflare)",
+  "local_origin": "http://127.0.0.1:8000",
+  "public_https_origin": "https://mothers-greensboro-next-frequently.trycloudflare.com",
+  "mcp_endpoint": "https://mothers-greensboro-next-frequently.trycloudflare.com/mcp",
+  "transport": "Streamable HTTP",
+  "protocol_version": "2025-11-25",
+  "tools_count": 12,
+  "verified_live": true
+}

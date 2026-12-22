@@ -1,0 +1,39 @@
+{
+  "form_id": "F3_04",
+  "category": "F3",
+  "file_name": "f3_04_banking_compliance.html",
+  "title": "Private Banking Account Setup",
+  "task_instruction": "Establish private trust account with beneficiary, trustee name, and wealth source.",
+  "user_profile": {
+    "beneficiary_name": "Julia Roberts",
+    "account_structure": "Trust",
+    "trustee_name": "Geneva Fiduciary SA",
+    "source_of_wealth": "Real Estate Liquidation"
+  },
+  "dependencies": [
+    {
+      "source": "account_structure",
+      "condition_value": "Trust",
+      "effect": "REVEALS",
+      "target": "trustee_name"
+    },
+    {
+      "source": "account_structure",
+      "condition_value": "Trust",
+      "effect": "REVEALS",
+      "target": "source_of_wealth"
+    },
+    {
+      "source": "account_structure",
+      "condition_value": "Trust",
+      "effect": "REQUIRES",
+      "target": "trustee_name"
+    },
+    {
+      "source": "account_structure",
+      "condition_value": "Trust",
+      "effect": "REQUIRES",
+      "target": "source_of_wealth"
+    }
+  ]
+}

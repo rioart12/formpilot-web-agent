@@ -1,0 +1,30 @@
+{
+  "session_d1_a": {
+    "id": "MCP_ISOL_D1A_1a0c3094a02",
+    "visible_field_ids": [
+      "applicant_name",
+      "institution",
+      "academic_track"
+    ]
+  },
+  "session_d2": {
+    "id": "MCP_ISOL_D2_1a0c3094a02",
+    "visible_field_ids": [
+      "account_holder",
+      "transfer_amount",
+      "transfer_type",
+      "notification_alert"
+    ],
+    "d1_leakage": []
+  },
+  "session_d1_b": {
+    "id": "MCP_ISOL_D1B_1a0c3094a02",
+    "visible_field_ids": [
+      "applicant_name",
+      "institution",
+      "academic_track"
+    ],
+    "d2_leakage": []
+  },
+  "is_strictly_isolated": true
+}

@@ -1,0 +1,355 @@
+{
+  "record": {
+    "trial_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+    "form_id": "D7_01",
+    "variant": "V1_RandomSafeProbe",
+    "seed": 42,
+    "timestamp": 1789958266.7515574,
+    "success": 0,
+    "completion_steps": 20,
+    "invalid_actions": 0,
+    "backtracking": 0,
+    "probe_count": 10,
+    "probe_cost": 10,
+    "discovered_edges": 0,
+    "confirmed_edges": 0,
+    "state_effect_precision": 0.0,
+    "state_effect_recall": 0.0,
+    "state_effect_f1": 0.0,
+    "restoration_success": 1.0,
+    "relevant_probe_count": 5,
+    "total_probe_candidates": 6,
+    "replanning_count": 0,
+    "final_error": "STEP_LIMIT",
+    "termination_reason": "STEP_LIMIT"
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent_name": "V1_RandomSafeProbe",
+      "form_id": "D7_01",
+      "task_id": "TASK_D7_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 0,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "fill",
+        "target": "booking_ref",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958259.255643,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 1,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "fill",
+        "target": "booking_ref",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789958259.2572608,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 2,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "fill",
+        "target": "client_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958260.1139674,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 3,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "fill",
+        "target": "client_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789958260.1151953,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 4,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "select",
+        "target": "freight_tier",
+        "value": "Perishable Cold"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958260.940427,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 5,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "select",
+        "target": "freight_tier",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789958260.942536,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 6,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "select",
+        "target": "freight_tier",
+        "value": "Priority Overnight"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958261.7697425,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 7,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "select",
+        "target": "freight_tier",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789958261.7710733,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 8,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "select",
+        "target": "freight_tier",
+        "value": "Priority Overnight"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958262.5967429,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 9,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "select",
+        "target": "freight_tier",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789958262.598751,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 10,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "select",
+        "target": "freight_tier",
+        "value": "Standard Ground"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958263.4240754,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 11,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "select",
+        "target": "freight_tier",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789958263.4260836,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 12,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "fill",
+        "target": "booking_ref",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958264.2511795,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 13,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "fill",
+        "target": "booking_ref",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789958264.2522051,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 14,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "fill",
+        "target": "booking_ref",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958265.0790315,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 15,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "fill",
+        "target": "booking_ref",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789958265.080036,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 16,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "select",
+        "target": "freight_tier",
+        "value": "Ocean Intermodal"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958265.909077,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 17,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "select",
+        "target": "freight_tier",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789958265.9114254,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 18,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "fill",
+        "target": "client_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958266.742044,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "EXP_V1_RandomSafeProbe_D7_01_s42_258142",
+      "agent": "V1_RandomSafeProbe",
+      "step": 19,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "fill",
+        "target": "client_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789958266.7431886,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    }
+  ],
+  "discovered_edges": []
+}

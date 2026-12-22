@@ -1,0 +1,11 @@
+{
+  "transport": "Streamable HTTP",
+  "protocolVersion": "2025-11-25",
+  "endpoint": "http://127.0.0.1:8000/mcp",
+  "clientInfo": {
+    "name": "mcp-official-inspector",
+    "version": "1.0.0"
+  },
+  "connectionLatencyMs": 169.92399999999998,
+  "timestamp": "2026-09-21T08:15:49.284Z"
+}

@@ -1,0 +1,345 @@
+{
+  "metrics": {
+    "run_id": "A4_F2_01_s1_986491",
+    "agent_id": "A4",
+    "form_id": "F2_01",
+    "category": "F2",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.36363636363636365,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.5333333333333333,
+    "true_positives": 4,
+    "false_positives": 7,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 1,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "select",
+        "target": "applicant_type",
+        "value": "Student"
+      },
+      "components": {
+        "semantic_relevance": 0.95,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.2721,
+        "uncertainty": 0.19,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.4491
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F2_01_s1_986491",
+      "agent": "A4",
+      "step": 0,
+      "observation_hash": "1a31c73708896e0b",
+      "action": {
+        "op": "select",
+        "target": "applicant_type",
+        "value": "Student"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923987.4484754,
+      "state_changed": true,
+      "rationale": "Hypothesis probe: Selecting 'Student' is semantically required to reveal academic institution fields.",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.4491,
+      "inferred_effects": [
+        "REVEALS",
+        "REVEALS",
+        "REQUIRES",
+        "REQUIRES",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F2_01_s1_986491",
+      "agent": "A4",
+      "step": 1,
+      "observation_hash": "147e0109165c9e35",
+      "action": {
+        "op": "fill",
+        "target": "full_name",
+        "value": "Alice Smith"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923988.08941,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for full_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_type"
+      ],
+      "remaining_goals": [
+        "full_name",
+        "university_name",
+        "student_id"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "full_name",
+          "value": "Alice Smith",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for full_name"
+        },
+        "goal_affected": "full_name",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_type": "Student"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F2_01_s1_986491",
+      "agent": "A4",
+      "step": 2,
+      "observation_hash": "6e0a78ff6abd7da9",
+      "action": {
+        "op": "fill",
+        "target": "university_name",
+        "value": "MIT"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923988.7551062,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for university_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_type",
+        "full_name"
+      ],
+      "remaining_goals": [
+        "university_name",
+        "student_id"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "university_name",
+          "value": "MIT",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for university_name"
+        },
+        "goal_affected": "university_name",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_type": "Student",
+          "full_name": "Alice Smith"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F2_01_s1_986491",
+      "agent": "A4",
+      "step": 3,
+      "observation_hash": "e825d6eef32a7095",
+      "action": {
+        "op": "fill",
+        "target": "student_id",
+        "value": "ST12345"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923989.314413,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for student_id",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_type",
+        "full_name",
+        "university_name"
+      ],
+      "remaining_goals": [
+        "student_id"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "student_id",
+          "value": "ST12345",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for student_id"
+        },
+        "goal_affected": "student_id",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_type": "Student",
+          "full_name": "Alice Smith",
+          "university_name": "MIT"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F2_01_s1_986491",
+      "agent": "A4",
+      "step": 4,
+      "observation_hash": "0b791ae118c78c8d",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923989.9307406,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_type",
+        "full_name",
+        "university_name",
+        "student_id"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_type": "Student",
+          "full_name": "Alice Smith",
+          "university_name": "MIT",
+          "student_id": "ST12345"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "applicant_type",
+      "condition_value": "Student",
+      "effect": "REVEALS",
+      "target": "university_name",
+      "first_observed_step": 0
+    },
+    {
+      "source": "applicant_type",
+      "condition_value": "Student",
+      "effect": "REVEALS",
+      "target": "student_id",
+      "first_observed_step": 0
+    },
+    {
+      "source": "applicant_type",
+      "condition_value": "Student",
+      "effect": "REQUIRES",
+      "target": "university_name",
+      "first_observed_step": 0
+    },
+    {
+      "source": "applicant_type",
+      "condition_value": "Student",
+      "effect": "REQUIRES",
+      "target": "student_id",
+      "first_observed_step": 0
+    },
+    {
+      "source": "applicant_type",
+      "condition_value": "Student",
+      "effect": "CHANGES_VALIDATION",
+      "target": "university_name",
+      "first_observed_step": 0
+    },
+    {
+      "source": "applicant_type",
+      "condition_value": "Student",
+      "effect": "CHANGES_VALIDATION",
+      "target": "applicant_type",
+      "first_observed_step": 0
+    },
+    {
+      "source": "applicant_type",
+      "condition_value": "Student",
+      "effect": "CHANGES_VALIDATION",
+      "target": "student_id",
+      "first_observed_step": 0
+    },
+    {
+      "source": "full_name",
+      "condition_value": "Alice Smith",
+      "effect": "CHANGES_VALIDATION",
+      "target": "full_name",
+      "first_observed_step": 1
+    },
+    {
+      "source": "university_name",
+      "condition_value": "MIT",
+      "effect": "CHANGES_VALIDATION",
+      "target": "university_name",
+      "first_observed_step": 2
+    },
+    {
+      "source": "student_id",
+      "condition_value": "ST12345",
+      "effect": "CHANGES_VALIDATION",
+      "target": "student_id",
+      "first_observed_step": 3
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 4
+    }
+  ]
+}

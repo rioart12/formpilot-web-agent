@@ -1,0 +1,105 @@
+{
+  "metrics": {
+    "run_id": "B1_F3_01_s1_497801",
+    "agent_id": "B1",
+    "form_id": "F3_01",
+    "category": "F3",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 4,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F3_01_s1_497801",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "9204074ac03e4685",
+      "action": {
+        "op": "fill",
+        "target": "filer_name",
+        "value": "Helena Vance"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923498.6392174,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'filer_name' from user profile."
+    },
+    {
+      "run_id": "B1_F3_01_s1_497801",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "f192af6bb914cf47",
+      "action": {
+        "op": "select",
+        "target": "residency_status",
+        "value": "Expatriate"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923499.213349,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'residency_status' from user profile."
+    },
+    {
+      "run_id": "B1_F3_01_s1_497801",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "696d79a0a7792cf3",
+      "action": {
+        "op": "fill",
+        "target": "foreign_tin",
+        "value": "DE-9948271"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923499.7350624,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'foreign_tin' from user profile."
+    },
+    {
+      "run_id": "B1_F3_01_s1_497801",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "313275f3d87b8401",
+      "action": {
+        "op": "fill",
+        "target": "tax_treaty_country",
+        "value": "Germany"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923500.2811706,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'tax_treaty_country' from user profile."
+    },
+    {
+      "run_id": "B1_F3_01_s1_497801",
+      "agent": "B1",
+      "step": 4,
+      "observation_hash": "df598d46568c20a9",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923500.8407195,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

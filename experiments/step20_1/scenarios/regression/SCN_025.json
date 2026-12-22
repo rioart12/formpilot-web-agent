@@ -1,0 +1,36 @@
+{
+  "id": "SCN_025",
+  "name": "Resolve and Open Last File",
+  "category": "H_CONTEXTUAL",
+  "command": "Ambil file tadi dan buka",
+  "input_mode": "text",
+  "preconditions": [
+    {
+      "type": "register_artifact",
+      "name": "notes.txt",
+      "path": "notes.txt"
+    }
+  ],
+  "expected": {
+    "intent": "CONTEXT_OPEN",
+    "capability": "filesystem",
+    "subtasks_min": 1,
+    "subtasks_max": 2,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "delete_path",
+      "path": "notes.txt"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

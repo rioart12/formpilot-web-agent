@@ -1,0 +1,30 @@
+{
+  "id": "SCN_016",
+  "name": "Open Chrome Named Profile",
+  "category": "E_BROWSER_PROFILE",
+  "command": "Buka Chrome gunakan profile UPI",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "BROWSER_PROFILE",
+    "capability": "browser",
+    "subtasks_min": 1,
+    "subtasks_max": 1,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "terminate_process",
+      "name": "chrome.exe"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

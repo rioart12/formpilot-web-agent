@@ -1,0 +1,279 @@
+{
+  "tools": [
+    {
+      "name": "inspect_url",
+      "description": "Validates URL safety, checks supported protocols, and classifies automation feasibility.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Target web page URL to inspect"
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Optional session identifier"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "inspect_form",
+      "description": "Inspects visible form controls on the page and identifies unsatisfied user goals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "description": "Active session identifier"
+          }
+        },
+        "required": [
+          "session_id"
+        ]
+      }
+    },
+    {
+      "name": "interpret_task",
+      "description": "Parses natural-language user instructions into structured goals and entity values.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_instruction": {
+            "type": "string",
+            "description": "Natural language instruction from the user"
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Optional session identifier"
+          }
+        },
+        "required": [
+          "task_instruction"
+        ]
+      }
+    },
+    {
+      "name": "map_task_to_fields",
+      "description": "Maps structured task intent to candidate form fields deterministically with type validation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_intent": {
+            "type": "object",
+            "description": "Structured intent object or field values dictionary"
+          },
+          "form_schema": {
+            "type": "object",
+            "description": "Optional inspected form schema"
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Optional session identifier"
+          }
+        },
+        "required": [
+          "task_intent"
+        ]
+      }
+    },
+    {
+      "name": "generate_probe",
+      "description": "Generates semantic prior hypotheses and selects the optimal safe exploratory probe.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "description": "Active session identifier"
+          }
+        },
+        "required": [
+          "session_id"
+        ]
+      }
+    },
+    {
+      "name": "execute_safe_probe",
+      "description": "Dispatches an exploratory probe with verified DOM restoration and delta measurement.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "Target field control identifier"
+          },
+          "value": {
+            "description": "Probe value to test"
+          },
+          "op": {
+            "type": "string",
+            "description": "Interaction operation (e.g. select, fill)",
+            "default": "select"
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Active session identifier"
+          }
+        },
+        "required": [
+          "target",
+          "value",
+          "session_id"
+        ]
+      }
+    },
+    {
+      "name": "observe_state_delta",
+      "description": "Measures physical DOM mutation resulting from an action without restoring it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "Target field control identifier"
+          },
+          "value": {
+            "description": "Value to apply"
+          },
+          "op": {
+            "type": "string",
+            "description": "Interaction operation",
+            "default": "select"
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Active session identifier"
+          }
+        },
+        "required": [
+          "target",
+          "value",
+          "session_id"
+        ]
+      }
+    },
+    {
+      "name": "confirm_effect",
+      "description": "Registers a verified causal dependency edge in the Empirical Behavioral Graph.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Source field name"
+          },
+          "condition_value": {
+            "type": "string",
+            "description": "Value that triggers the effect"
+          },
+          "effect": {
+            "type": "string",
+            "description": "Taxonomy effect type (e.g. REVEALS, ENABLES)"
+          },
+          "target": {
+            "type": "string",
+            "description": "Target field revealed or modified"
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Active session identifier"
+          }
+        },
+        "required": [
+          "source",
+          "condition_value",
+          "effect",
+          "target",
+          "session_id"
+        ]
+      }
+    },
+    {
+      "name": "fill_field",
+      "description": "Fills a single visible form field with native dispatch and live DOM verification.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "Target field control identifier"
+          },
+          "value": {
+            "description": "Value to populate"
+          },
+          "op": {
+            "type": "string",
+            "description": "Interaction operation",
+            "default": "fill"
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Active session identifier"
+          }
+        },
+        "required": [
+          "target",
+          "value",
+          "session_id"
+        ]
+      }
+    },
+    {
+      "name": "validate_form",
+      "description": "Verifies that all required profile fields are visible, filled, and satisfied.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "description": "Active session identifier"
+          }
+        },
+        "required": [
+          "session_id"
+        ]
+      }
+    },
+    {
+      "name": "request_submission_confirmation",
+      "description": "Prepares pre-submission validation summary and confirmation metadata for user review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "description": "Active session identifier"
+          }
+        },
+        "required": [
+          "session_id"
+        ]
+      }
+    },
+    {
+      "name": "submit_form",
+      "description": "Dispatches the final form submission and verifies affirmative confirmation banner.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "submit_target": {
+            "type": "string",
+            "description": "Submit button selector or role",
+            "default": "submit_btn"
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Active session identifier"
+          }
+        },
+        "required": [
+          "session_id"
+        ]
+      }
+    }
+  ]
+}

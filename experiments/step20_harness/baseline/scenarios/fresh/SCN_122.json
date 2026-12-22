@@ -1,0 +1,37 @@
+{
+  "id": "SCN_122",
+  "name": "Fresh Multi-Step Document Workspace Organization",
+  "category": "G_LONG_HORIZON",
+  "command": "Buat folder Benchmarks, buat folder Results, lalu cek Python",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "MULTI_STEP_SETUP",
+    "capability": "filesystem",
+    "subtasks_min": 3,
+    "subtasks_max": 3,
+    "external_state": {
+      "path": "Benchmarks",
+      "exists": true
+    },
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "delete_path",
+      "path": "Benchmarks"
+    },
+    {
+      "type": "delete_path",
+      "path": "Results"
+    }
+  ],
+  "is_fresh": true,
+  "paired_scenario_id": null
+}

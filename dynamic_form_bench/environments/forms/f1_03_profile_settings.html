@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F1_03: User Profile Settings</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:500px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>User Profile Settings</h2>
+    <form id="profile-form">
+      <div class="form-group"><label for="username">Username *</label><input type="text" id="username" name="username" required></div>
+      <div class="form-group"><label for="display_name">Display Name *</label><input type="text" id="display_name" name="display_name" required></div>
+      <div class="form-group"><label for="timezone">Preferred Timezone *</label><select id="timezone" name="timezone" required><option value="">-- Select Timezone --</option><option value="UTC">UTC</option><option value="EST">Eastern Time (EST)</option><option value="PST">Pacific Time (PST)</option></select></div>
+      <div class="form-group"><label for="language">Interface Language</label><select id="language" name="language"><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option></select></div>
+      <button type="submit" id="submit_btn" class="btn">Save Settings</button>
+      <div id="submission_status" class="success-msg">Settings saved successfully!</div>
+    </form>
+  </div>
+  <script>document.getElementById('profile-form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('submission_status').style.display='block';});</script>
+</body>
+</html>

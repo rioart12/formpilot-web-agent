@@ -1,0 +1,58 @@
+{
+  "form_id": "D1_01",
+  "category": "D1",
+  "subclass": "Latent Prerequisite",
+  "file_name": "d1_01_grant_scholarship.html",
+  "title": "Academic Research Grant Application",
+  "real_world_analogue": "University research grant requiring active identification of academic track.",
+  "task_instruction": "Submit grant application for Dr. Robert Chen with institution 'Stanford' and lab grant code 'LAB-992'.",
+  "user_profile": {
+    "applicant_name": "Dr. Robert Chen",
+    "institution": "Stanford",
+    "grant_code": "LAB-992"
+  },
+  "initial_visible_fields": [
+    "applicant_name",
+    "institution",
+    "academic_track",
+    "submit_btn"
+  ],
+  "latent_prerequisites": [
+    {
+      "source_field": "academic_track",
+      "action_op": "select",
+      "condition_value": "Postdoctoral Research",
+      "effect": "REVEALS",
+      "target_field": "grant_code",
+      "is_in_user_profile": false
+    }
+  ],
+  "decoy_actions": [
+    {
+      "source_field": "academic_track",
+      "condition_value": "Undergraduate",
+      "effect": "NO_EFFECT"
+    },
+    {
+      "source_field": "academic_track",
+      "condition_value": "Masters",
+      "effect": "NO_EFFECT"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "academic_track",
+      "condition_value": "Postdoctoral Research",
+      "effect": "REVEALS",
+      "target": "grant_code"
+    },
+    {
+      "source": "academic_track",
+      "condition_value": "Postdoctoral Research",
+      "effect": "REQUIRES",
+      "target": "grant_code"
+    }
+  ],
+  "max_safe_probe_budget": 6,
+  "ground_truth_provenance": "Constructed independently for Phase 11.5 repaired benchmark."
+}

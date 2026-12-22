@@ -1,0 +1,39 @@
+{
+  "form_id": "F2_02",
+  "category": "F2",
+  "file_name": "f2_02_insurance_quote.html",
+  "title": "Vehicle Insurance Quote",
+  "task_instruction": "Calculate motorcycle insurance quote with driver name, helmet brand, and engine cc.",
+  "user_profile": {
+    "vehicle_type": "Motorcycle",
+    "driver_name": "Evelyn Reed",
+    "helmet_brand": "Shoei",
+    "engine_cc": "650"
+  },
+  "dependencies": [
+    {
+      "source": "vehicle_type",
+      "condition_value": "Motorcycle",
+      "effect": "REVEALS",
+      "target": "helmet_brand"
+    },
+    {
+      "source": "vehicle_type",
+      "condition_value": "Motorcycle",
+      "effect": "REVEALS",
+      "target": "engine_cc"
+    },
+    {
+      "source": "vehicle_type",
+      "condition_value": "Motorcycle",
+      "effect": "REQUIRES",
+      "target": "helmet_brand"
+    },
+    {
+      "source": "vehicle_type",
+      "condition_value": "Motorcycle",
+      "effect": "REQUIRES",
+      "target": "engine_cc"
+    }
+  ]
+}

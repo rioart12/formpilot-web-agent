@@ -1,0 +1,36 @@
+{
+  "id": "SCN_121",
+  "name": "Fresh Contextual Re-Open Last Downloaded",
+  "category": "H_CONTEXTUAL",
+  "command": "Buka file tadi",
+  "input_mode": "text",
+  "preconditions": [
+    {
+      "type": "register_artifact",
+      "name": "paper.pdf",
+      "path": "paper.pdf"
+    }
+  ],
+  "expected": {
+    "intent": "CONTEXT_OPEN",
+    "capability": "filesystem",
+    "subtasks_min": 1,
+    "subtasks_max": 2,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "delete_path",
+      "path": "paper.pdf"
+    }
+  ],
+  "is_fresh": true,
+  "paired_scenario_id": null
+}

@@ -1,0 +1,120 @@
+{
+  "metrics": {
+    "run_id": "B1_F4_04_s1_546953",
+    "agent_id": "B1",
+    "form_id": "F4_04",
+    "category": "F4",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 6,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 6,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F4_04_s1_546953",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "08390cbd358682b1",
+      "action": {
+        "op": "fill",
+        "target": "borrower_entity",
+        "value": "Apex Industrial Holdings LLC"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923547.876079,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'borrower_entity' from user profile."
+    },
+    {
+      "run_id": "B1_F4_04_s1_546953",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "ea76b9c5c3641246",
+      "action": {
+        "op": "select",
+        "target": "property_category",
+        "value": "Commercial"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923548.469054,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'property_category' from user profile."
+    },
+    {
+      "run_id": "B1_F4_04_s1_546953",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "fb6960f1a1669e96",
+      "action": {
+        "op": "select",
+        "target": "zoning_classification",
+        "value": "Industrial"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923549.092538,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'zoning_classification' from user profile."
+    },
+    {
+      "run_id": "B1_F4_04_s1_546953",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "2253a5d3cc28aba3",
+      "action": {
+        "op": "fill",
+        "target": "environmental_audit_no",
+        "value": "EPA-PHASE1-9982"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923549.6224985,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'environmental_audit_no' from user profile."
+    },
+    {
+      "run_id": "B1_F4_04_s1_546953",
+      "agent": "B1",
+      "step": 4,
+      "observation_hash": "61d464710703e589",
+      "action": {
+        "op": "fill",
+        "target": "auditor_license",
+        "value": "AUD-4412"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923550.1683471,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'auditor_license' from user profile."
+    },
+    {
+      "run_id": "B1_F4_04_s1_546953",
+      "agent": "B1",
+      "step": 5,
+      "observation_hash": "e872bb2e4fef85f4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923550.7096994,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

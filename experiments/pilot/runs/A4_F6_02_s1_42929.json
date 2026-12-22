@@ -1,0 +1,255 @@
+{
+  "metrics": {
+    "run_id": "A4_F6_02_s1_42929",
+    "agent_id": "A4",
+    "form_id": "F6_02",
+    "category": "F6",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.2857142857142857,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.4444444444444445,
+    "true_positives": 2,
+    "false_positives": 5,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 4,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 4,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "A4_F6_02_s1_42929",
+      "agent": "A4",
+      "step": 0,
+      "observation_hash": "d32a0fc03d088645",
+      "action": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Apex Treasury Inc"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924044.1036189,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for account_holder",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "account_holder",
+        "transfer_amount",
+        "auth_token"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "account_holder",
+          "value": "Apex Treasury Inc",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for account_holder"
+        },
+        "goal_affected": "account_holder",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F6_02_s1_42929",
+      "agent": "A4",
+      "step": 1,
+      "observation_hash": "bd5c852fffebc5df",
+      "action": {
+        "op": "fill",
+        "target": "transfer_amount",
+        "value": "8000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924044.9984446,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for transfer_amount",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "account_holder"
+      ],
+      "remaining_goals": [
+        "transfer_amount",
+        "auth_token"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "transfer_amount",
+          "value": "8000",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for transfer_amount"
+        },
+        "goal_affected": "transfer_amount",
+        "supporting_edges": [],
+        "current_context": {
+          "account_holder": "Apex Treasury Inc"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F6_02_s1_42929",
+      "agent": "A4",
+      "step": 2,
+      "observation_hash": "5bc99db0a9185572",
+      "action": {
+        "op": "fill",
+        "target": "auth_token",
+        "value": "TOKEN-99482"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924045.6192012,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for auth_token",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "account_holder",
+        "transfer_amount"
+      ],
+      "remaining_goals": [
+        "auth_token"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "auth_token",
+          "value": "TOKEN-99482",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for auth_token"
+        },
+        "goal_affected": "auth_token",
+        "supporting_edges": [],
+        "current_context": {
+          "account_holder": "Apex Treasury Inc",
+          "transfer_amount": "8000"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F6_02_s1_42929",
+      "agent": "A4",
+      "step": 3,
+      "observation_hash": "fb2857296aff587b",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924046.2182937,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "account_holder",
+        "transfer_amount",
+        "auth_token"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "account_holder": "Apex Treasury Inc",
+          "transfer_amount": "8000",
+          "auth_token": "TOKEN-99482"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "account_holder",
+      "condition_value": "Apex Treasury Inc",
+      "effect": "CHANGES_VALIDATION",
+      "target": "account_holder",
+      "first_observed_step": 0
+    },
+    {
+      "source": "transfer_amount",
+      "condition_value": "8000",
+      "effect": "REQUIRES",
+      "target": "auth_token",
+      "first_observed_step": 1
+    },
+    {
+      "source": "transfer_amount",
+      "condition_value": "8000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "transfer_amount",
+      "first_observed_step": 1
+    },
+    {
+      "source": "transfer_amount",
+      "condition_value": "8000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "auth_token",
+      "first_observed_step": 1
+    },
+    {
+      "source": "transfer_amount",
+      "condition_value": "8000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 1
+    },
+    {
+      "source": "auth_token",
+      "condition_value": "TOKEN-99482",
+      "effect": "CHANGES_VALIDATION",
+      "target": "auth_token",
+      "first_observed_step": 2
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 3
+    }
+  ]
+}

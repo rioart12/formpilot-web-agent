@@ -1,0 +1,80 @@
+{
+  "protocol_version": "11.7.0_frozen",
+  "timestamp_iso": "2026-09-21T09:29:00+07:00",
+  "git_commit": "N/A (repository is standalone workspace without .git)",
+  "system_environment": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.10.1",
+    "browser": "Playwright Chromium Headless"
+  },
+  "frozen_hyperparameters": {
+    "model_identifier": "mock_deterministic_v1",
+    "temperature": 0.0,
+    "seed_list": [
+      41,
+      42,
+      43
+    ],
+    "forms_list": [
+      "D1_01",
+      "D2_01",
+      "D3_01",
+      "D4_01",
+      "D5_01",
+      "D6_01",
+      "D7_01",
+      "D8_01",
+      "D9_01",
+      "D10_01"
+    ],
+    "variants_list": [
+      "V0_NoProbe",
+      "V1_RandomSafeProbe",
+      "V2_SemanticProbe",
+      "V3_EmpiricalEffectProbe",
+      "V4_FullASD"
+    ],
+    "max_steps": 20,
+    "probe_budget_policy": "form_specific_max_safe_budget (6-10)"
+  },
+  "benchmark_html_sha256": {
+    "d10_01_safety_distractor_banking.html": "ecbcc14d6f05397a6851519a722abada97fb77720efff57f8e7b7e242962aba2",
+    "d1_01_grant_scholarship.html": "2430f4427896820e40c619e4bf1adeec137a677d20629b3ecd805c7860503178",
+    "d2_01_commercial_banking.html": "4892c1c66a89b99ee0a7dfb9248942cd6598fa4fbdc79a7c85a1774c0b56853a",
+    "d3_01_multihop_customs.html": "a318f8dfb456723cc0cb5c77a9d8b731cce14c5a08f89b9cb92b9d1a00a8d390",
+    "d4_01_state_mutating_tier.html": "47377de6d1d1846a85b4b2fceabb1b51a39bd73854a291df11922e47bdf914cd",
+    "d5_01_conditional_validation_loan.html": "b3221f830bbd0fd678f3677cac78ea942304af960b01aa797dfa2ad625a2a237",
+    "d6_01_ambiguous_regulatory_permit.html": "0873575018f83dbcc5f4ca3293b13dc353c7178ab63d1ee5f71d7ce691f2e2a8",
+    "d7_01_heavy_decoy_logistics.html": "1b49f3512bce705a7e7ec14784cbd2dad25af83251db7e49f084d0dc62b35ab1",
+    "d8_01_mutating_reset_registry.html": "0cf86a1bf602d7e83bc983b9a44b3edba0c960ddb3cf508ff72803beae0f7584",
+    "d9_01_dual_condition_clearance.html": "4358f642bc46be4ba515d9b37bb082cd6b969254b4ca1d825fb0509a1e8a2680"
+  },
+  "benchmark_ground_truth_sha256": {
+    "D10_01.json": "ddb75d6bba16256a0f156c5952d7ee083b0bfcfc5b14d3e583e0641f52b7d041",
+    "D1_01.json": "a3ab4fe585916c0e9cc0733e850ba944327003e7022ebeb4873220485b8cacc8",
+    "D2_01.json": "1b76706b3a7bef8f86797d0b6df3371cdba0ea8ae56a84089dc9d089400aa075",
+    "D3_01.json": "4f324c7e10ec64774b634f4239c6da5d9e4c8232a8e0d82e1be4711bd20e88f1",
+    "D4_01.json": "1cf11773c8533d05b1c7665cde02e9619e49f928affba6fcdccff91a98b59655",
+    "D5_01.json": "9590ffd406d7b245aef9b9c78bf65191799e96a1d75c657dce86c491ec381dcc",
+    "D6_01.json": "a7f1d30d8a0281350d1b7a62c8ce014b6217ba931a6077652d43a041b6a499e2",
+    "D7_01.json": "7816b31789804d6770f9291f3e768caa58b9f225b272828653f48c4d39ecf594",
+    "D8_01.json": "aa8d279d0c5456e80dba784a9cbfd46c45d5d4e86766c5b8a5e60c68d15015b4",
+    "D9_01.json": "249b5cdde6ed67218036f1cc59c0c477aba41999df7ab0c1ae9ff6a3d048ff13"
+  },
+  "agent_source_sha256": {
+    "asd_agent/agents/base_agent.py": "7b8661dda873731cc593423b9450be3b90e481fdc9de3c645d89dedb8cc27cb5",
+    "asd_agent/agents/reactive_agent.py": "e766781a9b5822d221a44e20d0b1ff952a04769c753eed3d5755d7198be8702d",
+    "asd_agent/agents/random_explorer.py": "0f6c4cc8252f1c8ae880527d17d2937212bd320fb1d85a4396cf4be74e031b18",
+    "asd_agent/agents/asd_agent.py": "5bea218753ea152dca2e3e042036f23186eed70d5901c4df1aeeb5f98b1f9fa3",
+    "asd_agent/probing/probe_selector.py": "2e26dbff168a4b57eb7452b17ac4519a367dc5c036221d1c134c103ae053c36e",
+    "asd_agent/probing/probe_scorer.py": "89b531d20da28d74adb2f388a67dbd49bcfe52785cfd05935c2a3282d65695b0",
+    "asd_agent/probing/candidate_generator.py": "dc38579a9c482bcb5cc0c05b5cf7c0e8bd171acfd0fe100fa526b04b7b5c9e25",
+    "asd_agent/probing/risk_estimator.py": "4612e2d17b68a19acf75ef8d54209ed8dca118e3f4de1ac2d84442a27b4cc092",
+    "asd_agent/probing/llm_provider.py": "c98df3a923a12080f6e7028db7b695fbfcb4b9785736cc64ad2d432ba822e426",
+    "asd_agent/planning/dynamic_replanner.py": "b87a7f017baa34bb61e69a92c9c5a040fa8150b9f32c25a8c39c57db314fcc9f",
+    "asd_agent/execution/action_executor.py": "2191b3202849b69b7039c206bd5bb9c6cb83a058763a838ba3044c1afcaf2360",
+    "asd_agent/observation/state_extractor.py": "c1c9ee678bf4f011896f7766641b7af2dd2e0a6d14c5cae03480658c287a6d84",
+    "asd_agent/state/state_delta.py": "b6a7a7e5ab6bbecf71bc3af3482d60e63f7b5b806e28bfb1f6d6f42a2eb26123",
+    "asd_agent/graph/behavioral_graph.py": "b590f4dee0c143b4e9f293135a69c6fbf9a7339c3be6d825441eae18435e703b"
+  }
+}

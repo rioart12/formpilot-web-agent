@@ -1,0 +1,805 @@
+<USER_REQUEST>
+==========================================================
+STEP 20.1 — PCA REAL-WORLD RELIABILITY HARDENING
+==========================================================
+
+IMPORTANT:
+
+This is NOT a feature expansion step.
+
+Do NOT add:
+- RAG
+- Vector DB
+- Kafka
+- Redis
+- Kubernetes
+- Microservices
+- new LLM training
+
+The purpose of this step is to FIX REAL-WORLD FAILURES
+already discovered by Step 20 Agent Harness.
+
+==========================================================
+CURRENT VERIFIED STATE
+==========================================================
+
+Step 20 created:
+
+- reusable Agent Harness
+- 60 scenarios
+- 38 regression scenarios
+- 22 fresh unseen scenarios
+- mock adapter
+- local Windows adapter
+- packaged EXE adapter
+- external-state assertions
+- failure taxonomy
+- recovery evaluation
+- voice/text equivalence evaluation
+
+Step 20 reported:
+
+LIVE WINDOWS:
+- 34 scenarios evaluated
+- 18 fully passed
+- 1 appropriately blocked
+- 15 failed
+- reliability rate: 55.88%
+- pure pass rate: 52.94%
+- mean latency: 1156.2 ms
+- median latency: 496.8 ms
+- P95 latency: 6210.2 ms
+- voice/text equivalence: 50%
+
+MOCK:
+- 60 scenarios
+- 50 passed
+- 4 appropriately blocked
+- 6 failed
+- reliability: 90%
+
+FULL PYTEST:
+- 590 passed
+- 0 failed
+
+IMPORTANT:
+
+The existence of 590 passing tests does NOT mean PCA is
+reliable in real-world Windows execution.
+
+This step must focus on the 15 real-world failures.
+
+==========================================================
+CORE OBJECTIVE
+==========================================================
+
+Transform:
+
+REAL WINDOWS BEHAVIOR
+18 pass / 34
+
+into significantly higher real-world reliability.
+
+First identify exact root causes.
+
+Then fix them.
+
+Then re-run the exact scenarios.
+
+Then re-run fresh unseen scenarios.
+
+DO NOT optimize only for the existing regression set.
+
+==========================================================
+PART A — FREEZE THE BASELINE
+==========================================================
+
+Before modifying behavior:
+
+1. preserve current Step 20 results
+2. copy baseline results to:
+
+experiments/step20_harness/baseline/
+
+3. preserve:
+   - harness_results.json
+   - failure taxonomy
+   - latency results
+   - voice/text equivalence
+   - scenario definitions
+
+Create:
+
+experiments/step20_1/
+
+==========================================================
+PART B — EXTRACT THE 15 REAL FAILURES
+==========================================================
+
+Load the actual Step 20 result artifacts.
+
+Do NOT infer failures.
+
+Create:
+
+experiments/step20_1/failure_analysis.json
+experiments/step20_1/failure_analysis.md
+
+For every failed live scenario record:
+
+- scenario_id
+- input
+- category
+- failure_code
+- failed_stage
+- selected_capability
+- action
+- resolved_target
+- execution_result
+- verification_result
+- error
+- latency
+- likely root cause
+- confidence in root cause
+
+Do NOT modify code before identifying the actual failures.
+
+==========================================================
+PART C — ROOT CAUSE CATEGORIES
+==========================================================
+
+Group failures into:
+
+1. INTERPRETATION_ERROR
+2. NORMALIZATION_ERROR
+3. PLANNING_ERROR
+4. ROUTING_ERROR
+5. CAPABILITY_SELECTION_ERROR
+6. APPLICATION_RESOLUTION_ERROR
+7. BROWSER_ERROR
+8. PROFILE_ERROR
+9. SESSION_ERROR
+10. FILESYSTEM_ROOT_ERROR
+11. FILESYSTEM_OPERATION_ERROR
+12. TERMINAL_ERROR
+13. EXECUTION_ERROR
+14. VERIFICATION_ERROR
+15. CONTEXT_ERROR
+16. RECOVERY_ERROR
+17. VOICE_STT_ERROR
+18. DEPENDENCY_ERROR
+19. ENVIRONMENT_ERROR
+20. TIMEOUT
+21. SAFETY_BLOCK
+22. OTHER
+
+Every failure must receive one primary cause.
+
+==========================================================
+PART D — FAILURE-TO-FIX RULE
+==========================================================
+
+For each failure:
+
+1. reproduce
+2. isolate
+3. identify root cause
+4. create minimal fix
+5. add regression test
+6. re-run original failed scenario
+7. re-run neighboring scenarios
+
+Do NOT make broad changes without evidence.
+
+==========================================================
+PART E — BROWSER RELIABILITY
+==========================================================
+
+Browser failures are especially important because Step 20
+reported P95 latency of 6210.2 ms concentrated in browser
+work.
+
+Investigate:
+
+- browser launch
+- Chrome availability
+- Edge availability
+- Playwright availability
+- browser profile selection
+- browser session reuse
+- URL navigation
+- page readiness
+- result selection
+- browser verification
+- timeout behavior
+
+CRITICAL:
+
+Production must never claim browser success using simulated state.
+
+If browser automation is unavailable:
+
+BROWSER_UNAVAILABLE
+or
+BLOCKED
+
+must be surfaced.
+
+Never:
+
+"navigation successful"
+
+without real evidence.
+
+==========================================================
+PART F — CHROME PROFILE RELIABILITY
+==========================================================
+
+Test actual discovered profiles.
+
+Do NOT inspect:
+
+- passwords
+- cookies
+- tokens
+- private account data
+
+Test:
+
+"buka chrome"
+
+"buka chrome gunakan profile UPI"
+
+"buka chrome lalu buka google.com"
+
+"buka chrome gunakan profile UPI lalu buka google.com"
+
+Verify:
+
+- profile resolution
+- selected profile
+- browser launch
+- browser session continuity
+- navigation
+
+Do not confuse Chrome profile with Google website account.
+
+If Google presents account selection:
+
+pause safely and ask the user.
+
+Do not bypass login.
+
+==========================================================
+PART G — BROWSER SESSION
+==========================================================
+
+A compound browser task must reuse the same session.
+
+Example:
+
+"Buka Chrome lalu buka google.com lalu cari AI"
+
+should not launch three independent browser sessions.
+
+Track:
+
+- session_id
+- browser
+- profile
+- process
+- current_url
+- active task
+
+Add explicit session lifecycle diagnostics.
+
+==========================================================
+PART H — REAL FILESYSTEM RELIABILITY
+==========================================================
+
+Verify the real user roots:
+
+Desktop
+Documents
+Downloads
+
+and available OneDrive locations.
+
+Ensure:
+
+- discovery is dynamic
+- no developer username hardcoded
+- system directories remain protected
+- .ssh/.aws/.azure remain protected
+- AppData remains protected unless explicitly authorized
+
+Test actual:
+
+"cari laporan.pdf"
+
+"buka laporan.pdf"
+
+"buka folder Downloads"
+
+"buat folder Research"
+
+"pindahkan file tadi ke Research"
+
+Verification must use physical filesystem state.
+
+==========================================================
+PART I — FILE OPENING
+==========================================================
+
+Test:
+
+"Buka laporan.pdf"
+
+Expected:
+
+1. resolve actual authorized file
+2. verify file exists
+3. open using Windows default application
+4. verify the operation where observable
+
+If the file is missing:
+
+NOT_FOUND
+
+Do not fabricate an opening result.
+
+==========================================================
+PART J — TERMINAL RELIABILITY
+==========================================================
+
+Test:
+
+"cek Python"
+
+Expected:
+
+safe command
+→ actual process
+→ actual stdout
+→ verification
+
+Test sequential:
+
+"cek Python lalu tampilkan folder kerja"
+
+Expected:
+
+step 1
+→ verify
+→ step 2
+→ verify
+
+Preserve command safety restrictions.
+
+==========================================================
+PART K — LANGUAGE FLEXIBILITY
+==========================================================
+
+Use real failed examples from Step 20.
+
+Improve only demonstrated weaknesses.
+
+Support:
+
+- Indonesian casual
+- slang
+- bounded typo
+- mixed language
+- short informal forms
+- compound phrases
+- missing particles
+- natural speech transcription artifacts
+
+Examples:
+
+"bukak chrome"
+"bkin folder riset"
+"buka chrome trus google"
+"ambil yg tadi"
+"pindahin ke folder itu"
+
+Do NOT add unrestricted fuzzy matching.
+
+Do NOT silently change semantic meaning.
+
+==========================================================
+PART L — CONTEXT RESOLUTION
+==========================================================
+
+Test:
+
+"file tadi"
+"yang tadi"
+"download terakhir"
+"folder tersebut"
+"di situ"
+
+Resolve using:
+
+1. current task state
+2. ArtifactBus
+3. browser state
+4. User Model
+5. Experience Engine
+
+If multiple candidates exist:
+
+ASK USER.
+
+Do not guess.
+
+==========================================================
+PART M — LONG-HORIZON RELIABILITY
+==========================================================
+
+Test real long-horizon tasks.
+
+Example:
+
+"Buka Chrome, buka google.com, cari paper Graph RAG,
+buka hasil pertama, download PDF, rename menjadi
+graph-rag.pdf, lalu simpan ke Research."
+
+Measure every step:
+
+PLAN
+EXECUTE
+VERIFY
+NEXT STEP
+
+If one step fails:
+
+RETRY
+or
+REPLAN
+or
+ASK
+
+Do not silently skip a failed step.
+
+==========================================================
+PART N — RECOVERY
+==========================================================
+
+Introduce controlled fault injection ONLY inside the harness.
+
+Examples:
+
+- browser navigation unavailable
+- missing file
+- application not installed
+- invalid target
+- verification timeout
+- terminal command failure
+- profile unavailable
+
+Verify:
+
+RETRY
+REPLAN
+ASK
+STOP
+
+is selected appropriately.
+
+Production execution must remain real.
+
+==========================================================
+PART O — VOICE RELIABILITY
+==========================================================
+
+Step 20 reported:
+
+Voice/Text equivalence = 50% on live Windows.
+
+Investigate actual voice failures.
+
+For each mismatch:
+
+audio
+→ transcription
+→ normalization
+→ planner
+→ capability
+
+Find the exact divergence.
+
+Do NOT assume the issue is STT without evidence.
+
+Improve:
+
+- transcription normalization
+- spoken Indonesian artifacts
+- punctuation-independent parsing
+- common speech recognition variants
+
+Do NOT train a new speech model.
+
+==========================================================
+PART P — PERFORMANCE
+==========================================================
+
+Measure:
+
+- interpreter
+- planner
+- capability selection
+- browser launch
+- browser navigation
+- filesystem
+- terminal
+- verification
+- total end-to-end
+
+Target improvement:
+
+Reduce unnecessary delays.
+
+Do NOT sacrifice correctness to reduce latency.
+
+Report:
+
+mean
+median
+p95
+
+==========================================================
+PART Q — VERIFICATION QUALITY
+==========================================================
+
+Audit every capability.
+
+For each:
+
+EXECUTED != VERIFIED
+
+must remain distinguishable.
+
+Examples:
+
+Desktop:
+process exists
+
+Filesystem:
+path exists / contents verified
+
+Terminal:
+stdout / exit status verified
+
+Browser:
+real browser/session/navigation state
+
+Only enough evidence allows:
+
+COMPLETED
+
+==========================================================
+PART R — HARNESS IMPROVEMENTS
+==========================================================
+
+Enhance Agent Harness to capture:
+
+- exact failure stage
+- root cause
+- retry count
+- replan count
+- evidence
+- verification method
+- external state before
+- external state after
+
+Each failure should become useful engineering data.
+
+==========================================================
+PART S — FRESH TESTS
+==========================================================
+
+IMPORTANT:
+
+Do not tune exclusively against the 22 existing fresh scenarios.
+
+Create a NEW_SET_2 with at least 20 completely new scenarios.
+
+These scenarios must not be used to develop fixes before
+their first evaluation.
+
+Run:
+
+BASELINE
+→ NEW_SET_2
+
+After all fixes:
+
+RUN NEW_SET_2 again.
+
+Document the difference.
+
+==========================================================
+PART T — TARGETS
+==========================================================
+
+Do NOT claim perfection.
+
+Desired milestone:
+
+Live Windows:
+
+Current:
+18/34 full pass
+
+Target:
+>= 28/34 full pass
+
+or equivalent significant reduction in unexpected failures.
+
+More important than raw percentage:
+
+- unexpected failures decrease
+- safety blocks remain correct
+- no fake success
+- verification accuracy improves
+- recovery improves
+
+==========================================================
+PART U — REGRESSION
+==========================================================
+
+Run:
+
+python -m pytest tests -q
+
+Previous tests must remain passing.
+
+Add regression tests for every fixed failure.
+
+Do NOT modify tests just to make them pass.
+
+==========================================================
+PART V — ACTUAL PCA.EXE
+==========================================================
+
+After fixes:
+
+rebuild:
+
+dist/PCA/PCA.exe
+
+Then execute real packaged tests.
+
+At minimum:
+
+1. launch
+2. health
+3. native GUI
+4. Chrome
+5. Notepad
+6. Calculator
+7. Explorer
+8. filesystem
+9. terminal
+10. compound task
+11. shutdown
+
+Use actual external state verification.
+
+==========================================================
+PART W — NO SIMULATION
+==========================================================
+
+Production mode MUST NOT:
+
+- simulate browser navigation
+- simulate file operation
+- fabricate process existence
+- fabricate verification
+- claim completion without evidence
+
+Mock mode is permitted only in tests.
+
+==========================================================
+PART X — REPORT
+==========================================================
+
+Create:
+
+step20.1-real-world-reliability-report.md
+
+Include:
+
+1. Step 20 baseline
+2. 15 failure analysis
+3. root causes
+4. fixes
+5. browser reliability
+6. profile reliability
+7. filesystem reliability
+8. terminal reliability
+9. language improvements
+10. context resolution
+11. long-horizon reliability
+12. recovery behavior
+13. voice reliability
+14. performance before/after
+15. verification quality
+16. NEW_SET_2 results
+17. PCA.exe results
+18. regression results
+19. remaining failures
+20. next priorities
+
+==========================================================
+PART Y — RESULT TABLE
+==========================================================
+
+Create a final table:
+
+| Scenario | Before | Root Cause | Fix | After | Verified |
+|----------|--------|------------|-----|-------|----------|
+
+Also create:
+
+| Metric | Step 20 Baseline | Step 20.1 | Delta |
+|--------|------------------|-----------|-------|
+| Live pass rate | | | |
+| Reliability | | | |
+| Mean latency | | | |
+| P50 | | | |
+| P95 | | | |
+| Voice/text equivalence | | | |
+| Unexpected failures | | | |
+
+Only use measured values.
+
+==========================================================
+ABSOLUTE RULES
+==========================================================
+
+1. NO new major features.
+2. NO RAG.
+3. NO new model training.
+4. NO fake browser state.
+5. NO fake verification.
+6. NO weakening security.
+7. NO hardcoded developer paths.
+8. NO unrestricted filesystem access.
+9. NO credential extraction.
+10. NO login/CAPTCHA bypass.
+11. NO test manipulation to hide failures.
+12. NO claims beyond measured evidence.
+
+==========================================================
+SUCCESS CRITERIA
+==========================================================
+
+[ ] All 15 baseline live failures analyzed
+[ ] Root cause identified for each
+[ ] Minimal fixes implemented
+[ ] Every fix has regression coverage
+[ ] Browser reliability improved
+[ ] Chrome profile/session reliability improved
+[ ] Filesystem reliability improved
+[ ] Terminal reliability improved
+[ ] Language flexibility improved where failures justify it
+[ ] Context resolution improved
+[ ] Long-horizon reliability improved
+[ ] Recovery behavior improved
+[ ] Voice mismatch investigated and improved
+[ ] Verification remains truthful
+[ ] NEW_SET_2 created before tuning
+[ ] NEW_SET_2 evaluated after fixes
+[ ] Real PCA.exe tested
+[ ] No production simulation
+[ ] pytest regression passes
+[ ] step20.1-real-world-reliability-report.md exists
+
+STOP AFTER STEP 20.1.
+==========================================================
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-09-28T13:54:35+07:00.
+</ADDITIONAL_METADATA>

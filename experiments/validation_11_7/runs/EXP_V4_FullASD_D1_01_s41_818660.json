@@ -1,0 +1,571 @@
+{
+  "record": {
+    "trial_id": "EXP_V4_FullASD_D1_01_s41_818660",
+    "form_id": "D1_01",
+    "variant": "V4_FullASD",
+    "seed": 41,
+    "timestamp": 1789957825.2486234,
+    "success": 1,
+    "completion_steps": 10,
+    "invalid_actions": 0,
+    "backtracking": 0,
+    "probe_count": 5,
+    "probe_cost": 5,
+    "discovered_edges": 11,
+    "confirmed_edges": 11,
+    "state_effect_precision": 0.2857142857142857,
+    "state_effect_recall": 1.0,
+    "state_effect_f1": 0.4444444444444445,
+    "restoration_success": 1.0,
+    "relevant_probe_count": 3,
+    "total_probe_candidates": 5,
+    "replanning_count": 10,
+    "final_error": "",
+    "termination_reason": "TASK_COMPLETE"
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "EXP_V4_FullASD_D1_01_s41_818660",
+      "agent_name": "V4_FullASD",
+      "form_id": "D1_01",
+      "task_id": "TASK_D1_01",
+      "random_seed": 41,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": "Dr. Robert Chen"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0841
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V4_FullASD_D1_01_s41_818660",
+      "agent": "V4_FullASD",
+      "step": 0,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": "Dr. Robert Chen"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789957819.7534416,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.0841,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 1,
+      "probe": {
+        "op": "fill",
+        "target": "institution",
+        "value": "Stanford"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.1083,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.057
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V4_FullASD_D1_01_s41_818660",
+      "agent": "V4_FullASD",
+      "step": 1,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "fill",
+        "target": "institution",
+        "value": "Stanford"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789957820.5820928,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 1,
+      "score": 0.057,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 2,
+      "probe": {
+        "op": "select",
+        "target": "academic_track",
+        "value": "Industry"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.2,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.2167,
+        "redundancy_penalty": 0.0,
+        "total_score": -0.1101
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V4_FullASD_D1_01_s41_818660",
+      "agent": "V4_FullASD",
+      "step": 2,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "select",
+        "target": "academic_track",
+        "value": "Industry"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789957821.4234514,
+      "state_changed": false,
+      "rationale": "Deterministic dropdown option probe: 'Industry'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 2,
+      "score": -0.1101,
+      "inferred_effects": [],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 3,
+      "probe": {
+        "op": "select",
+        "target": "academic_track",
+        "value": "Masters"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.2,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.325,
+        "redundancy_penalty": 0.0,
+        "total_score": -0.1372
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V4_FullASD_D1_01_s41_818660",
+      "agent": "V4_FullASD",
+      "step": 3,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "select",
+        "target": "academic_track",
+        "value": "Masters"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789957822.2675443,
+      "state_changed": false,
+      "rationale": "Deterministic dropdown option probe: 'Masters'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 3,
+      "score": -0.1372,
+      "inferred_effects": [],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 4,
+      "probe": {
+        "op": "select",
+        "target": "academic_track",
+        "value": "Postdoctoral Research"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.2,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.4333,
+        "redundancy_penalty": 0.0,
+        "total_score": -0.1643
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V4_FullASD_D1_01_s41_818660",
+      "agent": "V4_FullASD",
+      "step": 4,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "select",
+        "target": "academic_track",
+        "value": "Postdoctoral Research"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789957823.103634,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'Postdoctoral Research'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 4,
+      "score": -0.1643,
+      "inferred_effects": [
+        "REVEALS",
+        "REQUIRES",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V4_FullASD_D1_01_s41_818660",
+      "agent": "V4_FullASD",
+      "step": 5,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": "Dr. Robert Chen"
+      },
+      "action_type": "execution",
+      "timestamp": 1789957823.5250359,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for applicant_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "applicant_name",
+        "institution",
+        "grant_code"
+      ],
+      "blocked_goals": [
+        "grant_code"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "applicant_name",
+          "value": "Dr. Robert Chen",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for applicant_name"
+        },
+        "goal_affected": "applicant_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V4_FullASD_D1_01_s41_818660",
+      "agent": "V4_FullASD",
+      "step": 6,
+      "observation_hash": "ce6586891877067c",
+      "action": {
+        "op": "fill",
+        "target": "institution",
+        "value": "Stanford"
+      },
+      "action_type": "execution",
+      "timestamp": 1789957823.9476867,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for institution",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_name"
+      ],
+      "remaining_goals": [
+        "institution",
+        "grant_code"
+      ],
+      "blocked_goals": [
+        "grant_code"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "institution",
+          "value": "Stanford",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for institution"
+        },
+        "goal_affected": "institution",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_name": "Dr. Robert Chen"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V4_FullASD_D1_01_s41_818660",
+      "agent": "V4_FullASD",
+      "step": 7,
+      "observation_hash": "51c394c60c2bdb6a",
+      "action": {
+        "op": "select",
+        "target": "academic_track",
+        "value": "Postdoctoral Research"
+      },
+      "action_type": "execution",
+      "timestamp": 1789957824.3698955,
+      "state_changed": true,
+      "rationale": "Precondition to unlock blocked goal grant_code",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_name",
+        "institution"
+      ],
+      "remaining_goals": [
+        "grant_code"
+      ],
+      "blocked_goals": [
+        "grant_code"
+      ],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "academic_track",
+          "value": "Postdoctoral Research",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Precondition to unlock blocked goal grant_code"
+        },
+        "goal_affected": "unlocks_grant_code",
+        "supporting_edges": [
+          "31111fc61c03ec3c",
+          "18b2479b55639b1f"
+        ],
+        "current_context": {
+          "applicant_name": "Dr. Robert Chen",
+          "institution": "Stanford"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V4_FullASD_D1_01_s41_818660",
+      "agent": "V4_FullASD",
+      "step": 8,
+      "observation_hash": "0ac8b0cc8f8d5df4",
+      "action": {
+        "op": "fill",
+        "target": "grant_code",
+        "value": "LAB-992"
+      },
+      "action_type": "execution",
+      "timestamp": 1789957824.7875164,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for grant_code",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_name",
+        "institution"
+      ],
+      "remaining_goals": [
+        "grant_code"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "grant_code",
+          "value": "LAB-992",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for grant_code"
+        },
+        "goal_affected": "grant_code",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_name": "Dr. Robert Chen",
+          "institution": "Stanford",
+          "academic_track": "Postdoctoral Research"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V4_FullASD_D1_01_s41_818660",
+      "agent": "V4_FullASD",
+      "step": 9,
+      "observation_hash": "dd0bb6da62483a85",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789957825.2384913,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_name",
+        "institution",
+        "grant_code"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_name": "Dr. Robert Chen",
+          "institution": "Stanford",
+          "academic_track": "Postdoctoral Research",
+          "grant_code": "LAB-992"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "discovered_edges": [
+    {
+      "source": "applicant_name",
+      "condition_value": "Dr. Robert Chen",
+      "effect": "CHANGES_VALIDATION",
+      "target": "applicant_name"
+    },
+    {
+      "source": "institution",
+      "condition_value": "Stanford",
+      "effect": "CHANGES_VALIDATION",
+      "target": "institution"
+    },
+    {
+      "source": "academic_track",
+      "condition_value": "Postdoctoral Research",
+      "effect": "REVEALS",
+      "target": "grant_code"
+    },
+    {
+      "source": "academic_track",
+      "condition_value": "Postdoctoral Research",
+      "effect": "REQUIRES",
+      "target": "grant_code"
+    },
+    {
+      "source": "academic_track",
+      "condition_value": "Postdoctoral Research",
+      "effect": "CHANGES_VALIDATION",
+      "target": "grant_code"
+    },
+    {
+      "source": "institution",
+      "condition_value": "Stanford",
+      "effect": "CHANGES_VALIDATION",
+      "target": "institution"
+    },
+    {
+      "source": "academic_track",
+      "condition_value": "Postdoctoral Research",
+      "effect": "REVEALS",
+      "target": "grant_code"
+    },
+    {
+      "source": "academic_track",
+      "condition_value": "Postdoctoral Research",
+      "effect": "REQUIRES",
+      "target": "grant_code"
+    },
+    {
+      "source": "academic_track",
+      "condition_value": "Postdoctoral Research",
+      "effect": "CHANGES_VALIDATION",
+      "target": "grant_code"
+    },
+    {
+      "source": "grant_code",
+      "condition_value": "LAB-992",
+      "effect": "CHANGES_VALIDATION",
+      "target": "grant_code"
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner"
+    }
+  ]
+}

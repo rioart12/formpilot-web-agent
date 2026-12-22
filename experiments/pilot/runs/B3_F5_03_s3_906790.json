@@ -1,0 +1,563 @@
+{
+  "metrics": {
+    "run_id": "B3_F5_03_s3_906790",
+    "agent_id": "B3",
+    "form_id": "F5_03",
+    "category": "F5",
+    "random_seed": 3,
+    "task_success": false,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 35,
+    "backtracking_count": 7,
+    "probe_cost": 16,
+    "completion_steps": 35,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": "E4",
+    "error_description": "Infinite loop detected: repeated identical action with no state change.",
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "fleet_category",
+        "value": "Sedan"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923908.1744466,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "fleet_category",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923908.1744466,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 2,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "fleet_category",
+        "value": "Sedan"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923909.1582053,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "fleet_category",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923909.1582053,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "fleet_category",
+        "value": "HeavyTruck"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923910.1091387,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 5,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "fleet_category",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923910.1091387,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 6,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "depot_location",
+        "value": "Airport"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923911.1355913,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 7,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "depot_location",
+        "value": "Downtown"
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923911.1355913,
+      "state_changed": false,
+      "rationale": "Restore prior value 'Downtown' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 8,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "fill",
+        "target": "renter_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923912.127168,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 9,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "fill",
+        "target": "renter_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923912.127168,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 10,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "fill",
+        "target": "renter_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923913.0830302,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 11,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "fill",
+        "target": "renter_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923913.0830302,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 12,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "depot_location",
+        "value": "Airport"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923914.0349834,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 13,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "depot_location",
+        "value": "Downtown"
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923914.0349834,
+      "state_changed": false,
+      "rationale": "Restore prior value 'Downtown' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 14,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "fleet_category",
+        "value": "HeavyTruck"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923914.9645565,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 15,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "fleet_category",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923914.9645565,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 16,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "fill",
+        "target": "renter_name",
+        "value": "Bering Logistics"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923915.5515301,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 17,
+      "observation_hash": "9ca8e4f3ec9eb37d",
+      "action": {
+        "op": "select",
+        "target": "fleet_category",
+        "value": "HeavyTruck"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923916.1334615,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 18,
+      "observation_hash": "df9def3852e2cf3b",
+      "action": {
+        "op": "fill",
+        "target": "cdl_license_number",
+        "value": "CDL-CLASS-A-7729"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923916.7022843,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 19,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923917.2720954,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 20,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923917.8326354,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 21,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923918.4129963,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 22,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923918.9358149,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 23,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923919.46232,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 24,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923919.9986508,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 25,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923920.567501,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 26,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923921.1664147,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 27,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923921.7145739,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 28,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923922.3595304,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 29,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923922.9758677,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 30,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923923.535433,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 31,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923924.1153176,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 32,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923924.8243093,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 33,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923925.4176753,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F5_03_s3_906790",
+      "agent": "B3",
+      "step": 34,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923926.0320852,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

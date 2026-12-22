@@ -1,0 +1,352 @@
+{
+  "metrics": {
+    "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+    "variant": "V1_RandomSafeProbe",
+    "form_id": "D8_01",
+    "seed": 42,
+    "subclass": "State-Mutating Carrier Discovery",
+    "task_success": false,
+    "completion_steps": 20,
+    "invalid_action_rate": 0.0,
+    "backtracking": 0,
+    "state_effect_precision": 0.0,
+    "state_effect_recall": 0.0,
+    "state_effect_f1": 0.0,
+    "successful_discovery_rate": 0.0,
+    "probe_count": 6,
+    "unique_probes": 3,
+    "relevant_probe_rate": 0.16666666666666666,
+    "redundant_probe_rate": 0.5,
+    "probe_cost": 6,
+    "restoration_success_rate": 1.0,
+    "state_divergence": 0,
+    "discovery_necessity": 1.0,
+    "graph_utilization": 0
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent_name": "V1_RandomSafeProbe",
+      "form_id": "D8_01",
+      "task_id": "TASK_D8_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 0,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "fill",
+        "target": "carrier_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952494.4973626,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 1,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "fill",
+        "target": "carrier_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952494.506561,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 2,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "fill",
+        "target": "carrier_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952495.5318193,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 3,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "fill",
+        "target": "carrier_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952495.5338569,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 4,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "select",
+        "target": "operator_type",
+        "value": "Private Fleet"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952496.497512,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 5,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "select",
+        "target": "operator_type",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952496.498515,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 6,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "fill",
+        "target": "dot_number",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952497.4650648,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 7,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "fill",
+        "target": "dot_number",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952497.467108,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 8,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "fill",
+        "target": "dot_number",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952498.4365654,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 9,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "fill",
+        "target": "dot_number",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952498.4378614,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 10,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "fill",
+        "target": "dot_number",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952499.4192781,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 11,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "fill",
+        "target": "dot_number",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952499.421504,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 12,
+      "observation_hash": "5180866e89309edd",
+      "action": {
+        "op": "fill",
+        "target": "carrier_name",
+        "value": "Silverline Express"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952499.922868,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 13,
+      "observation_hash": "b59766b0d8ce0708",
+      "action": {
+        "op": "fill",
+        "target": "dot_number",
+        "value": "DOT-449102"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952500.418439,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 14,
+      "observation_hash": "b153b0b2294897aa",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952500.948432,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 15,
+      "observation_hash": "b153b0b2294897aa",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952501.463274,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 16,
+      "observation_hash": "b153b0b2294897aa",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952501.9862442,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 17,
+      "observation_hash": "b153b0b2294897aa",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952502.5169165,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 18,
+      "observation_hash": "b153b0b2294897aa",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952503.0318482,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D8_01_s42_493174",
+      "agent": "V1_RandomSafeProbe",
+      "step": 19,
+      "observation_hash": "b153b0b2294897aa",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952503.5499651,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": 0,
+  "discovered_edges": []
+}

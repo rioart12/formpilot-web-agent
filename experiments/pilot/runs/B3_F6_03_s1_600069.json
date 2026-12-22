@@ -1,0 +1,353 @@
+{
+  "metrics": {
+    "run_id": "B3_F6_03_s1_600069",
+    "agent_id": "B3",
+    "form_id": "F6_03",
+    "category": "F6",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 2,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 21,
+    "backtracking_count": 8,
+    "probe_cost": 16,
+    "completion_steps": 21,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "annual_income",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923601.8304143,
+      "state_changed": true,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "annual_income",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923601.8304143,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 2,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "applicant_ssn_last4",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923603.042355,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "applicant_ssn_last4",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923603.0434077,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "requested_limit",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923604.4804413,
+      "state_changed": true,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 5,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "requested_limit",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923604.4804413,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 6,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "applicant_ssn_last4",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923605.44433,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 7,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "applicant_ssn_last4",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923605.44433,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 8,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "proof_of_income_doc",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923606.45189,
+      "state_changed": false,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 9,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "proof_of_income_doc",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923606.45189,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 10,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "proof_of_income_doc",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923607.557738,
+      "state_changed": false,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 11,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "proof_of_income_doc",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923607.557738,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 12,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "proof_of_income_doc",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923608.54626,
+      "state_changed": false,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 13,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "proof_of_income_doc",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923608.54626,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 14,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "proof_of_income_doc",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923609.6600225,
+      "state_changed": false,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 15,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "proof_of_income_doc",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923609.6600225,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 16,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "applicant_ssn_last4",
+        "value": "4491"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923610.1890097,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 17,
+      "observation_hash": "0215e80f0548a226",
+      "action": {
+        "op": "fill",
+        "target": "annual_income",
+        "value": "50000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923611.017864,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 18,
+      "observation_hash": "59fe5d58510a3dec",
+      "action": {
+        "op": "fill",
+        "target": "requested_limit",
+        "value": "40000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923611.9733834,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 19,
+      "observation_hash": "0c1db36ae131bf3f",
+      "action": {
+        "op": "fill",
+        "target": "proof_of_income_doc",
+        "value": "IRS-1040-TRANSCRIPT"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923612.4891396,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F6_03_s1_600069",
+      "agent": "B3",
+      "step": 20,
+      "observation_hash": "d9c8c879382b175f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923613.0937939,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

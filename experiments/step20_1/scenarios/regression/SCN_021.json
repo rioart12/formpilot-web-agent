@@ -1,0 +1,30 @@
+{
+  "id": "SCN_021",
+  "name": "Long Horizon Browser Research Flow",
+  "category": "G_LONG_HORIZON",
+  "command": "Buka Chrome, lalu buka Google, cari berita AI, dan buka hasil pertama.",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "LONG_HORIZON",
+    "capability": "browser",
+    "subtasks_min": 3,
+    "subtasks_max": 4,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "terminate_process",
+      "name": "chrome.exe"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

@@ -1,0 +1,150 @@
+/* FormPilot Design Tokens (Phase 17)
+   Utilitarian, engineering-grade, calm, high-contrast.
+   Strict adherence to anti-slop rules: zero em dashes, zero decorative glow, zero purple gradients.
+   WCAG AA compliant contrast across both Dark and Light themes.
+*/
+
+:root {
+  /* Default Theme: Deep Slate / Zinc Technical Workspace */
+  --bg-canvas: #090d13;
+  --bg-surface: #0d1117;
+  --bg-surface-elevated: #161b22;
+  --bg-surface-subtle: #131820;
+  --bg-surface-hover: #21262d;
+
+  --border-default: #30363d;
+  --border-subtle: #21262d;
+  --border-strong: #3f4650;
+  --border-focus: #58a6ff;
+
+  --text-primary: #f0f6fc;
+  --text-secondary: #c9d1d9;
+  --text-muted: #8b949e;
+  --text-inverse: #090d13;
+
+  /* Backward Compatibility Mappings for existing styles */
+  --bg-app: var(--bg-canvas);
+
+  /* Epistemic State Colors: Exactly 3 States */
+  /* 1. Hypothesis: Amber (Unverified prior hypothesis) */
+  --state-hypo-text: #d29922;
+  --state-hypo-bg: rgba(210, 153, 34, 0.12);
+  --state-hypo-border: rgba(210, 153, 34, 0.35);
+
+  /* 2. Observed Delta: Cyan / Blue (Measured live DOM mutation) */
+  --state-delta-text: #58a6ff;
+  --state-delta-bg: rgba(56, 139, 253, 0.12);
+  --state-delta-border: rgba(56, 139, 253, 0.35);
+  --state-probe-text: #58a6ff;
+  --state-probe-bg: rgba(56, 139, 253, 0.12);
+  --state-probe-border: rgba(56, 139, 253, 0.35);
+
+  /* 3. Verified State Effect: Green (Confirmed behavior in behavioral graph) */
+  --state-confirmed-text: #3fb950;
+  --state-confirmed-bg: rgba(46, 160, 67, 0.12);
+  --state-confirmed-border: rgba(46, 160, 67, 0.35);
+
+  /* Error / Blocked State: Red */
+  --state-error-text: #f85149;
+  --state-error-bg: rgba(248, 81, 73, 0.12);
+  --state-error-border: rgba(248, 81, 73, 0.35);
+
+  /* Geometry & Rhythm */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Explicit Light Theme */
+[data-theme="light"] {
+  --bg-canvas: #f6f8fa;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f1f5f9;
+  --bg-surface-subtle: #f8fafc;
+  --bg-surface-hover: #e2e8f0;
+
+  --border-default: #d0d7de;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-focus: #0969da;
+
+  --text-primary: #1f2328;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --bg-app: var(--bg-canvas);
+
+  --state-hypo-text: #9a6700;
+  --state-hypo-bg: rgba(210, 153, 34, 0.1);
+  --state-hypo-border: rgba(210, 153, 34, 0.4);
+
+  --state-delta-text: #0969da;
+  --state-delta-bg: rgba(9, 105, 218, 0.08);
+  --state-delta-border: rgba(9, 105, 218, 0.35);
+  --state-probe-text: #0969da;
+  --state-probe-bg: rgba(9, 105, 218, 0.08);
+  --state-probe-border: rgba(9, 105, 218, 0.35);
+
+  --state-confirmed-text: #1a7f37;
+  --state-confirmed-bg: rgba(26, 127, 55, 0.08);
+  --state-confirmed-border: rgba(26, 127, 55, 0.35);
+
+  --state-error-text: #cf222e;
+  --state-error-bg: rgba(207, 34, 46, 0.08);
+  --state-error-border: rgba(207, 34, 46, 0.35);
+}
+
+/* Explicit Dark Theme */
+[data-theme="dark"] {
+  --bg-canvas: #090d13;
+  --bg-surface: #0d1117;
+  --bg-surface-elevated: #161b22;
+  --bg-surface-subtle: #131820;
+  --bg-surface-hover: #21262d;
+
+  --border-default: #30363d;
+  --border-subtle: #21262d;
+  --border-strong: #3f4650;
+  --border-focus: #58a6ff;
+
+  --text-primary: #f0f6fc;
+  --text-secondary: #c9d1d9;
+  --text-muted: #8b949e;
+  --text-inverse: #090d13;
+
+  --bg-app: var(--bg-canvas);
+
+  --state-hypo-text: #d29922;
+  --state-hypo-bg: rgba(210, 153, 34, 0.12);
+  --state-hypo-border: rgba(210, 153, 34, 0.35);
+
+  --state-delta-text: #58a6ff;
+  --state-delta-bg: rgba(56, 139, 253, 0.12);
+  --state-delta-border: rgba(56, 139, 253, 0.35);
+  --state-probe-text: #58a6ff;
+  --state-probe-bg: rgba(56, 139, 253, 0.12);
+  --state-probe-border: rgba(56, 139, 253, 0.35);
+
+  --state-confirmed-text: #3fb950;
+  --state-confirmed-bg: rgba(46, 160, 67, 0.12);
+  --state-confirmed-border: rgba(46, 160, 67, 0.35);
+
+  --state-error-text: #f85149;
+  --state-error-bg: rgba(248, 81, 73, 0.12);
+  --state-error-border: rgba(248, 81, 73, 0.35);
+}

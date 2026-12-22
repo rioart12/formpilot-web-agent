@@ -1,0 +1,59 @@
+{
+  "form_id": "D2_01",
+  "category": "D2",
+  "subclass": "Decoy Action",
+  "file_name": "d2_01_commercial_banking.html",
+  "title": "Corporate Wire Transfer Execution",
+  "real_world_analogue": "Corporate treasury banking requiring identification of commercial routing channels while avoiding personal account decoys.",
+  "task_instruction": "Authorize wire transfer for 'Acme Global Inc' for amount '75000' with SWIFT code 'CHASUS33'.",
+  "user_profile": {
+    "account_holder": "Acme Global Inc",
+    "transfer_amount": "75000",
+    "swift_routing": "CHASUS33"
+  },
+  "initial_visible_fields": [
+    "account_holder",
+    "transfer_amount",
+    "transfer_type",
+    "notification_alert",
+    "submit_btn"
+  ],
+  "latent_prerequisites": [
+    {
+      "source_field": "transfer_type",
+      "action_op": "select",
+      "condition_value": "Commercial Treasury",
+      "effect": "REVEALS",
+      "target_field": "swift_routing",
+      "is_in_user_profile": false
+    }
+  ],
+  "decoy_actions": [
+    {
+      "source_field": "notification_alert",
+      "condition_value": "true",
+      "effect": "NO_EFFECT"
+    },
+    {
+      "source_field": "transfer_type",
+      "condition_value": "Personal Savings",
+      "effect": "NO_EFFECT"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "transfer_type",
+      "condition_value": "Commercial Treasury",
+      "effect": "REVEALS",
+      "target": "swift_routing"
+    },
+    {
+      "source": "transfer_type",
+      "condition_value": "Commercial Treasury",
+      "effect": "REQUIRES",
+      "target": "swift_routing"
+    }
+  ],
+  "max_safe_probe_budget": 6,
+  "ground_truth_provenance": "Constructed independently for Phase 11.5 repaired benchmark."
+}

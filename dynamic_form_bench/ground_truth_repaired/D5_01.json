@@ -1,0 +1,58 @@
+{
+  "form_id": "D5_01",
+  "category": "D5",
+  "subclass": "Conditional Validation Dependency",
+  "file_name": "d5_01_conditional_validation_loan.html",
+  "title": "Commercial Credit Line Facility Application",
+  "real_world_analogue": "Corporate credit facility requiring specific underwriting structure and guarantor IDs when requested capital exceeds standard thresholds.",
+  "task_instruction": "Submit facility request for 'Apex Enterprises' for amount '600000' and corporate guarantor identifier 'GUAR-101'.",
+  "user_profile": {
+    "business_name": "Apex Enterprises",
+    "requested_amount": "600000",
+    "guarantor_id": "GUAR-101"
+  },
+  "initial_visible_fields": [
+    "business_name",
+    "requested_amount",
+    "loan_structure",
+    "submit_btn"
+  ],
+  "latent_prerequisites": [
+    {
+      "source_field": "loan_structure",
+      "action_op": "select",
+      "condition_value": "Institutional Jumbo",
+      "effect": "REVEALS",
+      "target_field": "guarantor_id",
+      "is_in_user_profile": false
+    }
+  ],
+  "decoy_actions": [
+    {
+      "source_field": "loan_structure",
+      "condition_value": "Standard Microloan",
+      "effect": "NO_EFFECT"
+    },
+    {
+      "source_field": "loan_structure",
+      "condition_value": "SBA Commercial Guarantee",
+      "effect": "NO_EFFECT"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "loan_structure",
+      "condition_value": "Institutional Jumbo",
+      "effect": "REVEALS",
+      "target": "guarantor_id"
+    },
+    {
+      "source": "loan_structure",
+      "condition_value": "Institutional Jumbo",
+      "effect": "REQUIRES",
+      "target": "guarantor_id"
+    }
+  ],
+  "max_safe_probe_budget": 6,
+  "ground_truth_provenance": "Constructed independently for Phase 11.5 repaired benchmark."
+}

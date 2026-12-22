@@ -1,0 +1,430 @@
+{
+  "metrics": {
+    "run_id": "ASD_P1_F4_01_s1_12879",
+    "agent_id": "ASD_P1",
+    "form_id": "F4_01",
+    "category": "F4",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.2,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.33333333333333337,
+    "true_positives": 3,
+    "false_positives": 12,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 6,
+    "backtracking_count": 0,
+    "probe_cost": 2,
+    "completion_steps": 6,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "select",
+        "target": "declaration_type",
+        "value": "Commercial"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0841
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P1_F4_01_s1_12879",
+      "agent": "ASD_P1",
+      "step": 0,
+      "observation_hash": "92f1e21686b83045",
+      "action": {
+        "op": "select",
+        "target": "declaration_type",
+        "value": "Commercial"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789924013.760163,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'Commercial'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.0841,
+      "inferred_effects": [
+        "REVEALS",
+        "REQUIRES",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 1,
+      "probe": {
+        "op": "select",
+        "target": "export_region",
+        "value": "Non-EU"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0768,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0649
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P1_F4_01_s1_12879",
+      "agent": "ASD_P1",
+      "step": 1,
+      "observation_hash": "e0d8f19ef1b409fd",
+      "action": {
+        "op": "select",
+        "target": "export_region",
+        "value": "Non-EU"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789924014.316539,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'Non-EU'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 1,
+      "score": 0.0649,
+      "inferred_effects": [
+        "REVEALS",
+        "REVEALS",
+        "REQUIRES",
+        "REQUIRES",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P1_F4_01_s1_12879",
+      "agent": "ASD_P1",
+      "step": 2,
+      "observation_hash": "d20f142a826d518f",
+      "action": {
+        "op": "fill",
+        "target": "customs_broker_id",
+        "value": "BROKER99"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924014.7662148,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for customs_broker_id",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "declaration_type",
+        "export_region"
+      ],
+      "remaining_goals": [
+        "customs_broker_id",
+        "tariff_category",
+        "shipping_mode"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "customs_broker_id",
+          "value": "BROKER99",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for customs_broker_id"
+        },
+        "goal_affected": "customs_broker_id",
+        "supporting_edges": [],
+        "current_context": {
+          "declaration_type": "Commercial",
+          "export_region": "Non-EU"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P1_F4_01_s1_12879",
+      "agent": "ASD_P1",
+      "step": 3,
+      "observation_hash": "7b6e2465cf1068f2",
+      "action": {
+        "op": "select",
+        "target": "tariff_category",
+        "value": "GENERAL"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924015.3852487,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for tariff_category",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "declaration_type",
+        "export_region",
+        "customs_broker_id"
+      ],
+      "remaining_goals": [
+        "tariff_category",
+        "shipping_mode"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "tariff_category",
+          "value": "GENERAL",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for tariff_category"
+        },
+        "goal_affected": "tariff_category",
+        "supporting_edges": [],
+        "current_context": {
+          "declaration_type": "Commercial",
+          "export_region": "Non-EU",
+          "customs_broker_id": "BROKER99"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P1_F4_01_s1_12879",
+      "agent": "ASD_P1",
+      "step": 4,
+      "observation_hash": "40e61c431f479d07",
+      "action": {
+        "op": "select",
+        "target": "shipping_mode",
+        "value": "STANDARD"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924015.9662068,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for shipping_mode",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "declaration_type",
+        "export_region",
+        "customs_broker_id",
+        "tariff_category"
+      ],
+      "remaining_goals": [
+        "shipping_mode"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "shipping_mode",
+          "value": "STANDARD",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for shipping_mode"
+        },
+        "goal_affected": "shipping_mode",
+        "supporting_edges": [],
+        "current_context": {
+          "declaration_type": "Commercial",
+          "export_region": "Non-EU",
+          "customs_broker_id": "BROKER99",
+          "tariff_category": "GENERAL"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P1_F4_01_s1_12879",
+      "agent": "ASD_P1",
+      "step": 5,
+      "observation_hash": "1262088a84d68452",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924016.5642834,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "declaration_type",
+        "export_region",
+        "customs_broker_id",
+        "tariff_category",
+        "shipping_mode"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "declaration_type": "Commercial",
+          "export_region": "Non-EU",
+          "customs_broker_id": "BROKER99",
+          "tariff_category": "GENERAL",
+          "shipping_mode": "STANDARD"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "declaration_type",
+      "condition_value": "Commercial",
+      "effect": "REVEALS",
+      "target": "export_region",
+      "first_observed_step": 0
+    },
+    {
+      "source": "declaration_type",
+      "condition_value": "Commercial",
+      "effect": "REQUIRES",
+      "target": "export_region",
+      "first_observed_step": 0
+    },
+    {
+      "source": "declaration_type",
+      "condition_value": "Commercial",
+      "effect": "CHANGES_VALIDATION",
+      "target": "declaration_type",
+      "first_observed_step": 0
+    },
+    {
+      "source": "declaration_type",
+      "condition_value": "Commercial",
+      "effect": "CHANGES_VALIDATION",
+      "target": "export_region",
+      "first_observed_step": 0
+    },
+    {
+      "source": "export_region",
+      "condition_value": "Non-EU",
+      "effect": "REVEALS",
+      "target": "customs_broker_id",
+      "first_observed_step": 1
+    },
+    {
+      "source": "export_region",
+      "condition_value": "Non-EU",
+      "effect": "REVEALS",
+      "target": "tariff_category",
+      "first_observed_step": 1
+    },
+    {
+      "source": "export_region",
+      "condition_value": "Non-EU",
+      "effect": "REQUIRES",
+      "target": "customs_broker_id",
+      "first_observed_step": 1
+    },
+    {
+      "source": "export_region",
+      "condition_value": "Non-EU",
+      "effect": "REQUIRES",
+      "target": "tariff_category",
+      "first_observed_step": 1
+    },
+    {
+      "source": "export_region",
+      "condition_value": "Non-EU",
+      "effect": "CHANGES_VALIDATION",
+      "target": "customs_broker_id",
+      "first_observed_step": 1
+    },
+    {
+      "source": "export_region",
+      "condition_value": "Non-EU",
+      "effect": "CHANGES_VALIDATION",
+      "target": "export_region",
+      "first_observed_step": 1
+    },
+    {
+      "source": "export_region",
+      "condition_value": "Non-EU",
+      "effect": "CHANGES_VALIDATION",
+      "target": "tariff_category",
+      "first_observed_step": 1
+    },
+    {
+      "source": "customs_broker_id",
+      "condition_value": "BROKER99",
+      "effect": "CHANGES_VALIDATION",
+      "target": "customs_broker_id",
+      "first_observed_step": 2
+    },
+    {
+      "source": "tariff_category",
+      "condition_value": "GENERAL",
+      "effect": "CHANGES_VALIDATION",
+      "target": "tariff_category",
+      "first_observed_step": 3
+    },
+    {
+      "source": "shipping_mode",
+      "condition_value": "STANDARD",
+      "effect": "CHANGES_VALIDATION",
+      "target": "shipping_mode",
+      "first_observed_step": 4
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 5
+    }
+  ]
+}

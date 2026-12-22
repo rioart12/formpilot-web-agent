@@ -1,0 +1,14 @@
+{
+  "form_id": "F1_04",
+  "category": "F1",
+  "file_name": "f1_04_event_rsvp.html",
+  "title": "Tech Conference RSVP",
+  "task_instruction": "Register conference RSVP with name, email, dietary preference, and t-shirt size.",
+  "user_profile": {
+    "attendee_name": "Diana Prince",
+    "attendee_email": "diana@themyscira.org",
+    "dietary_preference": "Vegetarian",
+    "tshirt_size": "M"
+  },
+  "dependencies": []
+}

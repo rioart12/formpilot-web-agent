@@ -1,0 +1,90 @@
+{
+  "metrics": {
+    "run_id": "B1_F5_04_s1_582272",
+    "agent_id": "B1",
+    "form_id": "F5_04",
+    "category": "F5",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 4,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 4,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F5_04_s1_582272",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "5c389810f095002f",
+      "action": {
+        "op": "fill",
+        "target": "delegate_name",
+        "value": "Linus Sterling"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923583.1787803,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'delegate_name' from user profile."
+    },
+    {
+      "run_id": "B1_F5_04_s1_582272",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "4460201d71bcd3f4",
+      "action": {
+        "op": "select",
+        "target": "ticket_tier",
+        "value": "Workshop"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923583.6888738,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'ticket_tier' from user profile."
+    },
+    {
+      "run_id": "B1_F5_04_s1_582272",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "57b05301988dc0f9",
+      "action": {
+        "op": "fill",
+        "target": "github_handle",
+        "value": "lsterling"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923584.140243,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'github_handle' from user profile."
+    },
+    {
+      "run_id": "B1_F5_04_s1_582272",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "8a8336b1c1dbc459",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923584.7207198,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

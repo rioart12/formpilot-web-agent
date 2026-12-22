@@ -1,0 +1,53 @@
+{
+  "error_tests": [
+    {
+      "test": "unknown_tool",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"status\": \"error\", \"code\": \"UNKNOWN_TOOL\", \"message\": \"Tool 'unregistered_tool_xyz' not implemented.\"}"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "test": "missing_arguments",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"status\": \"error\", \"code\": \"INVALID_ARGUMENTS\", \"message\": \"Invalid arguments for inspect_url: FormPilotMCPServer.inspect_url() missing 1 required positional argument: 'url'\"}"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "test": "invalid_session",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"status\": \"error\", \"code\": \"SAFETY_BLOCKED\", \"message\": \"Session 'MCP_INVALID_SESSION_999' not found or has expired.\"}"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "test": "unsafe_url",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"status\": \"ok\", \"is_safe\": false, \"normalized_url\": \"ftp://unsafe-site.internal/malware\", \"rejection_reason\": \"Prohibited URL scheme 'ftp'. Only HTTP and HTTPS are permitted.\", \"support_level\": \"UNSUPPORTED\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "stack_leak_detected": false
+}

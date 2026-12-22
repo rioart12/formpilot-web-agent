@@ -1,0 +1,488 @@
+{
+  "metrics": {
+    "run_id": "B1_F5_01_s3_895451",
+    "agent_id": "B1",
+    "form_id": "F5_01",
+    "category": "F5",
+    "random_seed": 3,
+    "task_success": false,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.9714285714285714,
+    "invalid_action_count": 34,
+    "total_actions_attempted": 35,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 1,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": "E11",
+    "error_description": "Task failed due to unclassified execution impediment.",
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "Satoshi Nakamoto"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923896.3049054,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'billing_name' from user profile."
+    }
+  ],
+  "invalid_actions": [
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 1,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.3257127
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 2,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.3349483
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 3,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.3436623
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 4,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.3526912
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 5,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.376597
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 6,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.387343
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 7,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.3976562
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 8,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.4146297
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 9,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.4290407
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 10,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.4373524
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 11,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.4515622
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 12,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.4649038
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 13,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.4753578
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 14,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.4847105
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 15,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.4980156
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 16,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.5134308
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 17,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.5223231
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 18,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.5323093
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 19,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.5461724
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 20,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.5634084
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 21,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.574179
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 22,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.5926554
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 23,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.6044874
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 24,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.6167774
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 25,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.6377168
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 26,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.6607027
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 27,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.6691637
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 28,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.678314
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 29,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.6864812
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 30,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.6979089
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 31,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.709113
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 32,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.7194238
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 33,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.7350543
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B1_F5_01_s3_895451",
+      "agent": "B1",
+      "step": 34,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789923896.7595167
+    }
+  ],
+  "discovered_edges": []
+}

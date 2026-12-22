@@ -1,0 +1,156 @@
+{
+  "metrics": {
+    "run_id": "SMOKE_NoProbe_D1_01_98633",
+    "variant": "NoProbe",
+    "form_id": "D1_01",
+    "subclass": "Latent Prerequisite",
+    "task_success": false,
+    "completion_steps": 2,
+    "probe_cost": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "discovered_edges_count": 2
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "SMOKE_NoProbe_D1_01_98633",
+      "agent_name": "NoProbe",
+      "form_id": "D1_01",
+      "task_id": "TASK_D1_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "run_id": "SMOKE_NoProbe_D1_01_98633",
+      "agent": "NoProbe",
+      "step": 0,
+      "observation_hash": "9c53a4f526654bb0",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": "Dr. Robert Chen"
+      },
+      "action_type": "execution",
+      "timestamp": 1789951099.4952724,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for applicant_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "applicant_name",
+        "institution",
+        "grant_code"
+      ],
+      "blocked_goals": [
+        "grant_code"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "applicant_name",
+          "value": "Dr. Robert Chen",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for applicant_name"
+        },
+        "goal_affected": "applicant_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_NoProbe_D1_01_98633",
+      "agent": "NoProbe",
+      "step": 1,
+      "observation_hash": "ce6586891877067c",
+      "action": {
+        "op": "fill",
+        "target": "institution",
+        "value": "Stanford"
+      },
+      "action_type": "execution",
+      "timestamp": 1789951100.021872,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for institution",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_name"
+      ],
+      "remaining_goals": [
+        "institution",
+        "grant_code"
+      ],
+      "blocked_goals": [
+        "grant_code"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "institution",
+          "value": "Stanford",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for institution"
+        },
+        "goal_affected": "institution",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_name": "Dr. Robert Chen"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_NoProbe_D1_01_98633",
+      "agent": "NoProbe",
+      "step": 2,
+      "observation_hash": "51c394c60c2bdb6a",
+      "action": {
+        "op": "noop",
+        "target": "none",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789951100.0408757,
+      "state_changed": false,
+      "event": "replan",
+      "mode": "EXECUTION",
+      "no_feasible_plan": true,
+      "is_complete": false,
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": 0,
+  "discovered_edges": [
+    {
+      "source": "applicant_name",
+      "condition_value": "Dr. Robert Chen",
+      "effect": "CHANGES_VALIDATION",
+      "target": "applicant_name"
+    },
+    {
+      "source": "institution",
+      "condition_value": "Stanford",
+      "effect": "CHANGES_VALIDATION",
+      "target": "institution"
+    }
+  ]
+}

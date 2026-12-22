@@ -1,0 +1,34 @@
+{
+  "form_id": "F4_02",
+  "category": "F4",
+  "file_name": "f4_02_visa_application.html",
+  "title": "Specialist Work Visa Application",
+  "task_instruction": "Apply for corporate employment visa with applicant name, corporate sponsor, tax ID, and labor permit.",
+  "user_profile": {
+    "applicant_name": "Kenji Sato",
+    "travel_purpose": "Employment",
+    "sponsor_category": "Corporate",
+    "tax_registration_id": "CORP-88210",
+    "work_permit_code": "PERMIT-7719"
+  },
+  "dependencies": [
+    {
+      "source": "travel_purpose",
+      "condition_value": "Employment",
+      "effect": "REVEALS",
+      "target": "sponsor_category"
+    },
+    {
+      "source": "sponsor_category",
+      "condition_value": "Corporate",
+      "effect": "REVEALS",
+      "target": "tax_registration_id"
+    },
+    {
+      "source": "sponsor_category",
+      "condition_value": "Corporate",
+      "effect": "REVEALS",
+      "target": "work_permit_code"
+    }
+  ]
+}

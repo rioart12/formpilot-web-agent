@@ -1,0 +1,39 @@
+{
+  "form_id": "F2_03",
+  "category": "F2",
+  "file_name": "f2_03_medical_triage.html",
+  "title": "Patient Clinical Intake",
+  "task_instruction": "Register clinical intake for patient with chronic condition details and physician.",
+  "user_profile": {
+    "patient_name": "Franklin Wright",
+    "has_chronic_condition": "Yes",
+    "condition_details": "Asthma",
+    "primary_physician": "Dr. Sarah Connor"
+  },
+  "dependencies": [
+    {
+      "source": "has_chronic_condition",
+      "condition_value": "Yes",
+      "effect": "REVEALS",
+      "target": "condition_details"
+    },
+    {
+      "source": "has_chronic_condition",
+      "condition_value": "Yes",
+      "effect": "REVEALS",
+      "target": "primary_physician"
+    },
+    {
+      "source": "has_chronic_condition",
+      "condition_value": "Yes",
+      "effect": "REQUIRES",
+      "target": "condition_details"
+    },
+    {
+      "source": "has_chronic_condition",
+      "condition_value": "Yes",
+      "effect": "REQUIRES",
+      "target": "primary_physician"
+    }
+  ]
+}

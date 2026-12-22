@@ -1,0 +1,30 @@
+{
+  "id": "SCN_017",
+  "name": "Open Chrome Then Navigate Same Session",
+  "category": "E_BROWSER_PROFILE",
+  "command": "Buka Chrome, lalu Google",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "BROWSER_SESSION_REUSE",
+    "capability": "browser",
+    "subtasks_min": 2,
+    "subtasks_max": 2,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "terminate_process",
+      "name": "chrome.exe"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

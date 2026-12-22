@@ -1,0 +1,122 @@
+{
+  "total_calls_measured": 26,
+  "overall_latency": {
+    "p50_ms": 46.30190000000039,
+    "p95_ms": 645.3603000000003,
+    "max_ms": 1171.1696000000002
+  },
+  "transport_protocol_latency": {
+    "p50_ms": 30.572000000000116,
+    "note": "Pure JSON-RPC transport and local NLP mapping latency (typically sub-100ms)"
+  },
+  "browser_execution_latency": {
+    "p50_ms": 517.1307999999999,
+    "note": "Real browser DOM mutations and Playwright interactions naturally take 300ms to 2000ms"
+  },
+  "sample_latencies": [
+    {
+      "op": "initialize",
+      "duration_ms": 169.92399999999998
+    },
+    {
+      "op": "tools/list",
+      "duration_ms": 35.44699999999989
+    },
+    {
+      "op": "inspect_url",
+      "duration_ms": 18.64189999999985
+    },
+    {
+      "op": "inspect_form",
+      "duration_ms": 79.15580000000045
+    },
+    {
+      "op": "interpret_task",
+      "duration_ms": 13.17699999999968
+    },
+    {
+      "op": "map_task_to_fields",
+      "duration_ms": 30.572000000000116
+    },
+    {
+      "op": "generate_probe",
+      "duration_ms": 37.610099999999875
+    },
+    {
+      "op": "execute_safe_probe",
+      "duration_ms": 1171.1696000000002
+    },
+    {
+      "op": "observe_state_delta",
+      "duration_ms": 529.3404
+    },
+    {
+      "op": "confirm_effect",
+      "duration_ms": 8.678799999999683
+    },
+    {
+      "op": "fill_field",
+      "duration_ms": 517.1307999999999
+    },
+    {
+      "op": "fill_field",
+      "duration_ms": 532.2190999999993
+    },
+    {
+      "op": "fill_field",
+      "duration_ms": 518.4793
+    },
+    {
+      "op": "fill_field",
+      "duration_ms": 526.0828000000001
+    },
+    {
+      "op": "validate_form",
+      "duration_ms": 22.47240000000056
+    },
+    {
+      "op": "request_submission_confirmation",
+      "duration_ms": 22.85319999999956
+    },
+    {
+      "op": "submit_form",
+      "duration_ms": 645.3603000000003
+    },
+    {
+      "op": "inspect_form",
+      "duration_ms": 56.033400000000256
+    },
+    {
+      "op": "inspect_form",
+      "duration_ms": 36.822799999999916
+    },
+    {
+      "op": "inspect_form",
+      "duration_ms": 38.07849999999962
+    },
+    {
+      "op": "validate_form",
+      "duration_ms": 19.103699999999662
+    },
+    {
+      "op": "validate_form",
+      "duration_ms": 20.662599999999657
+    },
+    {
+      "op": "validate_form",
+      "duration_ms": 21.48120000000017
+    },
+    {
+      "op": "inspect_form",
+      "duration_ms": 46.30190000000039
+    },
+    {
+      "op": "inspect_form",
+      "duration_ms": 50.34580000000278
+    },
+    {
+      "op": "inspect_form",
+      "duration_ms": 48.622699999999895
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+:root {
+  --bg-0: #0f1011;
+  --bg-1: #131416;
+  --bg-2: #181a1d;
+  --bg-3: #1d2024;
+  --line-1: #24282d;
+  --line-2: #31363d;
+  --text-1: #f1f3f5;
+  --text-2: #a3a9b1;
+  --text-3: #6f7781;
+
+  /* Semantic execution colors */
+  --plan: #8b6bd9;
+  --browser: #4b8df8;
+  --filesystem: #d6a21e;
+  --desktop: #23a8e6;
+  --terminal: #28b77b;
+  --verify: #31c77a;
+  --warning: #ef9a2f;
+  --danger: #e55353;
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+
+  --shadow-panel: 0 8px 30px rgba(0,0,0,.22);
+  --transition-fast: 120ms ease;
+  --transition: 180ms ease;
+}
+
+/* Intentional dark technical theme. Keep semantic color usage sparse. */

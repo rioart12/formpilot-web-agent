@@ -1,0 +1,432 @@
+{
+  "metrics": {
+    "run_id": "SMOKE_EffectProbe_D2_01_138653",
+    "variant": "EffectProbe",
+    "form_id": "D2_01",
+    "subclass": "Decoy Action",
+    "task_success": false,
+    "completion_steps": 8,
+    "probe_cost": 6,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "discovered_edges_count": 2
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "SMOKE_EffectProbe_D2_01_138653",
+      "agent_name": "EffectProbe",
+      "form_id": "D2_01",
+      "task_id": "TASK_D2_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D2_01_138653",
+      "agent": "EffectProbe",
+      "step": 0,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951140.0505176,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 1,
+      "probe": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.1083,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D2_01_138653",
+      "agent": "EffectProbe",
+      "step": 1,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951141.2967832,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 1,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 2,
+      "probe": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.2167,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D2_01_138653",
+      "agent": "EffectProbe",
+      "step": 2,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951142.249943,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 2,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 3,
+      "probe": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.325,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D2_01_138653",
+      "agent": "EffectProbe",
+      "step": 3,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951143.236709,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 3,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 4,
+      "probe": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.4333,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D2_01_138653",
+      "agent": "EffectProbe",
+      "step": 4,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951144.2296216,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 4,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 5,
+      "probe": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.5417,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D2_01_138653",
+      "agent": "EffectProbe",
+      "step": 5,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951145.2156208,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 5,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D2_01_138653",
+      "agent": "EffectProbe",
+      "step": 6,
+      "observation_hash": "8726953ee3869259",
+      "action": {
+        "op": "fill",
+        "target": "account_holder",
+        "value": "Acme Global Inc"
+      },
+      "action_type": "execution",
+      "timestamp": 1789951145.7120192,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for account_holder",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "account_holder",
+        "transfer_amount",
+        "swift_routing"
+      ],
+      "blocked_goals": [
+        "swift_routing"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "account_holder",
+          "value": "Acme Global Inc",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for account_holder"
+        },
+        "goal_affected": "account_holder",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D2_01_138653",
+      "agent": "EffectProbe",
+      "step": 7,
+      "observation_hash": "6dad20bc0e485b5f",
+      "action": {
+        "op": "fill",
+        "target": "transfer_amount",
+        "value": "75000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789951146.2130852,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for transfer_amount",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "account_holder"
+      ],
+      "remaining_goals": [
+        "transfer_amount",
+        "swift_routing"
+      ],
+      "blocked_goals": [
+        "swift_routing"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "transfer_amount",
+          "value": "75000",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for transfer_amount"
+        },
+        "goal_affected": "transfer_amount",
+        "supporting_edges": [],
+        "current_context": {
+          "account_holder": "Acme Global Inc"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D2_01_138653",
+      "agent": "EffectProbe",
+      "step": 8,
+      "observation_hash": "2f5f299d83dea5bc",
+      "action": {
+        "op": "noop",
+        "target": "none",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789951146.2299428,
+      "state_changed": false,
+      "event": "replan",
+      "mode": "EXECUTION",
+      "no_feasible_plan": true,
+      "is_complete": false,
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": 0,
+  "discovered_edges": [
+    {
+      "source": "account_holder",
+      "condition_value": "Acme Global Inc",
+      "effect": "CHANGES_VALIDATION",
+      "target": "account_holder"
+    },
+    {
+      "source": "transfer_amount",
+      "condition_value": "75000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "transfer_amount"
+    }
+  ]
+}

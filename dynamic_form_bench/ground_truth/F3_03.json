@@ -1,0 +1,33 @@
+{
+  "form_id": "F3_03",
+  "category": "F3",
+  "file_name": "f3_03_shipping_hazardous.html",
+  "title": "Cargo Dangerous Goods Dispatch",
+  "task_instruction": "Dispatch hazardous freight with consignor name, UN code, and specialized ground freight.",
+  "user_profile": {
+    "shipper_name": "Ian Malcolm",
+    "contains_hazmat": "Yes",
+    "un_dg_code": "UN-3481",
+    "courier_method": "FREIGHT"
+  },
+  "dependencies": [
+    {
+      "source": "contains_hazmat",
+      "condition_value": "Yes",
+      "effect": "REVEALS",
+      "target": "un_dg_code"
+    },
+    {
+      "source": "contains_hazmat",
+      "condition_value": "Yes",
+      "effect": "REQUIRES",
+      "target": "un_dg_code"
+    },
+    {
+      "source": "contains_hazmat",
+      "condition_value": "Yes",
+      "effect": "DISABLES",
+      "target": "opt_air"
+    }
+  ]
+}

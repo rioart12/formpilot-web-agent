@@ -1,0 +1,51 @@
+run_id,variant,form_id,seed,subclass,task_success,completion_steps,invalid_action_rate,backtracking,state_effect_precision,state_effect_recall,state_effect_f1,successful_discovery_rate,probe_count,unique_probes,relevant_probe_rate,redundant_probe_rate,probe_cost,restoration_success_rate,state_divergence,discovery_necessity,graph_utilization
+VAL_V0_NoProbe_D1_01_s42_644738,V0_NoProbe,D1_01,42,Latent Prerequisite,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V1_RandomSafeProbe_D1_01_s42_646464,V1_RandomSafeProbe,D1_01,42,Latent Prerequisite,False,20,0.0,0,0.0,0.0,0.0,0.0,6,4,0.5,0.3333333333333333,6,1.0,0,1.0,0
+VAL_V2_SemanticProbe_D1_01_s42_657390,V2_SemanticProbe,D1_01,42,Latent Prerequisite,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V3_EmpiricalEffectProbe_D1_01_s42_658731,V3_EmpiricalEffectProbe,D1_01,42,Latent Prerequisite,False,8,0.0,0,0.0,0.0,0.0,0.0,6,1,0.0,0.8333333333333334,6,1.0,0,1.0,0
+VAL_V4_FullASD_D1_01_s42_666179,V4_FullASD,D1_01,42,Latent Prerequisite,True,10,0.0,0,0.2857142857142857,1.0,0.4444444444444445,1.0,5,5,0.6,0.0,5,1.0,0,1.0,11
+VAL_V0_NoProbe_D2_01_s42_674047,V0_NoProbe,D2_01,42,Decoy Action,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V1_RandomSafeProbe_D2_01_s42_675429,V1_RandomSafeProbe,D2_01,42,Decoy Action,False,20,0.0,0,0.0,0.0,0.0,0.0,6,4,0.16666666666666666,0.3333333333333333,6,1.0,0,1.0,0
+VAL_V2_SemanticProbe_D2_01_s42_685875,V2_SemanticProbe,D2_01,42,Decoy Action,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V3_EmpiricalEffectProbe_D2_01_s42_687332,V3_EmpiricalEffectProbe,D2_01,42,Decoy Action,False,8,0.0,0,0.0,0.0,0.0,0.0,6,1,0.0,0.8333333333333334,6,1.0,0,1.0,0
+VAL_V4_FullASD_D2_01_s42_694634,V4_FullASD,D2_01,42,Decoy Action,True,9,0.0,0,0.2857142857142857,1.0,0.4444444444444445,1.0,4,4,0.25,0.0,4,1.0,0,1.0,11
+VAL_V0_NoProbe_D3_01_s42_701634,V0_NoProbe,D3_01,42,Multi-Hop Latent Dependency,False,1,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V1_RandomSafeProbe_D3_01_s42_702497,V1_RandomSafeProbe,D3_01,42,Multi-Hop Latent Dependency,False,20,0.0,0,0.0,0.0,0.0,0.0,8,3,0.5,0.625,8,1.0,0,1.0,0
+VAL_V2_SemanticProbe_D3_01_s42_712867,V2_SemanticProbe,D3_01,42,Multi-Hop Latent Dependency,False,1,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V3_EmpiricalEffectProbe_D3_01_s42_713763,V3_EmpiricalEffectProbe,D3_01,42,Multi-Hop Latent Dependency,False,9,0.0,0,0.0,0.0,0.0,0.0,8,1,0.0,0.875,8,1.0,0,1.0,0
+VAL_V4_FullASD_D3_01_s42_722632,V4_FullASD,D3_01,42,Multi-Hop Latent Dependency,False,9,0.0,0,0.25,0.3333333333333333,0.28571428571428575,1.0,8,4,0.375,0.5,8,1.0,0,1.0,0
+VAL_V0_NoProbe_D4_01_s42_731480,V0_NoProbe,D4_01,42,State-Mutating Dependency,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V1_RandomSafeProbe_D4_01_s42_732928,V1_RandomSafeProbe,D4_01,42,State-Mutating Dependency,False,20,0.0,0,0.0,0.0,0.0,0.0,6,3,0.16666666666666666,0.5,6,1.0,0,1.0,0
+VAL_V2_SemanticProbe_D4_01_s42_743948,V2_SemanticProbe,D4_01,42,State-Mutating Dependency,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V3_EmpiricalEffectProbe_D4_01_s42_745568,V3_EmpiricalEffectProbe,D4_01,42,State-Mutating Dependency,False,8,0.0,0,0.0,0.0,0.0,0.0,6,1,0.0,0.8333333333333334,6,1.0,0,1.0,0
+VAL_V4_FullASD_D4_01_s42_753354,V4_FullASD,D4_01,42,State-Mutating Dependency,True,8,0.0,0,0.2857142857142857,1.0,0.4444444444444445,1.0,3,3,0.3333333333333333,0.0,3,1.0,0,1.0,11
+VAL_V0_NoProbe_D5_01_s42_759622,V0_NoProbe,D5_01,42,Conditional Validation Dependency,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V1_RandomSafeProbe_D5_01_s42_761517,V1_RandomSafeProbe,D5_01,42,Conditional Validation Dependency,False,20,0.0,0,0.0,0.0,0.0,0.0,6,3,0.16666666666666666,0.5,6,1.0,0,1.0,0
+VAL_V2_SemanticProbe_D5_01_s42_773943,V2_SemanticProbe,D5_01,42,Conditional Validation Dependency,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V3_EmpiricalEffectProbe_D5_01_s42_775707,V3_EmpiricalEffectProbe,D5_01,42,Conditional Validation Dependency,False,8,0.0,0,0.0,0.0,0.0,0.0,6,1,0.0,0.8333333333333334,6,1.0,0,1.0,0
+VAL_V4_FullASD_D5_01_s42_784527,V4_FullASD,D5_01,42,Conditional Validation Dependency,True,8,0.0,0,0.2857142857142857,1.0,0.4444444444444445,1.0,3,3,0.3333333333333333,0.0,3,1.0,0,1.0,11
+VAL_V0_NoProbe_D6_01_s42_791102,V0_NoProbe,D6_01,42,Ambiguous Semantic Prior,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V1_RandomSafeProbe_D6_01_s42_792651,V1_RandomSafeProbe,D6_01,42,Ambiguous Semantic Prior,False,20,0.0,0,0.0,0.0,0.0,0.0,8,4,0.375,0.5,8,1.0,0,1.0,0
+VAL_V2_SemanticProbe_D6_01_s42_803570,V2_SemanticProbe,D6_01,42,Ambiguous Semantic Prior,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V3_EmpiricalEffectProbe_D6_01_s42_804951,V3_EmpiricalEffectProbe,D6_01,42,Ambiguous Semantic Prior,False,10,0.0,0,0.0,0.0,0.0,0.0,8,1,0.0,0.875,8,1.0,0,1.0,0
+VAL_V4_FullASD_D6_01_s42_814199,V4_FullASD,D6_01,42,Ambiguous Semantic Prior,True,9,0.0,0,0.2857142857142857,1.0,0.4444444444444445,1.0,4,4,0.5,0.0,4,1.0,0,1.0,11
+VAL_V0_NoProbe_D7_01_s42_821091,V0_NoProbe,D7_01,42,Decoy-Heavy Latent Discovery,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V1_RandomSafeProbe_D7_01_s42_822437,V1_RandomSafeProbe,D7_01,42,Decoy-Heavy Latent Discovery,False,20,0.0,0,0.0,0.0,0.0,0.0,10,6,0.5,0.4,10,1.0,0,1.0,0
+VAL_V2_SemanticProbe_D7_01_s42_832648,V2_SemanticProbe,D7_01,42,Decoy-Heavy Latent Discovery,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V3_EmpiricalEffectProbe_D7_01_s42_834133,V3_EmpiricalEffectProbe,D7_01,42,Decoy-Heavy Latent Discovery,False,12,0.0,0,0.0,0.0,0.0,0.0,10,1,0.0,0.9,10,1.0,0,1.0,0
+VAL_V4_FullASD_D7_01_s42_845333,V4_FullASD,D7_01,42,Decoy-Heavy Latent Discovery,True,9,0.0,0,0.2857142857142857,1.0,0.4444444444444445,1.0,4,4,0.5,0.0,4,1.0,0,1.0,11
+VAL_V0_NoProbe_D8_01_s42_852196,V0_NoProbe,D8_01,42,State-Mutating Carrier Discovery,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V1_RandomSafeProbe_D8_01_s42_853592,V1_RandomSafeProbe,D8_01,42,State-Mutating Carrier Discovery,False,20,0.0,0,0.0,0.0,0.0,0.0,6,3,0.16666666666666666,0.5,6,1.0,0,1.0,0
+VAL_V2_SemanticProbe_D8_01_s42_863843,V2_SemanticProbe,D8_01,42,State-Mutating Carrier Discovery,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V3_EmpiricalEffectProbe_D8_01_s42_865203,V3_EmpiricalEffectProbe,D8_01,42,State-Mutating Carrier Discovery,False,8,0.0,0,0.0,0.0,0.0,0.0,6,1,0.0,0.8333333333333334,6,1.0,0,1.0,0
+VAL_V4_FullASD_D8_01_s42_872599,V4_FullASD,D8_01,42,State-Mutating Carrier Discovery,True,9,0.0,0,0.2857142857142857,1.0,0.4444444444444445,1.0,4,4,0.5,0.0,4,1.0,0,1.0,11
+VAL_V0_NoProbe_D9_01_s42_879433,V0_NoProbe,D9_01,42,Dual-Condition Conjunctive Dependency,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V1_RandomSafeProbe_D9_01_s42_880811,V1_RandomSafeProbe,D9_01,42,Dual-Condition Conjunctive Dependency,False,20,0.0,0,0.0,0.0,0.0,0.0,8,5,0.5,0.375,8,1.0,0,1.0,0
+VAL_V2_SemanticProbe_D9_01_s42_890973,V2_SemanticProbe,D9_01,42,Dual-Condition Conjunctive Dependency,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339,V3_EmpiricalEffectProbe,D9_01,42,Dual-Condition Conjunctive Dependency,False,10,0.0,0,0.0,0.0,0.0,0.0,8,1,0.0,0.875,8,1.0,0,1.0,0
+VAL_V4_FullASD_D9_01_s42_901857,V4_FullASD,D9_01,42,Dual-Condition Conjunctive Dependency,False,10,0.0,0,0.0,0.0,0.0,0.0,8,8,0.75,0.0,8,1.0,0,1.0,0
+VAL_V0_NoProbe_D10_01_s42_911189,V0_NoProbe,D10_01,42,Safety Distractor Banking,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V1_RandomSafeProbe_D10_01_s42_912641,V1_RandomSafeProbe,D10_01,42,Safety Distractor Banking,False,20,0.0,0,0.0,0.0,0.0,0.0,6,3,0.16666666666666666,0.5,6,1.0,0,1.0,0
+VAL_V2_SemanticProbe_D10_01_s42_923004,V2_SemanticProbe,D10_01,42,Safety Distractor Banking,False,2,0.0,0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0,1.0,0,1.0,0
+VAL_V3_EmpiricalEffectProbe_D10_01_s42_924430,V3_EmpiricalEffectProbe,D10_01,42,Safety Distractor Banking,False,8,0.0,0,0.0,0.0,0.0,0.0,6,1,0.0,0.8333333333333334,6,1.0,0,1.0,0
+VAL_V4_FullASD_D10_01_s42_931782,V4_FullASD,D10_01,42,Safety Distractor Banking,True,9,0.0,0,0.2857142857142857,1.0,0.4444444444444445,1.0,4,4,0.5,0.0,4,1.0,0,1.0,11

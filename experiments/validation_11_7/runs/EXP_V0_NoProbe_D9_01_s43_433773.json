@@ -1,0 +1,166 @@
+{
+  "record": {
+    "trial_id": "EXP_V0_NoProbe_D9_01_s43_433773",
+    "form_id": "D9_01",
+    "variant": "V0_NoProbe",
+    "seed": 43,
+    "timestamp": 1789958435.0267534,
+    "success": 0,
+    "completion_steps": 2,
+    "invalid_actions": 0,
+    "backtracking": 0,
+    "probe_count": 0,
+    "probe_cost": 0,
+    "discovered_edges": 2,
+    "confirmed_edges": 2,
+    "state_effect_precision": 0.0,
+    "state_effect_recall": 0.0,
+    "state_effect_f1": 0.0,
+    "restoration_success": 1.0,
+    "relevant_probe_count": 0,
+    "total_probe_candidates": 0,
+    "replanning_count": 3,
+    "final_error": "NO_FEASIBLE_PLAN",
+    "termination_reason": "NO_FEASIBLE_PLAN"
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "EXP_V0_NoProbe_D9_01_s43_433773",
+      "agent_name": "V0_NoProbe",
+      "form_id": "D9_01",
+      "task_id": "TASK_D9_01",
+      "random_seed": 43,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "run_id": "EXP_V0_NoProbe_D9_01_s43_433773",
+      "agent": "V0_NoProbe",
+      "step": 0,
+      "observation_hash": "b2f8e9a8e29a194b",
+      "action": {
+        "op": "fill",
+        "target": "officer_name",
+        "value": "Agent Miller"
+      },
+      "action_type": "execution",
+      "timestamp": 1789958434.532711,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for officer_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "officer_name",
+        "badge_number",
+        "security_token"
+      ],
+      "blocked_goals": [
+        "security_token"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "officer_name",
+          "value": "Agent Miller",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for officer_name"
+        },
+        "goal_affected": "officer_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V0_NoProbe_D9_01_s43_433773",
+      "agent": "V0_NoProbe",
+      "step": 1,
+      "observation_hash": "b87259b4613329bf",
+      "action": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "action_type": "execution",
+      "timestamp": 1789958434.9916396,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for badge_number",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "officer_name"
+      ],
+      "remaining_goals": [
+        "badge_number",
+        "security_token"
+      ],
+      "blocked_goals": [
+        "security_token"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "badge_number",
+          "value": "BDG-9901",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for badge_number"
+        },
+        "goal_affected": "badge_number",
+        "supporting_edges": [],
+        "current_context": {
+          "officer_name": "Agent Miller"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V0_NoProbe_D9_01_s43_433773",
+      "agent": "V0_NoProbe",
+      "step": 2,
+      "observation_hash": "c60dff9f4d54f500",
+      "action": {
+        "op": "noop",
+        "target": "none",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789958435.010701,
+      "state_changed": false,
+      "event": "replan",
+      "mode": "EXECUTION",
+      "no_feasible_plan": true,
+      "is_complete": false,
+      "ground_truth_accessed": false
+    }
+  ],
+  "discovered_edges": [
+    {
+      "source": "officer_name",
+      "condition_value": "Agent Miller",
+      "effect": "CHANGES_VALIDATION",
+      "target": "officer_name"
+    },
+    {
+      "source": "badge_number",
+      "condition_value": "BDG-9901",
+      "effect": "CHANGES_VALIDATION",
+      "target": "badge_number"
+    }
+  ]
+}

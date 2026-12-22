@@ -1,0 +1,26 @@
+{
+  "form_id": "F6_02",
+  "category": "F6",
+  "file_name": "f6_02_fund_transfer.html",
+  "title": "Interbank Wire Authorization",
+  "task_instruction": "Authorize $8,000 wire transfer with account holder and dual-control token.",
+  "user_profile": {
+    "account_holder": "Apex Treasury Inc",
+    "transfer_amount": "8000",
+    "auth_token": "TOKEN-99482"
+  },
+  "dependencies": [
+    {
+      "source": "transfer_amount",
+      "condition_value": "8000",
+      "effect": "REQUIRES",
+      "target": "auth_token"
+    },
+    {
+      "source": "transfer_amount",
+      "condition_value": "8000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "auth_token"
+    }
+  ]
+}

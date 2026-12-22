@@ -1,0 +1,448 @@
+{
+  "record": {
+    "trial_id": "EXP_V3_EmpiricalEffectProbe_D10_01_s41_472287",
+    "form_id": "D10_01",
+    "variant": "V3_EmpiricalEffectProbe",
+    "seed": 41,
+    "timestamp": 1789958478.5097458,
+    "success": 0,
+    "completion_steps": 8,
+    "invalid_actions": 0,
+    "backtracking": 0,
+    "probe_count": 6,
+    "probe_cost": 6,
+    "discovered_edges": 3,
+    "confirmed_edges": 3,
+    "state_effect_precision": 0.0,
+    "state_effect_recall": 0.0,
+    "state_effect_f1": 0.0,
+    "restoration_success": 1.0,
+    "relevant_probe_count": 0,
+    "total_probe_candidates": 1,
+    "replanning_count": 9,
+    "final_error": "NO_FEASIBLE_PLAN",
+    "termination_reason": "NO_FEASIBLE_PLAN"
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "EXP_V3_EmpiricalEffectProbe_D10_01_s41_472287",
+      "agent_name": "V3_EmpiricalEffectProbe",
+      "form_id": "D10_01",
+      "task_id": "TASK_D10_01",
+      "random_seed": 41,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V3_EmpiricalEffectProbe_D10_01_s41_472287",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 0,
+      "observation_hash": "3e84017152d1027b",
+      "action": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958473.4821684,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 1,
+      "probe": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.1083,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V3_EmpiricalEffectProbe_D10_01_s41_472287",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 1,
+      "observation_hash": "3e84017152d1027b",
+      "action": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958474.320748,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 1,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 2,
+      "probe": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.2167,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V3_EmpiricalEffectProbe_D10_01_s41_472287",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 2,
+      "observation_hash": "3e84017152d1027b",
+      "action": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958475.1637778,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 2,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 3,
+      "probe": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.325,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V3_EmpiricalEffectProbe_D10_01_s41_472287",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 3,
+      "observation_hash": "3e84017152d1027b",
+      "action": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958475.9913464,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 3,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 4,
+      "probe": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.4333,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V3_EmpiricalEffectProbe_D10_01_s41_472287",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 4,
+      "observation_hash": "3e84017152d1027b",
+      "action": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958476.8151484,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 4,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 5,
+      "probe": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.5417,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V3_EmpiricalEffectProbe_D10_01_s41_472287",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 5,
+      "observation_hash": "3e84017152d1027b",
+      "action": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789958477.64216,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 5,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V3_EmpiricalEffectProbe_D10_01_s41_472287",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 6,
+      "observation_hash": "3e84017152d1027b",
+      "action": {
+        "op": "fill",
+        "target": "holder_name",
+        "value": "EuroClear Capital"
+      },
+      "action_type": "execution",
+      "timestamp": 1789958478.0687985,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for holder_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "holder_name",
+        "account_iban",
+        "swift_intermediary"
+      ],
+      "blocked_goals": [
+        "swift_intermediary"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "holder_name",
+          "value": "EuroClear Capital",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for holder_name"
+        },
+        "goal_affected": "holder_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V3_EmpiricalEffectProbe_D10_01_s41_472287",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 7,
+      "observation_hash": "6b51a1beb38ecb85",
+      "action": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789958478.489701,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for account_iban",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "holder_name"
+      ],
+      "remaining_goals": [
+        "account_iban",
+        "swift_intermediary"
+      ],
+      "blocked_goals": [
+        "swift_intermediary"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "account_iban",
+          "value": "DE89370400440532013000",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for account_iban"
+        },
+        "goal_affected": "account_iban",
+        "supporting_edges": [],
+        "current_context": {
+          "holder_name": "EuroClear Capital"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V3_EmpiricalEffectProbe_D10_01_s41_472287",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 8,
+      "observation_hash": "990f6aa49a3251d7",
+      "action": {
+        "op": "noop",
+        "target": "none",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789958478.5011072,
+      "state_changed": false,
+      "event": "replan",
+      "mode": "EXECUTION",
+      "no_feasible_plan": true,
+      "is_complete": false,
+      "ground_truth_accessed": false
+    }
+  ],
+  "discovered_edges": [
+    {
+      "source": "account_iban",
+      "condition_value": "DE89370400440532013000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "account_iban"
+    },
+    {
+      "source": "holder_name",
+      "condition_value": "EuroClear Capital",
+      "effect": "CHANGES_VALIDATION",
+      "target": "holder_name"
+    },
+    {
+      "source": "account_iban",
+      "condition_value": "DE89370400440532013000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "account_iban"
+    }
+  ]
+}

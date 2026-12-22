@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F4_03: Hardware RMA</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:540px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.hidden-block{display:none;margin-top:12px;padding:14px;background:#f8fafc;border-radius:6px;border-left:4px solid #6366f1}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Hardware Return Merchandise Authorization (RMA)</h2>
+    <form id="rma-form">
+      <div class="form-group"><label for="device_sku">Device Hardware Model SKU *</label><input type="text" id="device_sku" name="device_sku" required></div>
+      <div class="form-group"><label for="claim_reason">Claim Justification *</label><select id="claim_reason" name="claim_reason" required><option value="">-- Select --</option><option value="Unwanted">Unwanted Product</option><option value="Defective">Defective Hardware</option></select></div>
+      <div id="hop1_defect" class="hidden-block">
+        <div class="form-group"><label for="defect_classification">Defect Subsystem *</label><select id="defect_classification" name="defect_classification"><option value="">-- Select Subsystem --</option><option value="Display">Display Glitch</option><option value="Power">Internal Battery / Power Failure</option></select></div>
+      </div>
+      <div id="hop2_power" class="hidden-block">
+        <div class="form-group"><label for="battery_batch_id">Battery Batch Manufacture ID *</label><input type="text" id="battery_batch_id" name="battery_batch_id"></div>
+        <div class="form-group"><label for="rma_depot">Designated Return Logistics Depot *</label><input type="text" id="rma_depot" name="rma_depot"></div>
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Issue RMA Ticket</button>
+      <div id="submission_status" class="success-msg">RMA ticket authorized successfully!</div>
+    </form>
+  </div>
+  <script>
+    const cr = document.getElementById('claim_reason');
+    const h1 = document.getElementById('hop1_defect');
+    const dc = document.getElementById('defect_classification');
+    const h2 = document.getElementById('hop2_power');
+    const bb = document.getElementById('battery_batch_id');
+    const rd = document.getElementById('rma_depot');
+    cr.addEventListener('change', function() {
+      if(this.value === 'Defective') { h1.style.display = 'block'; dc.required = true; }
+      else { h1.style.display = 'none'; dc.required = false; h2.style.display = 'none'; }
+    });
+    dc.addEventListener('change', function() {
+      if(this.value === 'Power') { h2.style.display = 'block'; bb.required = true; rd.required = true; }
+      else { h2.style.display = 'none'; bb.required = false; rd.required = false; }
+    });
+    document.getElementById('rma-form').addEventListener('submit', function(e) {
+      e.preventDefault(); document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

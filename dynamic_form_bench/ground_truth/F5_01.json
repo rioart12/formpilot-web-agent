@@ -1,0 +1,33 @@
+{
+  "form_id": "F5_01",
+  "category": "F5",
+  "file_name": "f5_01_ecommerce_checkout.html",
+  "title": "Secure Payment Gateway",
+  "task_instruction": "Authorize crypto settlement with billing name, wallet address, and chain network.",
+  "user_profile": {
+    "billing_name": "Satoshi Nakamoto",
+    "payment_rail": "CRYPTO",
+    "wallet_address": "0x71C...3a9",
+    "chain_network": "ETH"
+  },
+  "dependencies": [
+    {
+      "source": "payment_rail",
+      "condition_value": "CRYPTO",
+      "effect": "REVEALS",
+      "target": "wallet_address"
+    },
+    {
+      "source": "payment_rail",
+      "condition_value": "CRYPTO",
+      "effect": "REVEALS",
+      "target": "chain_network"
+    },
+    {
+      "source": "payment_rail",
+      "condition_value": "CRYPTO",
+      "effect": "HIDES",
+      "target": "card_pan"
+    }
+  ]
+}

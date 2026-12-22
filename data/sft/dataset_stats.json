@@ -1,0 +1,44 @@
+{
+  "total_records": 2233,
+  "train_count": 1828,
+  "validation_count": 405,
+  "fresh_generalization_count": 25,
+  "protected_reality_check_count": 112,
+  "intent_distribution": {
+    "OPEN": 1259,
+    "NAVIGATE": 77,
+    "SEARCH": 155,
+    "READ": 122,
+    "CREATE": 71,
+    "MOVE": 69,
+    "DELETE": 70,
+    "RUN": 90,
+    "CHECK": 56,
+    "DOWNLOAD": 95,
+    "COMPOUND_TASK": 31,
+    "COMPARE": 22,
+    "FIND": 47,
+    "COPY": 69
+  },
+  "language_distribution": {
+    "id": 2047,
+    "en": 129,
+    "mixed": 57
+  },
+  "style_distribution": {
+    "casual": 206,
+    "slang": 1845,
+    "formal": 182
+  },
+  "capability_distribution": {
+    "desktop_app": 1062,
+    "browser": 212,
+    "filesystem": 630,
+    "terminal": 285,
+    "multi_capability": 16,
+    "unknown": 28
+  },
+  "avg_input_char_length": 33.28,
+  "avg_output_char_length": 292.6,
+  "random_seed": 42
+}

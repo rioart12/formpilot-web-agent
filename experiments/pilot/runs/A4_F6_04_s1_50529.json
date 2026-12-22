@@ -1,0 +1,286 @@
+{
+  "metrics": {
+    "run_id": "A4_F6_04_s1_50529",
+    "agent_id": "A4",
+    "form_id": "F6_04",
+    "category": "F6",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 4,
+    "false_negatives": 2,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "A4_F6_04_s1_50529",
+      "agent": "A4",
+      "step": 0,
+      "observation_hash": "418e4e3abff24864",
+      "action": {
+        "op": "fill",
+        "target": "key_alias",
+        "value": "HSM-ROOT-CA-01"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924051.7431872,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for key_alias",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "key_alias",
+        "master_passphrase",
+        "confirm_passphrase",
+        "officer_pin"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "key_alias",
+          "value": "HSM-ROOT-CA-01",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for key_alias"
+        },
+        "goal_affected": "key_alias",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F6_04_s1_50529",
+      "agent": "A4",
+      "step": 1,
+      "observation_hash": "5da9028c895764fd",
+      "action": {
+        "op": "fill",
+        "target": "master_passphrase",
+        "value": "CorrectEntropyPassword#99"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924052.534212,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for master_passphrase",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "key_alias"
+      ],
+      "remaining_goals": [
+        "master_passphrase",
+        "confirm_passphrase",
+        "officer_pin"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "master_passphrase",
+          "value": "CorrectEntropyPassword#99",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for master_passphrase"
+        },
+        "goal_affected": "master_passphrase",
+        "supporting_edges": [],
+        "current_context": {
+          "key_alias": "HSM-ROOT-CA-01"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F6_04_s1_50529",
+      "agent": "A4",
+      "step": 2,
+      "observation_hash": "81c169ae8b9b7e12",
+      "action": {
+        "op": "fill",
+        "target": "officer_pin",
+        "value": "9921"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924053.1336143,
+      "state_changed": false,
+      "rationale": "Directly satisfy goal for officer_pin",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "key_alias",
+        "master_passphrase"
+      ],
+      "remaining_goals": [
+        "confirm_passphrase",
+        "officer_pin"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "officer_pin",
+          "value": "9921",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for officer_pin"
+        },
+        "goal_affected": "officer_pin",
+        "supporting_edges": [],
+        "current_context": {
+          "key_alias": "HSM-ROOT-CA-01",
+          "master_passphrase": "CorrectEntropyPassword#99"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F6_04_s1_50529",
+      "agent": "A4",
+      "step": 3,
+      "observation_hash": "14bd3a39d3afbe0f",
+      "action": {
+        "op": "fill",
+        "target": "confirm_passphrase",
+        "value": "CorrectEntropyPassword#99"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924053.847554,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for confirm_passphrase",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "key_alias",
+        "master_passphrase",
+        "officer_pin"
+      ],
+      "remaining_goals": [
+        "confirm_passphrase"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "confirm_passphrase",
+          "value": "CorrectEntropyPassword#99",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for confirm_passphrase"
+        },
+        "goal_affected": "confirm_passphrase",
+        "supporting_edges": [],
+        "current_context": {
+          "key_alias": "HSM-ROOT-CA-01",
+          "master_passphrase": "CorrectEntropyPassword#99",
+          "officer_pin": "9921"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A4_F6_04_s1_50529",
+      "agent": "A4",
+      "step": 4,
+      "observation_hash": "ff1fb5f71bf5ac0f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924054.4262953,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "key_alias",
+        "master_passphrase",
+        "confirm_passphrase",
+        "officer_pin"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "key_alias": "HSM-ROOT-CA-01",
+          "master_passphrase": "CorrectEntropyPassword#99",
+          "confirm_passphrase": "CorrectEntropyPassword#99",
+          "officer_pin": "9921"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "key_alias",
+      "condition_value": "HSM-ROOT-CA-01",
+      "effect": "CHANGES_VALIDATION",
+      "target": "key_alias",
+      "first_observed_step": 0
+    },
+    {
+      "source": "master_passphrase",
+      "condition_value": "CorrectEntropyPassword#99",
+      "effect": "CHANGES_VALIDATION",
+      "target": "master_passphrase",
+      "first_observed_step": 1
+    },
+    {
+      "source": "confirm_passphrase",
+      "condition_value": "CorrectEntropyPassword#99",
+      "effect": "CHANGES_VALIDATION",
+      "target": "confirm_passphrase",
+      "first_observed_step": 3
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 4
+    }
+  ]
+}

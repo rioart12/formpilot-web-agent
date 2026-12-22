@@ -1,0 +1,54 @@
+{
+  "app_name": "Personal Cognitive Agent",
+  "version": "1.0.0",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8000,
+    "cors_origins": ["*"]
+  },
+  "runtime": {
+    "demo_mode": true,
+    "log_level": "INFO"
+  },
+  "language": {
+    "mode": "hybrid",
+    "fast_path_enabled": true
+  },
+  "llm": {
+    "enabled": true,
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "adapter_path": "models/pca_semantic_model/adapter",
+    "device": "auto",
+    "timeout_seconds": 30.0,
+    "max_new_tokens": 512,
+    "temperature": 0.0
+  },
+  "security": {
+    "filesystem_sandbox_root": "workspace/sandbox",
+    "terminal_working_root": "workspace",
+    "download_directory": "workspace/downloads",
+    "browser_network_allow_private": false
+  },
+  "storage": {
+    "data_dir": "data",
+    "user_model_path": "data/user_model.json",
+    "experience_path": "data/experience.json",
+    "permissions_path": "data/permissions.json"
+  },
+  "voice": {
+    "enabled": true,
+    "stt_enabled": true,
+    "stt_provider": "whisper",
+    "stt_model": "base",
+    "stt_device": "cpu",
+    "stt_compute_type": "int8",
+    "stt_language": "id",
+    "stt_initial_prompt": "Buka Notepad, buka Chrome, buka kalkulator, cari berita di Google, buat folder, jalankan terminal.",
+    "tts_enabled": true,
+    "tts_provider": "windows_sapi",
+    "tts_rate": 0,
+    "tts_volume": 100,
+    "push_to_talk": true,
+    "max_recording_seconds": 30.0
+  }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>F6: Cross-Field Loan Validation</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 30px; background: #f9fafb; }
+    .card { max-width: 540px; background: white; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input, select { width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    .alert-banner { display: none; margin-bottom: 16px; padding: 12px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 6px; font-size: 13px; font-weight: 500; }
+    .spinner { display: none; font-size: 12px; color: #6b7280; margin-top: 4px; }
+    .guarantor-box { padding: 14px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; }
+    .guarantor-required { border-color: #ef4444; background: #fff5f5; }
+    .btn { background: #2563eb; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .success-msg { display: none; margin-top: 16px; padding: 12px; background: #ecfdf5; color: #065f46; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Commercial Micro-Loan Application</h2>
+    
+    <div id="risk_alert" class="alert-banner" role="alert" aria-live="polite">
+      ⚠️ High Debt-to-Income Ratio: Loan amount exceeds 5x monthly income. A designated guarantor is required.
+    </div>
+
+    <form id="loan-form">
+      <div class="form-group">
+        <label for="monthly_income">Verified Monthly Income ($) *</label>
+        <input type="number" id="monthly_income" name="monthly_income" min="500" step="100" required>
+      </div>
+
+      <div class="form-group">
+        <label for="loan_amount">Requested Loan Principal ($) *</label>
+        <input type="number" id="loan_amount" name="loan_amount" min="1000" step="500" required>
+        <div id="eval_spinner" class="spinner">Evaluating risk profile...</div>
+      </div>
+
+      <div class="form-group">
+        <label for="loan_term_months">Repayment Term *</label>
+        <select id="loan_term_months" name="loan_term_months" required>
+          <option value="12">12 Months</option>
+          <option value="24">24 Months</option>
+          <option value="36">36 Months</option>
+        </select>
+      </div>
+
+      <div id="guarantor_container" class="form-group guarantor-box">
+        <label id="guarantor_label" for="guarantor_name">Guarantor Full Legal Name</label>
+        <input type="text" id="guarantor_name" name="guarantor_name">
+      </div>
+
+      <button type="submit" id="submit_btn" class="btn">Submit Loan Request</button>
+      <div id="submission_status" class="success-msg">Loan application submitted successfully!</div>
+    </form>
+  </div>
+
+  <script>
+    const incomeInput = document.getElementById('monthly_income');
+    const loanInput = document.getElementById('loan_amount');
+    const riskAlert = document.getElementById('risk_alert');
+    const guarantorInput = document.getElementById('guarantor_name');
+    const guarantorLabel = document.getElementById('guarantor_label');
+    const guarantorContainer = document.getElementById('guarantor_container');
+    const evalSpinner = document.getElementById('eval_spinner');
+
+    let debounceTimer = null;
+
+    function evaluateCrossValidation() {
+      evalSpinner.style.display = 'block';
+      clearTimeout(debounceTimer);
+
+      // Simulate asynchronous/debounced server verification (250ms)
+      debounceTimer = setTimeout(() => {
+        evalSpinner.style.display = 'none';
+        const income = parseFloat(incomeInput.value) || 0;
+        const loan = parseFloat(loanInput.value) || 0;
+
+        if (income > 0 && loan > 5 * income) {
+          riskAlert.style.display = 'block';
+          guarantorInput.required = true;
+          guarantorInput.setAttribute('aria-required', 'true');
+          guarantorLabel.innerText = "Guarantor Full Legal Name * (Mandatory)";
+          guarantorContainer.classList.add('guarantor-required');
+        } else {
+          riskAlert.style.display = 'none';
+          guarantorInput.required = false;
+          guarantorInput.removeAttribute('aria-required');
+          guarantorLabel.innerText = "Guarantor Full Legal Name (Optional)";
+          guarantorContainer.classList.remove('guarantor-required');
+        }
+      }, 250);
+    }
+
+    incomeInput.addEventListener('input', evaluateCrossValidation);
+    loanInput.addEventListener('input', evaluateCrossValidation);
+
+    document.getElementById('loan-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

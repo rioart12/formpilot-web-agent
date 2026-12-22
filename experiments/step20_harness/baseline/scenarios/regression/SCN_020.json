@@ -1,0 +1,35 @@
+{
+  "id": "SCN_020",
+  "name": "Download File Then Save to Research",
+  "category": "F_MULTI_CAPABILITY",
+  "command": "Download file report.pdf lalu simpan ke Research",
+  "input_mode": "text",
+  "preconditions": [
+    {
+      "type": "create_dir",
+      "path": "Research"
+    }
+  ],
+  "expected": {
+    "intent": "MULTI_CAPABILITY",
+    "capability": "browser",
+    "subtasks_min": 2,
+    "subtasks_max": 3,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "delete_path",
+      "path": "Research"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

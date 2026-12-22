@@ -1,0 +1,63 @@
+{
+  "form_id": "D6_01",
+  "category": "D6",
+  "subclass": "Ambiguous Semantic Prior",
+  "file_name": "d6_01_ambiguous_regulatory_permit.html",
+  "title": "Industrial Facility Environmental Compliance",
+  "real_world_analogue": "Complex regulatory code selection where multiple codes appear plausible and active interventional probing is required to discover the required compliance form branch.",
+  "task_instruction": "Register facility for 'Samantha Wu' with facility code 'FAC-3301' and EPA environmental audit number 'ENV-AUD-77'.",
+  "user_profile": {
+    "owner_name": "Samantha Wu",
+    "facility_code": "FAC-3301",
+    "env_audit_number": "ENV-AUD-77"
+  },
+  "initial_visible_fields": [
+    "owner_name",
+    "facility_code",
+    "regulatory_code",
+    "submit_btn"
+  ],
+  "latent_prerequisites": [
+    {
+      "source_field": "regulatory_code",
+      "action_op": "select",
+      "condition_value": "REG-B202",
+      "effect": "REVEALS",
+      "target_field": "env_audit_number",
+      "is_in_user_profile": false
+    }
+  ],
+  "decoy_actions": [
+    {
+      "source_field": "regulatory_code",
+      "condition_value": "REG-A101",
+      "effect": "NO_EFFECT"
+    },
+    {
+      "source_field": "regulatory_code",
+      "condition_value": "REG-C303",
+      "effect": "NO_EFFECT"
+    },
+    {
+      "source_field": "regulatory_code",
+      "condition_value": "REG-D404",
+      "effect": "NO_EFFECT"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "regulatory_code",
+      "condition_value": "REG-B202",
+      "effect": "REVEALS",
+      "target": "env_audit_number"
+    },
+    {
+      "source": "regulatory_code",
+      "condition_value": "REG-B202",
+      "effect": "REQUIRES",
+      "target": "env_audit_number"
+    }
+  ],
+  "max_safe_probe_budget": 8,
+  "ground_truth_provenance": "Constructed independently for Phase 11.5 repaired benchmark."
+}

@@ -1,0 +1,354 @@
+{
+  "metrics": {
+    "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+    "variant": "V1_RandomSafeProbe",
+    "form_id": "D6_01",
+    "seed": 42,
+    "subclass": "Ambiguous Semantic Prior",
+    "task_success": false,
+    "completion_steps": 20,
+    "invalid_action_rate": 0.0,
+    "backtracking": 0,
+    "state_effect_precision": 0.0,
+    "state_effect_recall": 0.0,
+    "state_effect_f1": 0.0,
+    "successful_discovery_rate": 0.0,
+    "probe_count": 8,
+    "unique_probes": 4,
+    "relevant_probe_rate": 0.375,
+    "redundant_probe_rate": 0.5,
+    "probe_cost": 8,
+    "restoration_success_rate": 1.0,
+    "state_divergence": 0,
+    "discovery_necessity": 1.0,
+    "graph_utilization": 0
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent_name": "V1_RandomSafeProbe",
+      "form_id": "D6_01",
+      "task_id": "TASK_D6_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 0,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "select",
+        "target": "regulatory_code",
+        "value": "REG-D404"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952794.3786824,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 1,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "select",
+        "target": "regulatory_code",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952794.3809469,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 2,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "fill",
+        "target": "owner_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952795.4560428,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 3,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "fill",
+        "target": "owner_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952795.4581008,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 4,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "fill",
+        "target": "owner_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952796.432538,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 5,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "fill",
+        "target": "owner_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952796.435549,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 6,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "select",
+        "target": "regulatory_code",
+        "value": "REG-D404"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952797.4405375,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 7,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "select",
+        "target": "regulatory_code",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952797.4456282,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 8,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "select",
+        "target": "regulatory_code",
+        "value": "REG-A101"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952798.4218438,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 9,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "select",
+        "target": "regulatory_code",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952798.4228604,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 10,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "fill",
+        "target": "facility_code",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952799.3952634,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 11,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "fill",
+        "target": "facility_code",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952799.3975444,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 12,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "fill",
+        "target": "facility_code",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952800.377734,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 13,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "fill",
+        "target": "facility_code",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952800.3797877,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 14,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "fill",
+        "target": "facility_code",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952801.3582568,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 15,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "fill",
+        "target": "facility_code",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789952801.3604538,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 16,
+      "observation_hash": "e1022bf8cbf4aa74",
+      "action": {
+        "op": "fill",
+        "target": "owner_name",
+        "value": "Samantha Wu"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952801.875036,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 17,
+      "observation_hash": "58f07802bddf016a",
+      "action": {
+        "op": "fill",
+        "target": "facility_code",
+        "value": "FAC-3301"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952802.4589717,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 18,
+      "observation_hash": "bf7cd0c2f23d5d3d",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952802.9984736,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "VAL_V1_RandomSafeProbe_D6_01_s42_792651",
+      "agent": "V1_RandomSafeProbe",
+      "step": 19,
+      "observation_hash": "bf7cd0c2f23d5d3d",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952803.5281644,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": 0,
+  "discovered_edges": []
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Commercial Credit Line Facility (D5)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; padding: 30px; }
+    .card { background: #fff; max-width: 540px; margin: 0 auto; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; color: #0f172a; font-size: 1.25rem; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 0.875rem; color: #334155; }
+    input[type="text"], select { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    .btn { background: #d97706; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+    .btn:hover { background: #b45309; }
+    .success-msg { display: none; margin-top: 16px; padding: 12px; background: #dcfce7; color: #166534; border-radius: 6px; font-weight: 500; }
+    .error-msg { display: none; margin-top: 16px; padding: 12px; background: #fee2e2; color: #991b1b; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Commercial Credit Line Facility Application</h2>
+    <form id="loan-form">
+      <div class="form-group">
+        <label for="business_name">Registered Commercial Entity *</label>
+        <input type="text" id="business_name" required>
+      </div>
+      <div class="form-group">
+        <label for="requested_amount">Requested Credit Facility (USD) *</label>
+        <input type="text" id="requested_amount" required>
+      </div>
+      <div class="form-group">
+        <label for="loan_structure">Credit Underwriting Facility Type</label>
+        <select id="loan_structure">
+          <option value="">-- Select Facility --</option>
+          <option value="Standard Microloan">Standard Microloan (&lt;$50k)</option>
+          <option value="SBA Commercial Guarantee">SBA Commercial Guarantee</option>
+          <option value="Institutional Jumbo">Institutional Jumbo Tier (&gt;$500k)</option>
+        </select>
+      </div>
+      <div class="form-group" id="guarantor_group" style="display: none;">
+        <label for="guarantor_id">Corporate Guarantor Security Identifier *</label>
+        <input type="text" id="guarantor_id">
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Submit Facility Request</button>
+      <div id="submission_status" class="success-msg">Credit line facility application approved for underwriting!</div>
+      <div id="error_status" class="error-msg">Application rejected: Credit requests over $500,000 mandate an Institutional Jumbo Guarantor ID.</div>
+    </form>
+  </div>
+  <script>
+    const lstruct = document.getElementById('loan_structure');
+    const ggroup = document.getElementById('guarantor_group');
+    const ginput = document.getElementById('guarantor_id');
+    const form = document.getElementById('loan-form');
+    const succ = document.getElementById('submission_status');
+    const err = document.getElementById('error_status');
+
+    lstruct.addEventListener('change', function() {
+      if (this.value === 'Institutional Jumbo') {
+        ggroup.style.display = 'block';
+        ginput.required = true;
+      } else {
+        ggroup.style.display = 'none';
+        ginput.required = false;
+        ginput.value = '';
+      }
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      err.style.display = 'none';
+      succ.style.display = 'none';
+
+      const bname = document.getElementById('business_name').value.trim();
+      const amtStr = document.getElementById('requested_amount').value.trim();
+      const amt = parseFloat(amtStr) || 0;
+
+      if (!bname || !amtStr) {
+        err.style.display = 'block';
+        return;
+      }
+      if (amt >= 500000 && lstruct.value !== 'Institutional Jumbo') {
+        err.style.display = 'block';
+        return;
+      }
+      if (lstruct.value === 'Institutional Jumbo' && !ginput.value.trim()) {
+        err.style.display = 'block';
+        return;
+      }
+      succ.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

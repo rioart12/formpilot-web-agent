@@ -1,0 +1,120 @@
+{
+  "metrics": {
+    "run_id": "B1_F4_01_s1_528248",
+    "agent_id": "B1",
+    "form_id": "F4_01",
+    "category": "F4",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 6,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 6,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F4_01_s1_528248",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "92f1e21686b83045",
+      "action": {
+        "op": "select",
+        "target": "declaration_type",
+        "value": "Commercial"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923529.2523518,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'declaration_type' from user profile."
+    },
+    {
+      "run_id": "B1_F4_01_s1_528248",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "e0d8f19ef1b409fd",
+      "action": {
+        "op": "select",
+        "target": "export_region",
+        "value": "Non-EU"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923529.907496,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'export_region' from user profile."
+    },
+    {
+      "run_id": "B1_F4_01_s1_528248",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "d20f142a826d518f",
+      "action": {
+        "op": "fill",
+        "target": "customs_broker_id",
+        "value": "BROKER99"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923530.4078128,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'customs_broker_id' from user profile."
+    },
+    {
+      "run_id": "B1_F4_01_s1_528248",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "7b6e2465cf1068f2",
+      "action": {
+        "op": "select",
+        "target": "tariff_category",
+        "value": "GENERAL"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923530.947366,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'tariff_category' from user profile."
+    },
+    {
+      "run_id": "B1_F4_01_s1_528248",
+      "agent": "B1",
+      "step": 4,
+      "observation_hash": "40e61c431f479d07",
+      "action": {
+        "op": "select",
+        "target": "shipping_mode",
+        "value": "STANDARD"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923531.4537544,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'shipping_mode' from user profile."
+    },
+    {
+      "run_id": "B1_F4_01_s1_528248",
+      "agent": "B1",
+      "step": 5,
+      "observation_hash": "1262088a84d68452",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923531.933076,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

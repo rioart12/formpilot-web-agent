@@ -1,0 +1,114 @@
+{
+  "metrics": {
+    "run_id": "VAL_V2_SemanticProbe_D3_01_s42_354447",
+    "variant": "V2_SemanticProbe",
+    "form_id": "D3_01",
+    "seed": 42,
+    "subclass": "Multi-Hop Latent Dependency",
+    "task_success": false,
+    "completion_steps": 1,
+    "invalid_action_rate": 0.0,
+    "backtracking": 0,
+    "state_effect_precision": 0.0,
+    "state_effect_recall": 0.0,
+    "state_effect_f1": 0.0,
+    "successful_discovery_rate": 0.0,
+    "probe_count": 0,
+    "unique_probes": 0,
+    "relevant_probe_rate": 0.0,
+    "redundant_probe_rate": 0.0,
+    "probe_cost": 0,
+    "restoration_success_rate": 1.0,
+    "state_divergence": 0,
+    "discovery_necessity": 1.0,
+    "graph_utilization": 0
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "VAL_V2_SemanticProbe_D3_01_s42_354447",
+      "agent_name": "V2_SemanticProbe",
+      "form_id": "D3_01",
+      "task_id": "TASK_D3_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "run_id": "VAL_V2_SemanticProbe_D3_01_s42_354447",
+      "agent": "V2_SemanticProbe",
+      "step": 0,
+      "observation_hash": "3c40236311811746",
+      "action": {
+        "op": "fill",
+        "target": "shipper_name",
+        "value": "Apex Logistics"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952355.3586373,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for shipper_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "shipper_name",
+        "hazmat_license"
+      ],
+      "blocked_goals": [
+        "hazmat_license"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "shipper_name",
+          "value": "Apex Logistics",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for shipper_name"
+        },
+        "goal_affected": "shipper_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V2_SemanticProbe_D3_01_s42_354447",
+      "agent": "V2_SemanticProbe",
+      "step": 1,
+      "observation_hash": "093fe7375d6f862e",
+      "action": {
+        "op": "noop",
+        "target": "none",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952355.384098,
+      "state_changed": false,
+      "event": "replan",
+      "mode": "EXECUTION",
+      "no_feasible_plan": true,
+      "is_complete": false,
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": 0,
+  "discovered_edges": [
+    {
+      "source": "shipper_name",
+      "condition_value": "Apex Logistics",
+      "effect": "CHANGES_VALIDATION",
+      "target": "shipper_name"
+    }
+  ]
+}

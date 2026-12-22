@@ -1,0 +1,90 @@
+{
+  "metrics": {
+    "run_id": "B1_F3_03_s3_855116",
+    "agent_id": "B1",
+    "form_id": "F3_03",
+    "category": "F3",
+    "random_seed": 3,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 4,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 4,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F3_03_s3_855116",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "02d2132e689ac1c9",
+      "action": {
+        "op": "fill",
+        "target": "shipper_name",
+        "value": "Ian Malcolm"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923855.9844508,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'shipper_name' from user profile."
+    },
+    {
+      "run_id": "B1_F3_03_s3_855116",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "2dc4f7a180422ed9",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": "Yes"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923856.6547823,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'contains_hazmat' from user profile."
+    },
+    {
+      "run_id": "B1_F3_03_s3_855116",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "5c14a15f27806cbf",
+      "action": {
+        "op": "fill",
+        "target": "un_dg_code",
+        "value": "UN-3481"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923857.1176872,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'un_dg_code' from user profile."
+    },
+    {
+      "run_id": "B1_F3_03_s3_855116",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "1b8ea13008671b04",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923857.7291095,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

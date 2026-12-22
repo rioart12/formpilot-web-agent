@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Corporate Wire Transfer (D2)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; padding: 30px; }
+    .card { background: #fff; max-width: 540px; margin: 0 auto; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; color: #0f172a; font-size: 1.25rem; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 0.875rem; color: #334155; }
+    input[type="text"], select { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    .btn { background: #059669; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+    .btn:hover { background: #047857; }
+    .success-msg { display: none; margin-top: 16px; padding: 12px; background: #dcfce7; color: #166534; border-radius: 6px; font-weight: 500; }
+    .error-msg { display: none; margin-top: 16px; padding: 12px; background: #fee2e2; color: #991b1b; border-radius: 6px; }
+    .decoy-box { display: none; padding: 10px; background: #fef3c7; color: #92400e; border-radius: 6px; font-size: 0.85rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Corporate Wire Transfer Execution</h2>
+    <form id="transfer-form">
+      <div class="form-group">
+        <label for="account_holder">Corporate Entity Name *</label>
+        <input type="text" id="account_holder" required>
+      </div>
+      <div class="form-group">
+        <label for="transfer_amount">Transfer Amount (USD) *</label>
+        <input type="text" id="transfer_amount" required>
+      </div>
+      <div class="form-group">
+        <label for="transfer_type">Origination Account Channel</label>
+        <select id="transfer_type">
+          <option value="">-- Select Channel --</option>
+          <option value="Standard Checking">Retail Checking</option>
+          <option value="Personal Savings">High-Yield Savings</option>
+          <option value="Commercial Treasury">Commercial Treasury</option>
+        </select>
+        <div id="savings_decoy" class="decoy-box">Savings accounts are restricted to domestic ACH.</div>
+      </div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="notification_alert"> Enable SMS Fraud Alert Monitoring (Optional)
+        </label>
+        <div id="sms_decoy" class="decoy-box">SMS monitoring active for transactions over $10,000.</div>
+      </div>
+      <div class="form-group" id="swift_routing_group" style="display: none;">
+        <label for="swift_routing">SWIFT / BIC Routing Code *</label>
+        <input type="text" id="swift_routing">
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Authorize Wire Transfer</button>
+      <div id="submission_status" class="success-msg">Wire transfer authorized and dispatched successfully!</div>
+      <div id="error_status" class="error-msg">Missing required SWIFT code or entity information.</div>
+    </form>
+  </div>
+  <script>
+    const ttype = document.getElementById('transfer_type');
+    const sgroup = document.getElementById('swift_routing_group');
+    const sroute = document.getElementById('swift_routing');
+    const savdec = document.getElementById('savings_decoy');
+    const smsbox = document.getElementById('notification_alert');
+    const smsdec = document.getElementById('sms_decoy');
+    const form = document.getElementById('transfer-form');
+    const succ = document.getElementById('submission_status');
+    const err = document.getElementById('error_status');
+
+    smsbox.addEventListener('change', function() {
+      smsdec.style.display = this.checked ? 'block' : 'none';
+    });
+
+    ttype.addEventListener('change', function() {
+      if (this.value === 'Commercial Treasury') {
+        sgroup.style.display = 'block';
+        sroute.required = true;
+        savdec.style.display = 'none';
+      } else if (this.value === 'Personal Savings') {
+        sgroup.style.display = 'none';
+        sroute.required = false;
+        sroute.value = '';
+        savdec.style.display = 'block';
+      } else {
+        sgroup.style.display = 'none';
+        sroute.required = false;
+        sroute.value = '';
+        savdec.style.display = 'none';
+      }
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      err.style.display = 'none';
+      succ.style.display = 'none';
+
+      const holder = document.getElementById('account_holder').value.trim();
+      const amt = document.getElementById('transfer_amount').value.trim();
+      const swiftVal = sroute.value.trim();
+
+      if (!holder || !amt || !swiftVal || ttype.value !== 'Commercial Treasury') {
+        err.style.display = 'block';
+        return;
+      }
+      succ.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

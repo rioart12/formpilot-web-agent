@@ -1,0 +1,166 @@
+{
+  "record": {
+    "trial_id": "EXP_V0_NoProbe_D7_01_s41_230680",
+    "form_id": "D7_01",
+    "variant": "V0_NoProbe",
+    "seed": 41,
+    "timestamp": 1789958231.810783,
+    "success": 0,
+    "completion_steps": 2,
+    "invalid_actions": 0,
+    "backtracking": 0,
+    "probe_count": 0,
+    "probe_cost": 0,
+    "discovered_edges": 2,
+    "confirmed_edges": 2,
+    "state_effect_precision": 0.0,
+    "state_effect_recall": 0.0,
+    "state_effect_f1": 0.0,
+    "restoration_success": 1.0,
+    "relevant_probe_count": 0,
+    "total_probe_candidates": 0,
+    "replanning_count": 3,
+    "final_error": "NO_FEASIBLE_PLAN",
+    "termination_reason": "NO_FEASIBLE_PLAN"
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "EXP_V0_NoProbe_D7_01_s41_230680",
+      "agent_name": "V0_NoProbe",
+      "form_id": "D7_01",
+      "task_id": "TASK_D7_01",
+      "random_seed": 41,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "run_id": "EXP_V0_NoProbe_D7_01_s41_230680",
+      "agent": "V0_NoProbe",
+      "step": 0,
+      "observation_hash": "58698ae34099f4d9",
+      "action": {
+        "op": "fill",
+        "target": "client_name",
+        "value": "Titan Heavy Haul"
+      },
+      "action_type": "execution",
+      "timestamp": 1789958231.3316555,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for client_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "client_name",
+        "booking_ref",
+        "oversize_permit"
+      ],
+      "blocked_goals": [
+        "oversize_permit"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "client_name",
+          "value": "Titan Heavy Haul",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for client_name"
+        },
+        "goal_affected": "client_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V0_NoProbe_D7_01_s41_230680",
+      "agent": "V0_NoProbe",
+      "step": 1,
+      "observation_hash": "db29be27af89b46b",
+      "action": {
+        "op": "fill",
+        "target": "booking_ref",
+        "value": "BOL-88401"
+      },
+      "action_type": "execution",
+      "timestamp": 1789958231.785781,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for booking_ref",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "client_name"
+      ],
+      "remaining_goals": [
+        "booking_ref",
+        "oversize_permit"
+      ],
+      "blocked_goals": [
+        "oversize_permit"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "booking_ref",
+          "value": "BOL-88401",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for booking_ref"
+        },
+        "goal_affected": "booking_ref",
+        "supporting_edges": [],
+        "current_context": {
+          "client_name": "Titan Heavy Haul"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "EXP_V0_NoProbe_D7_01_s41_230680",
+      "agent": "V0_NoProbe",
+      "step": 2,
+      "observation_hash": "3b7bad1abfb3d9c0",
+      "action": {
+        "op": "noop",
+        "target": "none",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789958231.7982128,
+      "state_changed": false,
+      "event": "replan",
+      "mode": "EXECUTION",
+      "no_feasible_plan": true,
+      "is_complete": false,
+      "ground_truth_accessed": false
+    }
+  ],
+  "discovered_edges": [
+    {
+      "source": "client_name",
+      "condition_value": "Titan Heavy Haul",
+      "effect": "CHANGES_VALIDATION",
+      "target": "client_name"
+    },
+    {
+      "source": "booking_ref",
+      "condition_value": "BOL-88401",
+      "effect": "CHANGES_VALIDATION",
+      "target": "booking_ref"
+    }
+  ]
+}

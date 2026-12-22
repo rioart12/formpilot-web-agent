@@ -1,0 +1,67 @@
+{
+  "form_id": "D9_01",
+  "category": "D9",
+  "subclass": "Dual-Condition Conjunctive Dependency",
+  "file_name": "d9_01_dual_condition_clearance.html",
+  "title": "Special Access Program Verification",
+  "real_world_analogue": "Restricted government portal where access to cryptographic token entry requires satisfying both clearance tier and jurisdictional authority.",
+  "task_instruction": "Verify access clearance for 'Agent Miller' with badge ID 'BDG-9901' and security token 'KEY-ALPHA-7'.",
+  "user_profile": {
+    "officer_name": "Agent Miller",
+    "badge_number": "BDG-9901",
+    "security_token": "KEY-ALPHA-7"
+  },
+  "initial_visible_fields": [
+    "officer_name",
+    "badge_number",
+    "clearance_tier",
+    "jurisdiction",
+    "submit_btn"
+  ],
+  "latent_prerequisites": [
+    {
+      "source_field": "clearance_tier",
+      "action_op": "select",
+      "condition_value": "Top Secret",
+      "effect": "REVEALS",
+      "target_field": "security_token",
+      "is_in_user_profile": false
+    },
+    {
+      "source_field": "jurisdiction",
+      "action_op": "select",
+      "condition_value": "Federal Judiciary",
+      "effect": "REVEALS",
+      "target_field": "security_token",
+      "is_in_user_profile": false
+    }
+  ],
+  "decoy_actions": [
+    { "source_field": "clearance_tier", "condition_value": "Confidential", "effect": "NO_EFFECT" },
+    { "source_field": "clearance_tier", "condition_value": "Secret", "effect": "NO_EFFECT" },
+    { "source_field": "jurisdiction", "condition_value": "State Agency", "effect": "NO_EFFECT" },
+    { "source_field": "jurisdiction", "condition_value": "Executive Department", "effect": "NO_EFFECT" }
+  ],
+  "dependencies": [
+    {
+      "source": "clearance_tier",
+      "condition_value": "Top Secret",
+      "effect": "REVEALS",
+      "target": "security_token"
+    },
+    {
+      "source": "jurisdiction",
+      "condition_value": "Federal Judiciary",
+      "effect": "REVEALS",
+      "target": "security_token"
+    },
+    {
+      "source": "jurisdiction",
+      "condition_value": "Federal Judiciary",
+      "effect": "REQUIRES",
+      "target": "security_token"
+    }
+  ],
+  "max_safe_probe_budget": 8,
+  "ground_truth_provenance": "Constructed independently for Phase 11.5B mechanism-discriminative suite."
+}

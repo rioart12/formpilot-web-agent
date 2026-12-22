@@ -1,0 +1,346 @@
+{
+  "metrics": {
+    "run_id": "ASD_F2_02_s3_820924",
+    "agent_id": "ASD",
+    "form_id": "F2_02",
+    "category": "F2",
+    "random_seed": 3,
+    "task_success": true,
+    "dependency_precision": 0.36363636363636365,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.5333333333333333,
+    "true_positives": 4,
+    "false_positives": 7,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 2,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "fill",
+        "target": "driver_name",
+        "value": "Evelyn Reed"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0841
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_02_s3_820924",
+      "agent": "ASD",
+      "step": 0,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "fill",
+        "target": "driver_name",
+        "value": "Evelyn Reed"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923821.8057775,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.0841,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 1,
+      "probe": {
+        "op": "select",
+        "target": "vehicle_type",
+        "value": "Motorcycle"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0768,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0649
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_02_s3_820924",
+      "agent": "ASD",
+      "step": 1,
+      "observation_hash": "6f2687a9d6312a68",
+      "action": {
+        "op": "select",
+        "target": "vehicle_type",
+        "value": "Motorcycle"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923822.4215426,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'Motorcycle'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 1,
+      "score": 0.0649,
+      "inferred_effects": [
+        "REVEALS",
+        "REVEALS",
+        "REQUIRES",
+        "REQUIRES",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_02_s3_820924",
+      "agent": "ASD",
+      "step": 2,
+      "observation_hash": "a4cc5b55b93cfa7f",
+      "action": {
+        "op": "fill",
+        "target": "helmet_brand",
+        "value": "Shoei"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923822.9458594,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for helmet_brand",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "vehicle_type",
+        "driver_name"
+      ],
+      "remaining_goals": [
+        "helmet_brand",
+        "engine_cc"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "helmet_brand",
+          "value": "Shoei",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for helmet_brand"
+        },
+        "goal_affected": "helmet_brand",
+        "supporting_edges": [],
+        "current_context": {
+          "vehicle_type": "Motorcycle",
+          "driver_name": "Evelyn Reed"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_02_s3_820924",
+      "agent": "ASD",
+      "step": 3,
+      "observation_hash": "c2d4a2cf84642419",
+      "action": {
+        "op": "fill",
+        "target": "engine_cc",
+        "value": "650"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923823.541829,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for engine_cc",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "vehicle_type",
+        "driver_name",
+        "helmet_brand"
+      ],
+      "remaining_goals": [
+        "engine_cc"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "engine_cc",
+          "value": "650",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for engine_cc"
+        },
+        "goal_affected": "engine_cc",
+        "supporting_edges": [],
+        "current_context": {
+          "vehicle_type": "Motorcycle",
+          "driver_name": "Evelyn Reed",
+          "helmet_brand": "Shoei"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_02_s3_820924",
+      "agent": "ASD",
+      "step": 4,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923824.1113102,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "vehicle_type",
+        "driver_name",
+        "helmet_brand",
+        "engine_cc"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "vehicle_type": "Motorcycle",
+          "driver_name": "Evelyn Reed",
+          "helmet_brand": "Shoei",
+          "engine_cc": "650"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "driver_name",
+      "condition_value": "Evelyn Reed",
+      "effect": "CHANGES_VALIDATION",
+      "target": "driver_name",
+      "first_observed_step": 0
+    },
+    {
+      "source": "vehicle_type",
+      "condition_value": "Motorcycle",
+      "effect": "REVEALS",
+      "target": "helmet_brand",
+      "first_observed_step": 1
+    },
+    {
+      "source": "vehicle_type",
+      "condition_value": "Motorcycle",
+      "effect": "REVEALS",
+      "target": "engine_cc",
+      "first_observed_step": 1
+    },
+    {
+      "source": "vehicle_type",
+      "condition_value": "Motorcycle",
+      "effect": "REQUIRES",
+      "target": "helmet_brand",
+      "first_observed_step": 1
+    },
+    {
+      "source": "vehicle_type",
+      "condition_value": "Motorcycle",
+      "effect": "REQUIRES",
+      "target": "engine_cc",
+      "first_observed_step": 1
+    },
+    {
+      "source": "vehicle_type",
+      "condition_value": "Motorcycle",
+      "effect": "CHANGES_VALIDATION",
+      "target": "helmet_brand",
+      "first_observed_step": 1
+    },
+    {
+      "source": "vehicle_type",
+      "condition_value": "Motorcycle",
+      "effect": "CHANGES_VALIDATION",
+      "target": "engine_cc",
+      "first_observed_step": 1
+    },
+    {
+      "source": "vehicle_type",
+      "condition_value": "Motorcycle",
+      "effect": "CHANGES_VALIDATION",
+      "target": "vehicle_type",
+      "first_observed_step": 1
+    },
+    {
+      "source": "helmet_brand",
+      "condition_value": "Shoei",
+      "effect": "CHANGES_VALIDATION",
+      "target": "helmet_brand",
+      "first_observed_step": 2
+    },
+    {
+      "source": "engine_cc",
+      "condition_value": "650",
+      "effect": "CHANGES_VALIDATION",
+      "target": "engine_cc",
+      "first_observed_step": 3
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 4
+    }
+  ]
+}

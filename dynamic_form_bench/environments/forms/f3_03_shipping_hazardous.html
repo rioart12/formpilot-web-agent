@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F3_03: Hazardous Freight</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:520px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.hidden-section{display:none;margin-top:12px;padding:16px;background:#f3f4f6;border-radius:6px;border-left:4px solid #6366f1}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Cargo Dangerous Goods Dispatch</h2>
+    <form id="freight-form">
+      <div class="form-group"><label for="shipper_name">Consignor Full Name *</label><input type="text" id="shipper_name" name="shipper_name" required></div>
+      <div class="form-group"><label for="contains_hazmat">Contains Hazardous / Lithium Goods? *</label><select id="contains_hazmat" name="contains_hazmat" required><option value="">-- Select --</option><option value="No">Standard Cargo</option><option value="Yes">Hazardous Materials</option></select></div>
+      <div id="hazmat_box" class="hidden-section">
+        <div class="form-group"><label for="un_dg_code">UN Dangerous Goods Spec Code *</label><input type="text" id="un_dg_code" name="un_dg_code"></div>
+      </div>
+      <div class="form-group"><label for="courier_method">Shipping Method *</label><select id="courier_method" name="courier_method" required><option value="AIR" id="opt_air">Priority Express Air</option><option value="FREIGHT" id="opt_freight">Specialized Ground Freight</option></select></div>
+      <button type="submit" id="submit_btn" class="btn">Dispatch Freight</button>
+      <div id="submission_status" class="success-msg">Freight consignment submitted successfully!</div>
+    </form>
+  </div>
+  <script>
+    const ch = document.getElementById('contains_hazmat');
+    const hb = document.getElementById('hazmat_box');
+    const ud = document.getElementById('un_dg_code');
+    const oa = document.getElementById('opt_air');
+    const cm = document.getElementById('courier_method');
+    ch.addEventListener('change', function() {
+      if(this.value === 'Yes') {
+        hb.style.display = 'block'; ud.required = true;
+        oa.disabled = true; cm.value = 'FREIGHT';
+      } else {
+        hb.style.display = 'none'; ud.required = false;
+        oa.disabled = false;
+      }
+    });
+    document.getElementById('freight-form').addEventListener('submit', function(e) {
+      e.preventDefault(); document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

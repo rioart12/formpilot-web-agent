@@ -1,0 +1,30 @@
+{
+  "id": "SCN_037",
+  "name": "Voice Transcript Standard Browser",
+  "category": "M_VOICE",
+  "command": "Buka Chrome lalu buka google.com",
+  "input_mode": "voice_transcript",
+  "preconditions": [],
+  "expected": {
+    "intent": "COMPOUND_BROWSER",
+    "capability": "browser",
+    "subtasks_min": 2,
+    "subtasks_max": 2,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "terminate_process",
+      "name": "chrome.exe"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": "SCN_013"
+}

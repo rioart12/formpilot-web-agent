@@ -1,0 +1,162 @@
+<USER_REQUEST>
+==========================================================
+STEP 20.1 — PCA REAL-WORLD RELIABILITY HARDENING
+==========================================================
+
+IMPORTANT:
+
+This is NOT a feature expansion step.
+
+Do NOT add:
+- RAG
+- Vector DB
+- Kafka
+- Redis
+- Kubernetes
+- Microservices
+- new LLM training
+
+The purpose of this step is to FIX REAL-WORLD FAILURES
+already discovered by Step 20 Agent Harness.
+
+==========================================================
+CURRENT VERIFIED STATE
+==========================================================
+
+Step 20 created:
+
+- reusable Agent Harness
+- 60 scenarios
+- 38 regression scenarios
+- 22 fresh unseen scenarios
+- mock adapter
+- local Windows adapter
+- packaged EXE adapter
+- external-state assertions
+- failure taxonomy
+- recovery evaluation
+- voice/text equivalence evaluation
+
+Step 20 reported:
+
+LIVE WINDOWS:
+- 34 scenarios evaluated
+- 18 fully passed
+- 1 appropriately blocked
+- 15 failed
+- reliability rate: 55.88%
+- pure pass rate: 52.94%
+- mean latency: 1156.2 ms
+- median latency: 496.8 ms
+- P95 latency: 6210.2 ms
+- voice/text equivalence: 50%
+
+MOCK:
+- 60 scenarios
+- 50 passed
+- 4 appropriately blocked
+- 6 failed
+- reliability: 90%
+
+FULL PYTEST:
+- 590 passed
+- 0 failed
+
+IMPORTANT:
+
+The existence of 590 passing tests does NOT mean PCA is
+reliable in real-world Windows execution.
+
+This step must focus on the 15 real-world failures.
+
+==========================================================
+CORE OBJECTIVE
+==========================================================
+
+Transform:
+
+REAL WINDOWS BEHAVIOR
+18 pass / 34
+
+into significantly higher real-world reliability.
+
+First identify exact root causes.
+
+Then fix them.
+
+Then re-run the exact scenarios.
+
+Then re-run fresh unseen scenarios.
+
+DO NOT optimize only for the existing regression set.
+
+==========================================================
+PART A — FREEZE THE BASELINE
+==================================
+<truncated 12579 bytes>
+
+| Scenario | Before | Root Cause | Fix | After | Verified |
+|----------|--------|------------|-----|-------|----------|
+
+Also create:
+
+| Metric | Step 20 Baseline | Step 20.1 | Delta |
+|--------|------------------|-----------|-------|
+| Live pass rate | | | |
+| Reliability | | | |
+| Mean latency | | | |
+| P50 | | | |
+| P95 | | | |
+| Voice/text equivalence | | | |
+| Unexpected failures | | | |
+
+Only use measured values.
+
+==========================================================
+ABSOLUTE RULES
+==========================================================
+
+1. NO new major features.
+2. NO RAG.
+3. NO new model training.
+4. NO fake browser state.
+5. NO fake verification.
+6. NO weakening security.
+7. NO hardcoded developer paths.
+8. NO unrestricted filesystem access.
+9. NO credential extraction.
+10. NO login/CAPTCHA bypass.
+11. NO test manipulation to hide failures.
+12. NO claims beyond measured evidence.
+
+==========================================================
+SUCCESS CRITERIA
+==========================================================
+
+[ ] All 15 baseline live failures analyzed
+[ ] Root cause identified for each
+[ ] Minimal fixes implemented
+[ ] Every fix has regression coverage
+[ ] Browser reliability improved
+[ ] Chrome profile/session reliability improved
+[ ] Filesystem reliability improved
+[ ] Terminal reliability improved
+[ ] Language flexibility improved where failures justify it
+[ ] Context resolution improved
+[ ] Long-horizon reliability improved
+[ ] Recovery behavior improved
+[ ] Voice mismatch investigated and improved
+[ ] Verification remains truthful
+[ ] NEW_SET_2 created before tuning
+[ ] NEW_SET_2 evaluated after fixes
+[ ] Real PCA.exe tested
+[ ] No production simulation
+[ ] pytest regression passes
+[ ] step20.1-real-world-reliability-report.md exists
+
+STOP AFTER STEP 20.1.
+==========================================================
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-09-28T13:54:35+07:00.
+</ADDITIONAL_METADATA>

@@ -1,0 +1,120 @@
+{
+  "metrics": {
+    "run_id": "B1_F4_02_s1_535443",
+    "agent_id": "B1",
+    "form_id": "F4_02",
+    "category": "F4",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 6,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 6,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F4_02_s1_535443",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "f26b6e5b646bcdc8",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": "Kenji Sato"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923536.3061252,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'applicant_name' from user profile."
+    },
+    {
+      "run_id": "B1_F4_02_s1_535443",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "0a1944edd0204dd2",
+      "action": {
+        "op": "select",
+        "target": "travel_purpose",
+        "value": "Employment"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923536.854367,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'travel_purpose' from user profile."
+    },
+    {
+      "run_id": "B1_F4_02_s1_535443",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "689f81a7240d9538",
+      "action": {
+        "op": "select",
+        "target": "sponsor_category",
+        "value": "Corporate"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923537.4421592,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'sponsor_category' from user profile."
+    },
+    {
+      "run_id": "B1_F4_02_s1_535443",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "b22beca4190ae76a",
+      "action": {
+        "op": "fill",
+        "target": "tax_registration_id",
+        "value": "CORP-88210"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923538.055532,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'tax_registration_id' from user profile."
+    },
+    {
+      "run_id": "B1_F4_02_s1_535443",
+      "agent": "B1",
+      "step": 4,
+      "observation_hash": "1d0b05d528fcce75",
+      "action": {
+        "op": "fill",
+        "target": "work_permit_code",
+        "value": "PERMIT-7719"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923538.6364334,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'work_permit_code' from user profile."
+    },
+    {
+      "run_id": "B1_F4_02_s1_535443",
+      "agent": "B1",
+      "step": 5,
+      "observation_hash": "74df194815055f14",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923539.25107,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

@@ -1,0 +1,39 @@
+{
+  "form_id": "F2_01",
+  "category": "F2",
+  "file_name": "f2_conditional_scholarship.html",
+  "title": "Scholarship Application (Conditional Reveal)",
+  "task_instruction": "Apply for scholarship as Student with full name, university name, and student ID.",
+  "user_profile": {
+    "applicant_type": "Student",
+    "full_name": "Alice Smith",
+    "university_name": "MIT",
+    "student_id": "ST12345"
+  },
+  "dependencies": [
+    {
+      "source": "applicant_type",
+      "condition_value": "Student",
+      "effect": "REVEALS",
+      "target": "university_name"
+    },
+    {
+      "source": "applicant_type",
+      "condition_value": "Student",
+      "effect": "REVEALS",
+      "target": "student_id"
+    },
+    {
+      "source": "applicant_type",
+      "condition_value": "Student",
+      "effect": "REQUIRES",
+      "target": "student_id"
+    },
+    {
+      "source": "applicant_type",
+      "condition_value": "Student",
+      "effect": "REQUIRES",
+      "target": "university_name"
+    }
+  ]
+}

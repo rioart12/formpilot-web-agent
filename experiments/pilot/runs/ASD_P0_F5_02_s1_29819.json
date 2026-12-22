@@ -1,0 +1,244 @@
+{
+  "metrics": {
+    "run_id": "ASD_P0_F5_02_s1_29819",
+    "agent_id": "ASD_P0",
+    "form_id": "F5_02",
+    "category": "F5",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.25,
+    "dependency_recall": 0.5,
+    "dependency_f1": 0.3333333333333333,
+    "true_positives": 1,
+    "false_positives": 3,
+    "false_negatives": 1,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 4,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 4,
+    "pre_failure_discovery_rate": 0.5,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "ASD_P0_F5_02_s1_29819",
+      "agent": "ASD_P0",
+      "step": 0,
+      "observation_hash": "d1a3cceeef8f44c0",
+      "action": {
+        "op": "fill",
+        "target": "account_email",
+        "value": "dev@startup.io"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924030.831456,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for account_email",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "account_email",
+        "billing_period",
+        "plan_tier",
+        "promo_code"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "account_email",
+          "value": "dev@startup.io",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for account_email"
+        },
+        "goal_affected": "account_email",
+        "supporting_edges": [],
+        "current_context": {
+          "plan_tier": "Standard"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F5_02_s1_29819",
+      "agent": "ASD_P0",
+      "step": 1,
+      "observation_hash": "ca4f8eb128ded82a",
+      "action": {
+        "op": "select",
+        "target": "billing_period",
+        "value": "Annual"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924031.3198674,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for billing_period",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "account_email"
+      ],
+      "remaining_goals": [
+        "billing_period",
+        "plan_tier",
+        "promo_code"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "billing_period",
+          "value": "Annual",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for billing_period"
+        },
+        "goal_affected": "billing_period",
+        "supporting_edges": [],
+        "current_context": {
+          "account_email": "dev@startup.io",
+          "plan_tier": "Standard"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F5_02_s1_29819",
+      "agent": "ASD_P0",
+      "step": 2,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "select",
+        "target": "plan_tier",
+        "value": "FounderLifetime"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924031.8068013,
+      "state_changed": false,
+      "rationale": "Directly satisfy goal for plan_tier",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "account_email",
+        "billing_period",
+        "promo_code"
+      ],
+      "remaining_goals": [
+        "plan_tier"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "plan_tier",
+          "value": "FounderLifetime",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for plan_tier"
+        },
+        "goal_affected": "plan_tier",
+        "supporting_edges": [],
+        "current_context": {
+          "account_email": "dev@startup.io",
+          "billing_period": "Annual",
+          "plan_tier": "Standard",
+          "promo_code": "ANNUAL20"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F5_02_s1_29819",
+      "agent": "ASD_P0",
+      "step": 3,
+      "observation_hash": "bb04cdae57a4b9ec",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924032.3130562,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "account_email",
+        "billing_period",
+        "plan_tier",
+        "promo_code"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "account_email": "dev@startup.io",
+          "billing_period": "Annual",
+          "plan_tier": "FounderLifetime",
+          "promo_code": "ANNUAL20"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "account_email",
+      "condition_value": "dev@startup.io",
+      "effect": "CHANGES_VALIDATION",
+      "target": "account_email",
+      "first_observed_step": 0
+    },
+    {
+      "source": "billing_period",
+      "condition_value": "Annual",
+      "effect": "CHANGES_OPTIONS",
+      "target": "plan_tier",
+      "first_observed_step": 1
+    },
+    {
+      "source": "billing_period",
+      "condition_value": "Annual",
+      "effect": "CHANGES_VALIDATION",
+      "target": "billing_period",
+      "first_observed_step": 1
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 3
+    }
+  ]
+}

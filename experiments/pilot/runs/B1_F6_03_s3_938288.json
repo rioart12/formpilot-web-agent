@@ -1,0 +1,105 @@
+{
+  "metrics": {
+    "run_id": "B1_F6_03_s3_938288",
+    "agent_id": "B1",
+    "form_id": "F6_03",
+    "category": "F6",
+    "random_seed": 3,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 2,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F6_03_s3_938288",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "applicant_ssn_last4",
+        "value": "4491"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923939.203413,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'applicant_ssn_last4' from user profile."
+    },
+    {
+      "run_id": "B1_F6_03_s3_938288",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "0215e80f0548a226",
+      "action": {
+        "op": "fill",
+        "target": "annual_income",
+        "value": "50000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923940.0791416,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'annual_income' from user profile."
+    },
+    {
+      "run_id": "B1_F6_03_s3_938288",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "59fe5d58510a3dec",
+      "action": {
+        "op": "fill",
+        "target": "requested_limit",
+        "value": "40000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923940.8696837,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'requested_limit' from user profile."
+    },
+    {
+      "run_id": "B1_F6_03_s3_938288",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "0c1db36ae131bf3f",
+      "action": {
+        "op": "fill",
+        "target": "proof_of_income_doc",
+        "value": "IRS-1040-TRANSCRIPT"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923941.4837584,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'proof_of_income_doc' from user profile."
+    },
+    {
+      "run_id": "B1_F6_03_s3_938288",
+      "agent": "B1",
+      "step": 4,
+      "observation_hash": "d9c8c879382b175f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923942.0456913,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

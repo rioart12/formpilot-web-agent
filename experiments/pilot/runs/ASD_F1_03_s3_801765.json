@@ -1,0 +1,244 @@
+{
+  "metrics": {
+    "run_id": "ASD_F1_03_s3_801765",
+    "agent_id": "ASD",
+    "form_id": "F1_03",
+    "category": "F1",
+    "random_seed": 3,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 4,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 4,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 4,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "ASD_F1_03_s3_801765",
+      "agent": "ASD",
+      "step": 0,
+      "observation_hash": "f6d5c848c57eac59",
+      "action": {
+        "op": "fill",
+        "target": "username",
+        "value": "charlie99"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923802.7527502,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for username",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "language"
+      ],
+      "remaining_goals": [
+        "username",
+        "display_name",
+        "timezone"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "username",
+          "value": "charlie99",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for username"
+        },
+        "goal_affected": "username",
+        "supporting_edges": [],
+        "current_context": {
+          "language": "en"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_03_s3_801765",
+      "agent": "ASD",
+      "step": 1,
+      "observation_hash": "c89c73a934457eda",
+      "action": {
+        "op": "fill",
+        "target": "display_name",
+        "value": "Charlie Brown"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923803.385338,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for display_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "username",
+        "language"
+      ],
+      "remaining_goals": [
+        "display_name",
+        "timezone"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "display_name",
+          "value": "Charlie Brown",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for display_name"
+        },
+        "goal_affected": "display_name",
+        "supporting_edges": [],
+        "current_context": {
+          "username": "charlie99",
+          "language": "en"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_03_s3_801765",
+      "agent": "ASD",
+      "step": 2,
+      "observation_hash": "1b27b2ae1b8ccc44",
+      "action": {
+        "op": "select",
+        "target": "timezone",
+        "value": "EST"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923803.8629577,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for timezone",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "username",
+        "display_name",
+        "language"
+      ],
+      "remaining_goals": [
+        "timezone"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "timezone",
+          "value": "EST",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for timezone"
+        },
+        "goal_affected": "timezone",
+        "supporting_edges": [],
+        "current_context": {
+          "username": "charlie99",
+          "display_name": "Charlie Brown",
+          "language": "en"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_03_s3_801765",
+      "agent": "ASD",
+      "step": 3,
+      "observation_hash": "152522f7c88a98c2",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923804.3952236,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "username",
+        "display_name",
+        "timezone",
+        "language"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "username": "charlie99",
+          "display_name": "Charlie Brown",
+          "timezone": "EST",
+          "language": "en"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "username",
+      "condition_value": "charlie99",
+      "effect": "CHANGES_VALIDATION",
+      "target": "username",
+      "first_observed_step": 0
+    },
+    {
+      "source": "display_name",
+      "condition_value": "Charlie Brown",
+      "effect": "CHANGES_VALIDATION",
+      "target": "display_name",
+      "first_observed_step": 1
+    },
+    {
+      "source": "timezone",
+      "condition_value": "EST",
+      "effect": "CHANGES_VALIDATION",
+      "target": "timezone",
+      "first_observed_step": 2
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 3
+    }
+  ]
+}

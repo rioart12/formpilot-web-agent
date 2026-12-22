@@ -1,0 +1,26 @@
+{
+  "taxonomy_definition": {
+    "INTERPRETATION_ERROR": "Failed to extract canonical intent or parse natural phrasing.",
+    "PLANNING_ERROR": "Subtask decomposition count violated bounds or failed sequencing.",
+    "ROUTING_ERROR": "Selected capability was wrong or heavy LLM was invoked unnecessarily.",
+    "CAPABILITY_ERROR": "Target capability threw unhandled operational exception.",
+    "EXECUTION_ERROR": "Execution failed or real external outcome did not match expectation.",
+    "VERIFICATION_ERROR": "Task reported completed but verification did not confirm outcome.",
+    "BROWSER_ERROR": "Browser failed to launch, navigate, or track session.",
+    "PROFILE_ERROR": "Browser profile could not be discovered or resolved.",
+    "FILESYSTEM_ERROR": "File/directory creation, search, move, or read failed on host.",
+    "TERMINAL_ERROR": "Terminal command execution failed or stdout missing expected output.",
+    "CONTEXT_ERROR": "Referential pronoun or artifact resolution failed.",
+    "AMBIGUITY_ERROR": "Ambiguous instruction was executed without asking user.",
+    "PERMISSION_ERROR": "Capability permission check blocked requested action.",
+    "SAFETY_BLOCK": "Safety policy appropriately blocked high-risk or prohibited action.",
+    "DEPENDENCY_UNAVAILABLE": "Required external application or package is missing.",
+    "ENVIRONMENT_ERROR": "Host operating system resource error or file lock.",
+    "TIMEOUT": "Execution exceeded maximum allowable scenario duration."
+  },
+  "observed_occurrences": {
+    "ROUTING_ERROR": 3,
+    "PLANNING_ERROR": 2,
+    "CAPABILITY_ERROR": 1
+  }
+}

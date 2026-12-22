@@ -1,0 +1,90 @@
+{
+  "metrics": {
+    "run_id": "B1_F6_01_s3_926111",
+    "agent_id": "B1",
+    "form_id": "F6_01",
+    "category": "F6",
+    "random_seed": 3,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 2,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 4,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 4,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F6_01_s3_926111",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "0e03390d1717bfcd",
+      "action": {
+        "op": "fill",
+        "target": "monthly_income",
+        "value": "1000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923927.5962622,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'monthly_income' from user profile."
+    },
+    {
+      "run_id": "B1_F6_01_s3_926111",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "99438fc0492bf856",
+      "action": {
+        "op": "fill",
+        "target": "loan_amount",
+        "value": "10000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923928.5567873,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'loan_amount' from user profile."
+    },
+    {
+      "run_id": "B1_F6_01_s3_926111",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "b6cfa5c0738ff453",
+      "action": {
+        "op": "fill",
+        "target": "guarantor_name",
+        "value": "Robert Smith"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923929.15025,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'guarantor_name' from user profile."
+    },
+    {
+      "run_id": "B1_F6_01_s3_926111",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "dc61a98e75a69cf5",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923929.6555665,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

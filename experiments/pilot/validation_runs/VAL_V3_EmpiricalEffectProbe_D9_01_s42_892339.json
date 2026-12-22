@@ -1,0 +1,541 @@
+{
+  "metrics": {
+    "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+    "variant": "V3_EmpiricalEffectProbe",
+    "form_id": "D9_01",
+    "seed": 42,
+    "subclass": "Dual-Condition Conjunctive Dependency",
+    "task_success": false,
+    "completion_steps": 10,
+    "invalid_action_rate": 0.0,
+    "backtracking": 0,
+    "state_effect_precision": 0.0,
+    "state_effect_recall": 0.0,
+    "state_effect_f1": 0.0,
+    "successful_discovery_rate": 0.0,
+    "probe_count": 8,
+    "unique_probes": 1,
+    "relevant_probe_rate": 0.0,
+    "redundant_probe_rate": 0.875,
+    "probe_cost": 8,
+    "restoration_success_rate": 1.0,
+    "state_divergence": 0,
+    "discovery_necessity": 1.0,
+    "graph_utilization": 0
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent_name": "V3_EmpiricalEffectProbe",
+      "form_id": "D9_01",
+      "task_id": "TASK_D9_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 0,
+      "observation_hash": "b2f8e9a8e29a194b",
+      "action": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952893.7917957,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 1,
+      "probe": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0875,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 1,
+      "observation_hash": "b2f8e9a8e29a194b",
+      "action": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952894.7771986,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 1,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 2,
+      "probe": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.175,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 2,
+      "observation_hash": "b2f8e9a8e29a194b",
+      "action": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952895.7866006,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 2,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 3,
+      "probe": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.2625,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 3,
+      "observation_hash": "b2f8e9a8e29a194b",
+      "action": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952896.7747467,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 3,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 4,
+      "probe": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.35,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 4,
+      "observation_hash": "b2f8e9a8e29a194b",
+      "action": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952897.7864501,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 4,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 5,
+      "probe": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.4375,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 5,
+      "observation_hash": "b2f8e9a8e29a194b",
+      "action": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952898.7902274,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 5,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 6,
+      "probe": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.525,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 6,
+      "observation_hash": "b2f8e9a8e29a194b",
+      "action": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952899.7624888,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 6,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 7,
+      "probe": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.6125,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 7,
+      "observation_hash": "b2f8e9a8e29a194b",
+      "action": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789952900.78056,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 7,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 8,
+      "observation_hash": "b2f8e9a8e29a194b",
+      "action": {
+        "op": "fill",
+        "target": "officer_name",
+        "value": "Agent Miller"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952901.2809737,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for officer_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "officer_name",
+        "badge_number",
+        "security_token"
+      ],
+      "blocked_goals": [
+        "security_token"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "officer_name",
+          "value": "Agent Miller",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for officer_name"
+        },
+        "goal_affected": "officer_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 9,
+      "observation_hash": "b87259b4613329bf",
+      "action": {
+        "op": "fill",
+        "target": "badge_number",
+        "value": "BDG-9901"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952901.7956724,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for badge_number",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "officer_name"
+      ],
+      "remaining_goals": [
+        "badge_number",
+        "security_token"
+      ],
+      "blocked_goals": [
+        "security_token"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "badge_number",
+          "value": "BDG-9901",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for badge_number"
+        },
+        "goal_affected": "badge_number",
+        "supporting_edges": [],
+        "current_context": {
+          "officer_name": "Agent Miller"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V3_EmpiricalEffectProbe_D9_01_s42_892339",
+      "agent": "V3_EmpiricalEffectProbe",
+      "step": 10,
+      "observation_hash": "c60dff9f4d54f500",
+      "action": {
+        "op": "noop",
+        "target": "none",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952901.8121495,
+      "state_changed": false,
+      "event": "replan",
+      "mode": "EXECUTION",
+      "no_feasible_plan": true,
+      "is_complete": false,
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": 0,
+  "discovered_edges": [
+    {
+      "source": "badge_number",
+      "condition_value": "BDG-9901",
+      "effect": "CHANGES_VALIDATION",
+      "target": "badge_number"
+    },
+    {
+      "source": "officer_name",
+      "condition_value": "Agent Miller",
+      "effect": "CHANGES_VALIDATION",
+      "target": "officer_name"
+    },
+    {
+      "source": "badge_number",
+      "condition_value": "BDG-9901",
+      "effect": "CHANGES_VALIDATION",
+      "target": "badge_number"
+    }
+  ]
+}

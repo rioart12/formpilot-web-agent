@@ -1,0 +1,314 @@
+{
+  "metrics": {
+    "run_id": "ASD_P1_F6_03_s1_45981",
+    "agent_id": "ASD_P1",
+    "form_id": "F6_03",
+    "category": "F6",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 8,
+    "false_negatives": 2,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "ASD_P1_F6_03_s1_45981",
+      "agent": "ASD_P1",
+      "step": 0,
+      "observation_hash": "4fb83e8d8bb25dc1",
+      "action": {
+        "op": "fill",
+        "target": "applicant_ssn_last4",
+        "value": "4491"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924047.0050442,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for applicant_ssn_last4",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "applicant_ssn_last4",
+        "annual_income",
+        "requested_limit",
+        "proof_of_income_doc"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "applicant_ssn_last4",
+          "value": "4491",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for applicant_ssn_last4"
+        },
+        "goal_affected": "applicant_ssn_last4",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P1_F6_03_s1_45981",
+      "agent": "ASD_P1",
+      "step": 1,
+      "observation_hash": "0215e80f0548a226",
+      "action": {
+        "op": "fill",
+        "target": "requested_limit",
+        "value": "40000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924047.750394,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for requested_limit",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_ssn_last4"
+      ],
+      "remaining_goals": [
+        "annual_income",
+        "requested_limit",
+        "proof_of_income_doc"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "requested_limit",
+          "value": "40000",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for requested_limit"
+        },
+        "goal_affected": "requested_limit",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_ssn_last4": "4491"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P1_F6_03_s1_45981",
+      "agent": "ASD_P1",
+      "step": 2,
+      "observation_hash": "02d435d34cb8752f",
+      "action": {
+        "op": "fill",
+        "target": "annual_income",
+        "value": "50000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924048.621201,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for annual_income",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_ssn_last4",
+        "requested_limit"
+      ],
+      "remaining_goals": [
+        "annual_income",
+        "proof_of_income_doc"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "annual_income",
+          "value": "50000",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for annual_income"
+        },
+        "goal_affected": "annual_income",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_ssn_last4": "4491",
+          "requested_limit": "40000"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P1_F6_03_s1_45981",
+      "agent": "ASD_P1",
+      "step": 3,
+      "observation_hash": "0c1db36ae131bf3f",
+      "action": {
+        "op": "fill",
+        "target": "proof_of_income_doc",
+        "value": "IRS-1040-TRANSCRIPT"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924049.2217615,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for proof_of_income_doc",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_ssn_last4",
+        "annual_income",
+        "requested_limit"
+      ],
+      "remaining_goals": [
+        "proof_of_income_doc"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "proof_of_income_doc",
+          "value": "IRS-1040-TRANSCRIPT",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for proof_of_income_doc"
+        },
+        "goal_affected": "proof_of_income_doc",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_ssn_last4": "4491",
+          "annual_income": "50000",
+          "requested_limit": "40000"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P1_F6_03_s1_45981",
+      "agent": "ASD_P1",
+      "step": 4,
+      "observation_hash": "d9c8c879382b175f",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924049.8153193,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "applicant_ssn_last4",
+        "annual_income",
+        "requested_limit",
+        "proof_of_income_doc"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "applicant_ssn_last4": "4491",
+          "annual_income": "50000",
+          "requested_limit": "40000",
+          "proof_of_income_doc": "IRS-1040-TRANSCRIPT"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "applicant_ssn_last4",
+      "condition_value": "4491",
+      "effect": "CHANGES_VALIDATION",
+      "target": "applicant_ssn_last4",
+      "first_observed_step": 0
+    },
+    {
+      "source": "requested_limit",
+      "condition_value": "40000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "requested_limit",
+      "first_observed_step": 1
+    },
+    {
+      "source": "annual_income",
+      "condition_value": "50000",
+      "effect": "REQUIRES",
+      "target": "proof_of_income_doc",
+      "first_observed_step": 2
+    },
+    {
+      "source": "annual_income",
+      "condition_value": "50000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "annual_income",
+      "first_observed_step": 2
+    },
+    {
+      "source": "annual_income",
+      "condition_value": "50000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "proof_of_income_doc",
+      "first_observed_step": 2
+    },
+    {
+      "source": "annual_income",
+      "condition_value": "50000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 2
+    },
+    {
+      "source": "proof_of_income_doc",
+      "condition_value": "IRS-1040-TRANSCRIPT",
+      "effect": "CHANGES_VALIDATION",
+      "target": "proof_of_income_doc",
+      "first_observed_step": 3
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 4
+    }
+  ]
+}

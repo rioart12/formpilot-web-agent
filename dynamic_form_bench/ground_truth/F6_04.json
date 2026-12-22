@@ -1,0 +1,27 @@
+{
+  "form_id": "F6_04",
+  "category": "F6",
+  "file_name": "f6_04_password_policy.html",
+  "title": "Hardware HSM Master Password Provisioning",
+  "task_instruction": "Provision HSM key with key alias, master passphrase, and matching confirmation passphrase.",
+  "user_profile": {
+    "key_alias": "HSM-ROOT-CA-01",
+    "master_passphrase": "CorrectEntropyPassword#99",
+    "confirm_passphrase": "CorrectEntropyPassword#99",
+    "officer_pin": "9921"
+  },
+  "dependencies": [
+    {
+      "source": "confirm_passphrase",
+      "condition_value": "Mismatch",
+      "effect": "REQUIRES",
+      "target": "officer_pin"
+    },
+    {
+      "source": "confirm_passphrase",
+      "condition_value": "Mismatch",
+      "effect": "CHANGES_VALIDATION",
+      "target": "officer_pin"
+    }
+  ]
+}

@@ -1,0 +1,563 @@
+{
+  "metrics": {
+    "run_id": "B3_F2_02_s3_820307",
+    "agent_id": "B3",
+    "form_id": "F2_02",
+    "category": "F2",
+    "random_seed": 3,
+    "task_success": false,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 4,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 35,
+    "backtracking_count": 8,
+    "probe_cost": 16,
+    "completion_steps": 35,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": "E4",
+    "error_description": "Infinite loop detected: repeated identical action with no state change.",
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "select",
+        "target": "vehicle_type",
+        "value": "Car"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923821.7920108,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "select",
+        "target": "vehicle_type",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923821.7920108,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 2,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "fill",
+        "target": "driver_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923822.9398327,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "fill",
+        "target": "driver_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923822.9398327,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "fill",
+        "target": "driver_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923824.0321164,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 5,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "fill",
+        "target": "driver_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923824.0321164,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 6,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "select",
+        "target": "vehicle_type",
+        "value": "Car"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923824.9828203,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 7,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "select",
+        "target": "vehicle_type",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923824.9828203,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 8,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "select",
+        "target": "vehicle_type",
+        "value": "Motorcycle"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923826.103905,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 9,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "select",
+        "target": "vehicle_type",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923826.103905,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 10,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "fill",
+        "target": "driver_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923827.2329578,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 11,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "fill",
+        "target": "driver_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923827.2329578,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 12,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "select",
+        "target": "vehicle_type",
+        "value": "Motorcycle"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923828.17613,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 13,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "select",
+        "target": "vehicle_type",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923828.17613,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 14,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "fill",
+        "target": "driver_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923829.1532469,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 15,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "fill",
+        "target": "driver_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923829.1532469,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 16,
+      "observation_hash": "2c735f247e862c13",
+      "action": {
+        "op": "select",
+        "target": "vehicle_type",
+        "value": "Motorcycle"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923829.6753528,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 17,
+      "observation_hash": "86e2ea49850064d0",
+      "action": {
+        "op": "fill",
+        "target": "driver_name",
+        "value": "Evelyn Reed"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923830.1653304,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 18,
+      "observation_hash": "a4cc5b55b93cfa7f",
+      "action": {
+        "op": "fill",
+        "target": "helmet_brand",
+        "value": "Shoei"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923830.7538369,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 19,
+      "observation_hash": "c2d4a2cf84642419",
+      "action": {
+        "op": "fill",
+        "target": "engine_cc",
+        "value": "650"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923831.2757401,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 20,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923831.9216158,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 21,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923832.5540185,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 22,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923833.0679827,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 23,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923833.5435548,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 24,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923834.101522,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 25,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923834.6269786,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 26,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923835.1350193,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 27,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923835.7078092,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 28,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923836.199104,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 29,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923836.7310858,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 30,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923837.2417717,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 31,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923837.8135102,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 32,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923838.371731,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 33,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923838.8371878,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "B3_F2_02_s3_820307",
+      "agent": "B3",
+      "step": 34,
+      "observation_hash": "7fb085e8c85d4ae4",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923839.3396487,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

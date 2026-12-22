@@ -1,0 +1,353 @@
+{
+  "metrics": {
+    "run_id": "B3_F2_03_s3_824685",
+    "agent_id": "B3",
+    "form_id": "F2_03",
+    "category": "F2",
+    "random_seed": 3,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 4,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 21,
+    "backtracking_count": 8,
+    "probe_cost": 16,
+    "completion_steps": 21,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "fill",
+        "target": "patient_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923826.1112077,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "fill",
+        "target": "patient_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923826.1112077,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 2,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": "Yes"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923827.2284236,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923827.2284236,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": "Yes"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923828.152057,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 5,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923828.152057,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 6,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "fill",
+        "target": "patient_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923829.143272,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 7,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "fill",
+        "target": "patient_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923829.143272,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 8,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": "No"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923830.1727006,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 9,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923830.1727006,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 10,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": "Yes"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923831.2702332,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 11,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923831.2702332,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 12,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": "No"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923832.3065112,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 13,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923832.3065112,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 14,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": "Yes"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923833.3281121,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 15,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923833.3281121,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 16,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "fill",
+        "target": "patient_name",
+        "value": "Franklin Wright"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923833.9077437,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 17,
+      "observation_hash": "9cf22713f1b89617",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": "Yes"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923834.4311543,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 18,
+      "observation_hash": "16fd15f2dc095b4a",
+      "action": {
+        "op": "fill",
+        "target": "condition_details",
+        "value": "Asthma"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923835.0318818,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 19,
+      "observation_hash": "d50c10518a610e62",
+      "action": {
+        "op": "fill",
+        "target": "primary_physician",
+        "value": "Dr. Sarah Connor"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923835.494511,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F2_03_s3_824685",
+      "agent": "B3",
+      "step": 20,
+      "observation_hash": "a79f81e990d72c57",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923835.8882952,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

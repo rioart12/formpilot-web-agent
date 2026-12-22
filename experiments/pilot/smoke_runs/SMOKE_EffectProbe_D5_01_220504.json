@@ -1,0 +1,432 @@
+{
+  "metrics": {
+    "run_id": "SMOKE_EffectProbe_D5_01_220504",
+    "variant": "EffectProbe",
+    "form_id": "D5_01",
+    "subclass": "Conditional Validation Dependency",
+    "task_success": false,
+    "completion_steps": 8,
+    "probe_cost": 6,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "discovered_edges_count": 2
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "SMOKE_EffectProbe_D5_01_220504",
+      "agent_name": "EffectProbe",
+      "form_id": "D5_01",
+      "task_id": "TASK_D5_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D5_01_220504",
+      "agent": "EffectProbe",
+      "step": 0,
+      "observation_hash": "525b79ba5393df60",
+      "action": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951221.8496866,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 1,
+      "probe": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.1083,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D5_01_220504",
+      "agent": "EffectProbe",
+      "step": 1,
+      "observation_hash": "525b79ba5393df60",
+      "action": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951222.9538739,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 1,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 2,
+      "probe": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.2167,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D5_01_220504",
+      "agent": "EffectProbe",
+      "step": 2,
+      "observation_hash": "525b79ba5393df60",
+      "action": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951223.9365528,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 2,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 3,
+      "probe": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.325,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D5_01_220504",
+      "agent": "EffectProbe",
+      "step": 3,
+      "observation_hash": "525b79ba5393df60",
+      "action": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951224.918368,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 3,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 4,
+      "probe": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.4333,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D5_01_220504",
+      "agent": "EffectProbe",
+      "step": 4,
+      "observation_hash": "525b79ba5393df60",
+      "action": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951225.881441,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 4,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 5,
+      "probe": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.5417,
+        "redundancy_penalty": 1.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D5_01_220504",
+      "agent": "EffectProbe",
+      "step": 5,
+      "observation_hash": "525b79ba5393df60",
+      "action": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951226.876054,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 5,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D5_01_220504",
+      "agent": "EffectProbe",
+      "step": 6,
+      "observation_hash": "525b79ba5393df60",
+      "action": {
+        "op": "fill",
+        "target": "business_name",
+        "value": "Apex Enterprises"
+      },
+      "action_type": "execution",
+      "timestamp": 1789951227.3774533,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for business_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "business_name",
+        "requested_amount",
+        "guarantor_id"
+      ],
+      "blocked_goals": [
+        "guarantor_id"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "business_name",
+          "value": "Apex Enterprises",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for business_name"
+        },
+        "goal_affected": "business_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D5_01_220504",
+      "agent": "EffectProbe",
+      "step": 7,
+      "observation_hash": "aec11719ffdc0b0c",
+      "action": {
+        "op": "fill",
+        "target": "requested_amount",
+        "value": "600000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789951227.8755996,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for requested_amount",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "business_name"
+      ],
+      "remaining_goals": [
+        "requested_amount",
+        "guarantor_id"
+      ],
+      "blocked_goals": [
+        "guarantor_id"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "requested_amount",
+          "value": "600000",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for requested_amount"
+        },
+        "goal_affected": "requested_amount",
+        "supporting_edges": [],
+        "current_context": {
+          "business_name": "Apex Enterprises"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "SMOKE_EffectProbe_D5_01_220504",
+      "agent": "EffectProbe",
+      "step": 8,
+      "observation_hash": "6663d19c3cdd7ac3",
+      "action": {
+        "op": "noop",
+        "target": "none",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789951227.8933244,
+      "state_changed": false,
+      "event": "replan",
+      "mode": "EXECUTION",
+      "no_feasible_plan": true,
+      "is_complete": false,
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": 0,
+  "discovered_edges": [
+    {
+      "source": "business_name",
+      "condition_value": "Apex Enterprises",
+      "effect": "CHANGES_VALIDATION",
+      "target": "business_name"
+    },
+    {
+      "source": "requested_amount",
+      "condition_value": "600000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "requested_amount"
+    }
+  ]
+}

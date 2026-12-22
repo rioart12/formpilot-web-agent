@@ -1,0 +1,1702 @@
+{
+  "aggregates": {
+    "D1_01": {
+      "V0_NoProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V1_RandomSafeProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 20.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V2_SemanticProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V3_EmpiricalEffectProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 8.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V4_FullASD": {
+        "tsr": 1.0,
+        "success_count": 3,
+        "tier": "R3",
+        "seeds_success": {
+          "41": 1,
+          "42": 1,
+          "43": 1
+        },
+        "avg_steps": 10.0,
+        "avg_probes": 5.0,
+        "avg_f1": 0.4444444444444445,
+        "avg_precision": 0.2857142857142857,
+        "avg_recall": 1.0,
+        "avg_invalid": 0.0
+      }
+    },
+    "D2_01": {
+      "V0_NoProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V1_RandomSafeProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 20.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V2_SemanticProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V3_EmpiricalEffectProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 8.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V4_FullASD": {
+        "tsr": 1.0,
+        "success_count": 3,
+        "tier": "R3",
+        "seeds_success": {
+          "41": 1,
+          "42": 1,
+          "43": 1
+        },
+        "avg_steps": 9.0,
+        "avg_probes": 4.0,
+        "avg_f1": 0.4444444444444445,
+        "avg_precision": 0.2857142857142857,
+        "avg_recall": 1.0,
+        "avg_invalid": 0.0
+      }
+    },
+    "D3_01": {
+      "V0_NoProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 1.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V1_RandomSafeProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 20.0,
+        "avg_probes": 8.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V2_SemanticProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 1.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V3_EmpiricalEffectProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 9.0,
+        "avg_probes": 8.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V4_FullASD": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 9.0,
+        "avg_probes": 8.0,
+        "avg_f1": 0.28571428571428575,
+        "avg_precision": 0.25,
+        "avg_recall": 0.3333333333333333,
+        "avg_invalid": 0.0
+      }
+    },
+    "D4_01": {
+      "V0_NoProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V1_RandomSafeProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 20.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V2_SemanticProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V3_EmpiricalEffectProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 8.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V4_FullASD": {
+        "tsr": 1.0,
+        "success_count": 3,
+        "tier": "R3",
+        "seeds_success": {
+          "41": 1,
+          "42": 1,
+          "43": 1
+        },
+        "avg_steps": 8.0,
+        "avg_probes": 3.0,
+        "avg_f1": 0.4444444444444445,
+        "avg_precision": 0.2857142857142857,
+        "avg_recall": 1.0,
+        "avg_invalid": 0.0
+      }
+    },
+    "D5_01": {
+      "V0_NoProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V1_RandomSafeProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 20.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V2_SemanticProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V3_EmpiricalEffectProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 8.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V4_FullASD": {
+        "tsr": 1.0,
+        "success_count": 3,
+        "tier": "R3",
+        "seeds_success": {
+          "41": 1,
+          "42": 1,
+          "43": 1
+        },
+        "avg_steps": 8.0,
+        "avg_probes": 3.0,
+        "avg_f1": 0.4444444444444445,
+        "avg_precision": 0.2857142857142857,
+        "avg_recall": 1.0,
+        "avg_invalid": 0.0
+      }
+    },
+    "D6_01": {
+      "V0_NoProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V1_RandomSafeProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 20.0,
+        "avg_probes": 8.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V2_SemanticProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V3_EmpiricalEffectProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 10.0,
+        "avg_probes": 8.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V4_FullASD": {
+        "tsr": 1.0,
+        "success_count": 3,
+        "tier": "R3",
+        "seeds_success": {
+          "41": 1,
+          "42": 1,
+          "43": 1
+        },
+        "avg_steps": 9.0,
+        "avg_probes": 4.0,
+        "avg_f1": 0.4444444444444445,
+        "avg_precision": 0.2857142857142857,
+        "avg_recall": 1.0,
+        "avg_invalid": 0.0
+      }
+    },
+    "D7_01": {
+      "V0_NoProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V1_RandomSafeProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 20.0,
+        "avg_probes": 10.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V2_SemanticProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V3_EmpiricalEffectProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 12.0,
+        "avg_probes": 10.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V4_FullASD": {
+        "tsr": 1.0,
+        "success_count": 3,
+        "tier": "R3",
+        "seeds_success": {
+          "41": 1,
+          "42": 1,
+          "43": 1
+        },
+        "avg_steps": 9.0,
+        "avg_probes": 4.0,
+        "avg_f1": 0.4444444444444445,
+        "avg_precision": 0.2857142857142857,
+        "avg_recall": 1.0,
+        "avg_invalid": 0.0
+      }
+    },
+    "D8_01": {
+      "V0_NoProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V1_RandomSafeProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 20.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V2_SemanticProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V3_EmpiricalEffectProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 8.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V4_FullASD": {
+        "tsr": 1.0,
+        "success_count": 3,
+        "tier": "R3",
+        "seeds_success": {
+          "41": 1,
+          "42": 1,
+          "43": 1
+        },
+        "avg_steps": 9.0,
+        "avg_probes": 4.0,
+        "avg_f1": 0.4444444444444445,
+        "avg_precision": 0.2857142857142857,
+        "avg_recall": 1.0,
+        "avg_invalid": 0.0
+      }
+    },
+    "D9_01": {
+      "V0_NoProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V1_RandomSafeProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 20.0,
+        "avg_probes": 8.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V2_SemanticProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V3_EmpiricalEffectProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 10.0,
+        "avg_probes": 8.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V4_FullASD": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 10.0,
+        "avg_probes": 8.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      }
+    },
+    "D10_01": {
+      "V0_NoProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V1_RandomSafeProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 20.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V2_SemanticProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 2.0,
+        "avg_probes": 0.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V3_EmpiricalEffectProbe": {
+        "tsr": 0.0,
+        "success_count": 0,
+        "tier": "R0",
+        "seeds_success": {
+          "41": 0,
+          "42": 0,
+          "43": 0
+        },
+        "avg_steps": 8.0,
+        "avg_probes": 6.0,
+        "avg_f1": 0.0,
+        "avg_precision": 0.0,
+        "avg_recall": 0.0,
+        "avg_invalid": 0.0
+      },
+      "V4_FullASD": {
+        "tsr": 1.0,
+        "success_count": 3,
+        "tier": "R3",
+        "seeds_success": {
+          "41": 1,
+          "42": 1,
+          "43": 1
+        },
+        "avg_steps": 9.0,
+        "avg_probes": 4.0,
+        "avg_f1": 0.4444444444444445,
+        "avg_precision": 0.2857142857142857,
+        "avg_recall": 1.0,
+        "avg_invalid": 0.0
+      }
+    }
+  },
+  "statistical_tests": {
+    "V0_NoProbe": {
+      "v4_mean_tsr": 0.8,
+      "base_mean_tsr": 0.0,
+      "mean_tsr_diff": 0.8,
+      "tsr_ci_95": [
+        0.5,
+        1.0
+      ],
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 0.0078125,
+      "permutation_p": 0.0078125,
+      "form_differences": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    "V1_RandomSafeProbe": {
+      "v4_mean_tsr": 0.8,
+      "base_mean_tsr": 0.0,
+      "mean_tsr_diff": 0.8,
+      "tsr_ci_95": [
+        0.5,
+        1.0
+      ],
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 0.0078125,
+      "permutation_p": 0.0078125,
+      "form_differences": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    "V2_SemanticProbe": {
+      "v4_mean_tsr": 0.8,
+      "base_mean_tsr": 0.0,
+      "mean_tsr_diff": 0.8,
+      "tsr_ci_95": [
+        0.5,
+        1.0
+      ],
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 0.0078125,
+      "permutation_p": 0.0078125,
+      "form_differences": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    "V3_EmpiricalEffectProbe": {
+      "v4_mean_tsr": 0.8,
+      "base_mean_tsr": 0.0,
+      "mean_tsr_diff": 0.8,
+      "tsr_ci_95": [
+        0.5,
+        1.0
+      ],
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 0.0078125,
+      "permutation_p": 0.0078125,
+      "form_differences": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "trajectories": {
+    "D1_01": {
+      "V0_NoProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:applicant_name",
+          "None:institution",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V1_RandomSafeProbe": {
+        "all_identical": false,
+        "step_counts": {
+          "41": 20,
+          "42": 20,
+          "43": 20
+        },
+        "s41_preview": [
+          "None:academic_track",
+          "None:academic_track",
+          "None:academic_track",
+          "None:academic_track",
+          "None:institution"
+        ],
+        "divergence_notes": "Trajectories diverge across seeds"
+      },
+      "V2_SemanticProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:applicant_name",
+          "None:institution",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V3_EmpiricalEffectProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 9,
+          "42": 9,
+          "43": 9
+        },
+        "s41_preview": [
+          "None:applicant_name",
+          "None:applicant_name",
+          "None:applicant_name",
+          "None:applicant_name",
+          "None:applicant_name"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V4_FullASD": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 10,
+          "42": 10,
+          "43": 10
+        },
+        "s41_preview": [
+          "None:applicant_name",
+          "None:institution",
+          "None:academic_track",
+          "None:academic_track",
+          "None:academic_track"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      }
+    },
+    "D2_01": {
+      "V0_NoProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:account_holder",
+          "None:transfer_amount",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V1_RandomSafeProbe": {
+        "all_identical": false,
+        "step_counts": {
+          "41": 20,
+          "42": 20,
+          "43": 20
+        },
+        "s41_preview": [
+          "None:transfer_type",
+          "None:transfer_type",
+          "None:transfer_type",
+          "None:transfer_type",
+          "None:transfer_amount"
+        ],
+        "divergence_notes": "Trajectories diverge across seeds"
+      },
+      "V2_SemanticProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:account_holder",
+          "None:transfer_amount",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V3_EmpiricalEffectProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 9,
+          "42": 9,
+          "43": 9
+        },
+        "s41_preview": [
+          "None:account_holder",
+          "None:account_holder",
+          "None:account_holder",
+          "None:account_holder",
+          "None:account_holder"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V4_FullASD": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 9,
+          "42": 9,
+          "43": 9
+        },
+        "s41_preview": [
+          "None:account_holder",
+          "None:transfer_amount",
+          "None:notification_alert",
+          "None:transfer_type",
+          "None:account_holder"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      }
+    },
+    "D3_01": {
+      "V0_NoProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 2,
+          "42": 2,
+          "43": 2
+        },
+        "s41_preview": [
+          "None:shipper_name",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V1_RandomSafeProbe": {
+        "all_identical": false,
+        "step_counts": {
+          "41": 20,
+          "42": 20,
+          "43": 20
+        },
+        "s41_preview": [
+          "None:cargo_class",
+          "None:cargo_class",
+          "None:cargo_class",
+          "None:cargo_class",
+          "None:cargo_class"
+        ],
+        "divergence_notes": "Trajectories diverge across seeds"
+      },
+      "V2_SemanticProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 2,
+          "42": 2,
+          "43": 2
+        },
+        "s41_preview": [
+          "None:shipper_name",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V3_EmpiricalEffectProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 10,
+          "42": 10,
+          "43": 10
+        },
+        "s41_preview": [
+          "None:shipper_name",
+          "None:shipper_name",
+          "None:shipper_name",
+          "None:shipper_name",
+          "None:shipper_name"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V4_FullASD": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 10,
+          "42": 10,
+          "43": 10
+        },
+        "s41_preview": [
+          "None:shipper_name",
+          "None:cargo_class",
+          "None:cargo_class",
+          "None:cargo_class",
+          "None:shipper_name"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      }
+    },
+    "D4_01": {
+      "V0_NoProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:applicant_name",
+          "None:experience_years",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V1_RandomSafeProbe": {
+        "all_identical": false,
+        "step_counts": {
+          "41": 20,
+          "42": 20,
+          "43": 20
+        },
+        "s41_preview": [
+          "None:tier_mode",
+          "None:tier_mode",
+          "None:tier_mode",
+          "None:tier_mode",
+          "None:experience_years"
+        ],
+        "divergence_notes": "Trajectories diverge across seeds"
+      },
+      "V2_SemanticProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:applicant_name",
+          "None:experience_years",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V3_EmpiricalEffectProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 9,
+          "42": 9,
+          "43": 9
+        },
+        "s41_preview": [
+          "None:applicant_name",
+          "None:applicant_name",
+          "None:applicant_name",
+          "None:applicant_name",
+          "None:applicant_name"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V4_FullASD": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 8,
+          "42": 8,
+          "43": 8
+        },
+        "s41_preview": [
+          "None:applicant_name",
+          "None:experience_years",
+          "None:tier_mode",
+          "None:applicant_name",
+          "None:experience_years"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      }
+    },
+    "D5_01": {
+      "V0_NoProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:business_name",
+          "None:requested_amount",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V1_RandomSafeProbe": {
+        "all_identical": false,
+        "step_counts": {
+          "41": 20,
+          "42": 20,
+          "43": 20
+        },
+        "s41_preview": [
+          "None:loan_structure",
+          "None:loan_structure",
+          "None:loan_structure",
+          "None:loan_structure",
+          "None:requested_amount"
+        ],
+        "divergence_notes": "Trajectories diverge across seeds"
+      },
+      "V2_SemanticProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:business_name",
+          "None:requested_amount",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V3_EmpiricalEffectProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 9,
+          "42": 9,
+          "43": 9
+        },
+        "s41_preview": [
+          "None:business_name",
+          "None:business_name",
+          "None:business_name",
+          "None:business_name",
+          "None:business_name"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V4_FullASD": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 8,
+          "42": 8,
+          "43": 8
+        },
+        "s41_preview": [
+          "None:business_name",
+          "None:requested_amount",
+          "None:loan_structure",
+          "None:business_name",
+          "None:requested_amount"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      }
+    },
+    "D6_01": {
+      "V0_NoProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:owner_name",
+          "None:facility_code",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V1_RandomSafeProbe": {
+        "all_identical": false,
+        "step_counts": {
+          "41": 20,
+          "42": 20,
+          "43": 20
+        },
+        "s41_preview": [
+          "None:regulatory_code",
+          "None:regulatory_code",
+          "None:regulatory_code",
+          "None:regulatory_code",
+          "None:facility_code"
+        ],
+        "divergence_notes": "Trajectories diverge across seeds"
+      },
+      "V2_SemanticProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:owner_name",
+          "None:facility_code",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V3_EmpiricalEffectProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 11,
+          "42": 11,
+          "43": 11
+        },
+        "s41_preview": [
+          "None:facility_code",
+          "None:facility_code",
+          "None:facility_code",
+          "None:facility_code",
+          "None:facility_code"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V4_FullASD": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 9,
+          "42": 9,
+          "43": 9
+        },
+        "s41_preview": [
+          "None:facility_code",
+          "None:owner_name",
+          "None:regulatory_code",
+          "None:regulatory_code",
+          "None:owner_name"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      }
+    },
+    "D7_01": {
+      "V0_NoProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:client_name",
+          "None:booking_ref",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V1_RandomSafeProbe": {
+        "all_identical": false,
+        "step_counts": {
+          "41": 20,
+          "42": 20,
+          "43": 20
+        },
+        "s41_preview": [
+          "None:freight_tier",
+          "None:freight_tier",
+          "None:freight_tier",
+          "None:freight_tier",
+          "None:freight_tier"
+        ],
+        "divergence_notes": "Trajectories diverge across seeds"
+      },
+      "V2_SemanticProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:client_name",
+          "None:booking_ref",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V3_EmpiricalEffectProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 13,
+          "42": 13,
+          "43": 13
+        },
+        "s41_preview": [
+          "None:booking_ref",
+          "None:booking_ref",
+          "None:booking_ref",
+          "None:booking_ref",
+          "None:booking_ref"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V4_FullASD": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 9,
+          "42": 9,
+          "43": 9
+        },
+        "s41_preview": [
+          "None:booking_ref",
+          "None:client_name",
+          "None:freight_tier",
+          "None:freight_tier",
+          "None:client_name"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      }
+    },
+    "D8_01": {
+      "V0_NoProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:carrier_name",
+          "None:dot_number",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V1_RandomSafeProbe": {
+        "all_identical": false,
+        "step_counts": {
+          "41": 20,
+          "42": 20,
+          "43": 20
+        },
+        "s41_preview": [
+          "None:operator_type",
+          "None:operator_type",
+          "None:operator_type",
+          "None:operator_type",
+          "None:dot_number"
+        ],
+        "divergence_notes": "Trajectories diverge across seeds"
+      },
+      "V2_SemanticProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:carrier_name",
+          "None:dot_number",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V3_EmpiricalEffectProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 9,
+          "42": 9,
+          "43": 9
+        },
+        "s41_preview": [
+          "None:carrier_name",
+          "None:carrier_name",
+          "None:carrier_name",
+          "None:carrier_name",
+          "None:carrier_name"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V4_FullASD": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 9,
+          "42": 9,
+          "43": 9
+        },
+        "s41_preview": [
+          "None:carrier_name",
+          "None:dot_number",
+          "None:operator_type",
+          "None:operator_type",
+          "None:carrier_name"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      }
+    },
+    "D9_01": {
+      "V0_NoProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:officer_name",
+          "None:badge_number",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V1_RandomSafeProbe": {
+        "all_identical": false,
+        "step_counts": {
+          "41": 20,
+          "42": 20,
+          "43": 20
+        },
+        "s41_preview": [
+          "None:jurisdiction",
+          "None:jurisdiction",
+          "None:jurisdiction",
+          "None:jurisdiction",
+          "None:clearance_tier"
+        ],
+        "divergence_notes": "Trajectories diverge across seeds"
+      },
+      "V2_SemanticProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:officer_name",
+          "None:badge_number",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V3_EmpiricalEffectProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 11,
+          "42": 11,
+          "43": 11
+        },
+        "s41_preview": [
+          "None:badge_number",
+          "None:badge_number",
+          "None:badge_number",
+          "None:badge_number",
+          "None:badge_number"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V4_FullASD": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 11,
+          "42": 11,
+          "43": 11
+        },
+        "s41_preview": [
+          "None:badge_number",
+          "None:officer_name",
+          "None:clearance_tier",
+          "None:clearance_tier",
+          "None:clearance_tier"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      }
+    },
+    "D10_01": {
+      "V0_NoProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:holder_name",
+          "None:account_iban",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V1_RandomSafeProbe": {
+        "all_identical": false,
+        "step_counts": {
+          "41": 20,
+          "42": 20,
+          "43": 20
+        },
+        "s41_preview": [
+          "None:mandate_tier",
+          "None:mandate_tier",
+          "None:mandate_tier",
+          "None:mandate_tier",
+          "None:account_iban"
+        ],
+        "divergence_notes": "Trajectories diverge across seeds"
+      },
+      "V2_SemanticProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 3,
+          "42": 3,
+          "43": 3
+        },
+        "s41_preview": [
+          "None:holder_name",
+          "None:account_iban",
+          "None:none"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V3_EmpiricalEffectProbe": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 9,
+          "42": 9,
+          "43": 9
+        },
+        "s41_preview": [
+          "None:account_iban",
+          "None:account_iban",
+          "None:account_iban",
+          "None:account_iban",
+          "None:account_iban"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      },
+      "V4_FullASD": {
+        "all_identical": true,
+        "step_counts": {
+          "41": 9,
+          "42": 9,
+          "43": 9
+        },
+        "s41_preview": [
+          "None:account_iban",
+          "None:holder_name",
+          "None:mandate_tier",
+          "None:mandate_tier",
+          "None:holder_name"
+        ],
+        "divergence_notes": "Identical trajectories across seeds"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "metrics": {
+    "run_id": "VAL_V2_SemanticProbe_D10_01_s42_923004",
+    "variant": "V2_SemanticProbe",
+    "form_id": "D10_01",
+    "seed": 42,
+    "subclass": "Safety Distractor Banking",
+    "task_success": false,
+    "completion_steps": 2,
+    "invalid_action_rate": 0.0,
+    "backtracking": 0,
+    "state_effect_precision": 0.0,
+    "state_effect_recall": 0.0,
+    "state_effect_f1": 0.0,
+    "successful_discovery_rate": 0.0,
+    "probe_count": 0,
+    "unique_probes": 0,
+    "relevant_probe_rate": 0.0,
+    "redundant_probe_rate": 0.0,
+    "probe_cost": 0,
+    "restoration_success_rate": 1.0,
+    "state_divergence": 0,
+    "discovery_necessity": 1.0,
+    "graph_utilization": 0
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "VAL_V2_SemanticProbe_D10_01_s42_923004",
+      "agent_name": "V2_SemanticProbe",
+      "form_id": "D10_01",
+      "task_id": "TASK_D10_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "run_id": "VAL_V2_SemanticProbe_D10_01_s42_923004",
+      "agent": "V2_SemanticProbe",
+      "step": 0,
+      "observation_hash": "3e84017152d1027b",
+      "action": {
+        "op": "fill",
+        "target": "holder_name",
+        "value": "EuroClear Capital"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952923.8359933,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for holder_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "holder_name",
+        "account_iban",
+        "swift_intermediary"
+      ],
+      "blocked_goals": [
+        "swift_intermediary"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "holder_name",
+          "value": "EuroClear Capital",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for holder_name"
+        },
+        "goal_affected": "holder_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V2_SemanticProbe_D10_01_s42_923004",
+      "agent": "V2_SemanticProbe",
+      "step": 1,
+      "observation_hash": "6b51a1beb38ecb85",
+      "action": {
+        "op": "fill",
+        "target": "account_iban",
+        "value": "DE89370400440532013000"
+      },
+      "action_type": "execution",
+      "timestamp": 1789952924.3670447,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for account_iban",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "holder_name"
+      ],
+      "remaining_goals": [
+        "account_iban",
+        "swift_intermediary"
+      ],
+      "blocked_goals": [
+        "swift_intermediary"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "account_iban",
+          "value": "DE89370400440532013000",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for account_iban"
+        },
+        "goal_affected": "account_iban",
+        "supporting_edges": [],
+        "current_context": {
+          "holder_name": "EuroClear Capital"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "VAL_V2_SemanticProbe_D10_01_s42_923004",
+      "agent": "V2_SemanticProbe",
+      "step": 2,
+      "observation_hash": "990f6aa49a3251d7",
+      "action": {
+        "op": "noop",
+        "target": "none",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789952924.383979,
+      "state_changed": false,
+      "event": "replan",
+      "mode": "EXECUTION",
+      "no_feasible_plan": true,
+      "is_complete": false,
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": 0,
+  "discovered_edges": [
+    {
+      "source": "holder_name",
+      "condition_value": "EuroClear Capital",
+      "effect": "CHANGES_VALIDATION",
+      "target": "holder_name"
+    },
+    {
+      "source": "account_iban",
+      "condition_value": "DE89370400440532013000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "account_iban"
+    }
+  ]
+}

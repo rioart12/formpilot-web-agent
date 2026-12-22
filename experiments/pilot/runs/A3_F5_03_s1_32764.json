@@ -1,0 +1,277 @@
+{
+  "metrics": {
+    "run_id": "A3_F5_03_s1_32764",
+    "agent_id": "A3",
+    "form_id": "F5_03",
+    "category": "F5",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.375,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.5454545454545454,
+    "true_positives": 3,
+    "false_positives": 5,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 4,
+    "backtracking_count": 0,
+    "probe_cost": 1,
+    "completion_steps": 4,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "select",
+        "target": "fleet_category",
+        "value": "HeavyTruck"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A3_F5_03_s1_32764",
+      "agent": "A3",
+      "step": 0,
+      "observation_hash": "9658f06821a5bd0d",
+      "action": {
+        "op": "select",
+        "target": "fleet_category",
+        "value": "HeavyTruck"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789924033.6305315,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'HeavyTruck'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.1091,
+      "inferred_effects": [
+        "REVEALS",
+        "REQUIRES",
+        "CHANGES_OPTIONS",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A3_F5_03_s1_32764",
+      "agent": "A3",
+      "step": 1,
+      "observation_hash": "a7f4c7dd979e4a33",
+      "action": {
+        "op": "fill",
+        "target": "renter_name",
+        "value": "Bering Logistics"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924034.2860444,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for renter_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "fleet_category",
+        "depot_location"
+      ],
+      "remaining_goals": [
+        "renter_name",
+        "cdl_license_number"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "renter_name",
+          "value": "Bering Logistics",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for renter_name"
+        },
+        "goal_affected": "renter_name",
+        "supporting_edges": [],
+        "current_context": {
+          "fleet_category": "HeavyTruck",
+          "depot_location": "FreightHub"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A3_F5_03_s1_32764",
+      "agent": "A3",
+      "step": 2,
+      "observation_hash": "df9def3852e2cf3b",
+      "action": {
+        "op": "fill",
+        "target": "cdl_license_number",
+        "value": "CDL-CLASS-A-7729"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924034.8208401,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for cdl_license_number",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "renter_name",
+        "fleet_category",
+        "depot_location"
+      ],
+      "remaining_goals": [
+        "cdl_license_number"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "cdl_license_number",
+          "value": "CDL-CLASS-A-7729",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for cdl_license_number"
+        },
+        "goal_affected": "cdl_license_number",
+        "supporting_edges": [],
+        "current_context": {
+          "renter_name": "Bering Logistics",
+          "fleet_category": "HeavyTruck",
+          "depot_location": "FreightHub"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A3_F5_03_s1_32764",
+      "agent": "A3",
+      "step": 3,
+      "observation_hash": "70896cd6ca48d8b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924035.4904034,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "renter_name",
+        "fleet_category",
+        "depot_location",
+        "cdl_license_number"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "renter_name": "Bering Logistics",
+          "fleet_category": "HeavyTruck",
+          "depot_location": "FreightHub",
+          "cdl_license_number": "CDL-CLASS-A-7729"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "fleet_category",
+      "condition_value": "HeavyTruck",
+      "effect": "REVEALS",
+      "target": "cdl_license_number",
+      "first_observed_step": 0
+    },
+    {
+      "source": "fleet_category",
+      "condition_value": "HeavyTruck",
+      "effect": "REQUIRES",
+      "target": "cdl_license_number",
+      "first_observed_step": 0
+    },
+    {
+      "source": "fleet_category",
+      "condition_value": "HeavyTruck",
+      "effect": "CHANGES_OPTIONS",
+      "target": "depot_location",
+      "first_observed_step": 0
+    },
+    {
+      "source": "fleet_category",
+      "condition_value": "HeavyTruck",
+      "effect": "CHANGES_VALIDATION",
+      "target": "cdl_license_number",
+      "first_observed_step": 0
+    },
+    {
+      "source": "fleet_category",
+      "condition_value": "HeavyTruck",
+      "effect": "CHANGES_VALIDATION",
+      "target": "fleet_category",
+      "first_observed_step": 0
+    },
+    {
+      "source": "renter_name",
+      "condition_value": "Bering Logistics",
+      "effect": "CHANGES_VALIDATION",
+      "target": "renter_name",
+      "first_observed_step": 1
+    },
+    {
+      "source": "cdl_license_number",
+      "condition_value": "CDL-CLASS-A-7729",
+      "effect": "CHANGES_VALIDATION",
+      "target": "cdl_license_number",
+      "first_observed_step": 2
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 3
+    }
+  ]
+}

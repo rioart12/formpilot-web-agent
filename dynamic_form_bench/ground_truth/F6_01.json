@@ -1,0 +1,27 @@
+{
+  "form_id": "F6_01",
+  "category": "F6",
+  "file_name": "f6_cross_validation_loan.html",
+  "title": "Commercial Micro-Loan Application",
+  "task_instruction": "Submit loan application with income 1000, loan 10000, term 24, and guarantor.",
+  "user_profile": {
+    "monthly_income": "1000",
+    "loan_amount": "10000",
+    "loan_term_months": "24",
+    "guarantor_name": "Robert Smith"
+  },
+  "dependencies": [
+    {
+      "source": "loan_amount",
+      "condition_value": "10000",
+      "effect": "REQUIRES",
+      "target": "guarantor_name"
+    },
+    {
+      "source": "loan_amount",
+      "condition_value": "10000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "guarantor_name"
+    }
+  ]
+}

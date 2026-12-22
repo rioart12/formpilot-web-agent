@@ -1,0 +1,354 @@
+{
+  "metrics": {
+    "run_id": "A3_F1_02_s1_975081",
+    "agent_id": "A3",
+    "form_id": "F1_02",
+    "category": "F1",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 5,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 6,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 6,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "A3_F1_02_s1_975081",
+      "agent": "A3",
+      "step": 0,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "fill",
+        "target": "customer_name",
+        "value": "Bob Jones"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923976.1170683,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for customer_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "customer_name",
+        "contact_email",
+        "feedback_category",
+        "urgency_level",
+        "comments"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "customer_name",
+          "value": "Bob Jones",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for customer_name"
+        },
+        "goal_affected": "customer_name",
+        "supporting_edges": [],
+        "current_context": {
+          "urgency_level": "Low"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A3_F1_02_s1_975081",
+      "agent": "A3",
+      "step": 1,
+      "observation_hash": "b7cb3cdb2ce1b385",
+      "action": {
+        "op": "fill",
+        "target": "contact_email",
+        "value": "bob@example.com"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923976.8213768,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for contact_email",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "customer_name"
+      ],
+      "remaining_goals": [
+        "contact_email",
+        "feedback_category",
+        "urgency_level",
+        "comments"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "contact_email",
+          "value": "bob@example.com",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for contact_email"
+        },
+        "goal_affected": "contact_email",
+        "supporting_edges": [],
+        "current_context": {
+          "customer_name": "Bob Jones",
+          "urgency_level": "Low"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A3_F1_02_s1_975081",
+      "agent": "A3",
+      "step": 2,
+      "observation_hash": "317724ab66a05ed3",
+      "action": {
+        "op": "select",
+        "target": "feedback_category",
+        "value": "Support"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923977.484243,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for feedback_category",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "customer_name",
+        "contact_email"
+      ],
+      "remaining_goals": [
+        "feedback_category",
+        "urgency_level",
+        "comments"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "feedback_category",
+          "value": "Support",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for feedback_category"
+        },
+        "goal_affected": "feedback_category",
+        "supporting_edges": [],
+        "current_context": {
+          "customer_name": "Bob Jones",
+          "contact_email": "bob@example.com",
+          "urgency_level": "Low"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A3_F1_02_s1_975081",
+      "agent": "A3",
+      "step": 3,
+      "observation_hash": "9d30924486fbde89",
+      "action": {
+        "op": "fill",
+        "target": "comments",
+        "value": "Great service but need billing update."
+      },
+      "action_type": "execution",
+      "timestamp": 1789923978.217848,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for comments",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "customer_name",
+        "contact_email",
+        "feedback_category"
+      ],
+      "remaining_goals": [
+        "urgency_level",
+        "comments"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "comments",
+          "value": "Great service but need billing update.",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for comments"
+        },
+        "goal_affected": "comments",
+        "supporting_edges": [],
+        "current_context": {
+          "customer_name": "Bob Jones",
+          "contact_email": "bob@example.com",
+          "feedback_category": "Support",
+          "urgency_level": "Low"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A3_F1_02_s1_975081",
+      "agent": "A3",
+      "step": 4,
+      "observation_hash": "d6542460e84fee44",
+      "action": {
+        "op": "select",
+        "target": "urgency_level",
+        "value": "Medium"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923978.901637,
+      "state_changed": false,
+      "rationale": "Directly satisfy goal for urgency_level",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "customer_name",
+        "contact_email",
+        "feedback_category",
+        "comments"
+      ],
+      "remaining_goals": [
+        "urgency_level"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "urgency_level",
+          "value": "Medium",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for urgency_level"
+        },
+        "goal_affected": "urgency_level",
+        "supporting_edges": [],
+        "current_context": {
+          "customer_name": "Bob Jones",
+          "contact_email": "bob@example.com",
+          "feedback_category": "Support",
+          "urgency_level": "Low",
+          "comments": "Great service but need billing update."
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A3_F1_02_s1_975081",
+      "agent": "A3",
+      "step": 5,
+      "observation_hash": "a9cc6aaa62985130",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923979.5477448,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "customer_name",
+        "contact_email",
+        "feedback_category",
+        "urgency_level",
+        "comments"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "customer_name": "Bob Jones",
+          "contact_email": "bob@example.com",
+          "feedback_category": "Support",
+          "urgency_level": "Medium",
+          "comments": "Great service but need billing update."
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "customer_name",
+      "condition_value": "Bob Jones",
+      "effect": "CHANGES_VALIDATION",
+      "target": "customer_name",
+      "first_observed_step": 0
+    },
+    {
+      "source": "contact_email",
+      "condition_value": "bob@example.com",
+      "effect": "CHANGES_VALIDATION",
+      "target": "contact_email",
+      "first_observed_step": 1
+    },
+    {
+      "source": "feedback_category",
+      "condition_value": "Support",
+      "effect": "CHANGES_VALIDATION",
+      "target": "feedback_category",
+      "first_observed_step": 2
+    },
+    {
+      "source": "comments",
+      "condition_value": "Great service but need billing update.",
+      "effect": "CHANGES_VALIDATION",
+      "target": "comments",
+      "first_observed_step": 3
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 5
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+<USER_REQUEST>
+==========================================================
+STEP 16 — PCA NATIVE DESKTOP APPLICATION
+==========================================================
+
+IMPORTANT PRODUCT DIRECTION
+
+The current PCA interface is served through a normal web browser.
+
+This is NOT the desired final UX.
+
+PCA should behave like a real Windows desktop application.
+
+The browser must become a CAPABILITY controlled by PCA,
+not the primary interface of PCA.
+
+The user experience must be:
+
+Double-click PCA.exe
+        ↓
+Native PCA application window
+        ↓
+User enters natural language
+        ↓
+PersonalBrain interprets
+        ↓
+PCA acts on Windows
+        ↓
+PCA verifies external state
+        ↓
+Result shown inside PCA window
+
+==========================================================
+GOAL
+==========================================================
+
+Replace the external-browser UI experience with a native
+desktop application shell while preserving the existing
+HTML/CSS/JS frontend and FastAPI backend.
+
+Preferred technology:
+
+PyWebView + system WebView2
+
+Do NOT rewrite the existing frontend in React/Qt/etc.
+
+Do NOT replace PersonalBrain architecture.
+
+==========================================================
+TARGET ARCHITECTURE
+==========================================================
+
+PCA.exe
+  |
+  +-- Native desktop window
+  |       |
+  |       +-- Existing PCA HTML/CSS/JS
+  |
+  +-- Internal FastAPI server
+  |
+  +-- PersonalBrain
+  |
+  +-- Hybrid Language Interpreter
+  |
+  +-- User Model
+  |
+  +-- Experience Engine
+  |
+  +-- Capability Registry
+  |
+  +-- Adaptive Controller
+
+The FastAPI server remains internal/local.
+
+The user should not need to manually open Chrome.
+
+==========================================================
+PART A — NATIVE WINDOW
+==========================================================
+
+Create:
+
+agent/runtime/desktop_app.py
+
+Use PyWebView or equivalent lightweight Windows webview
+wrapper.
+
+Requirements:
+
+- create native application window
+- no browser address bar
+- no browser tabs
+- no browser navigation controls
+- use existing /demo HTML
+- configurable window size
+- application title:
+  "Personal Cognitive Agent"
+
+Preferred startup:
+
+PCA.exe
+   ↓
+start FastAPI
+   ↓
+wait for /api/agent/health
+   ↓
+open native PCA window
+   ↓
+load /demo
+
+Do NOT launch external Chrome for the PCA interface.
+
+==========================================================
+PART B — LIFECYCLE
+==========================================================
+
+Native application lifecycle:
+
+START
+ ↓
+initialize configuration
+ ↓
+start FastAPI
+ ↓
+poll health
+ ↓
+open native UI
+ ↓
+wait for user
+ ↓
+window close
+ ↓
+shutdown FastAPI
+ ↓
+cleanup browser sessions
+ ↓
+cleanup child processes
+ ↓
+cleanup model resources
+ ↓
+EXIT
+
+Prevent orphan processes.
+
+Normal shutdown must return exit code 0.
+
+==========================================================
+PART C — WINDOWS APP IDENTITY
+==========================================================
+
+Prepare:
+
+- PCA application title
+- PCA icon
+- consistent window title
+- application metadata
+
+Create placeholder/icon asset only if the repository does not
+already contain one.
+
+Do not use generic AI imagery.
+
+No glowing brain/orb.
+
+No purple AI gradient.
+
+==========================================================
+PART D — EXISTING WEB UI
+==========================================================
+
+Reuse the existing frontend.
+
+Do not redesign the whole UI.
+
+Only adapt what is necessary for:
+
+- desktop window size
+- responsive layout
+- native app experience
+- no assumptions about external browser navigation
+
+The UI should feel like software, not a website.
+
+==========================================================
+PART E — DEBUG "BUKA CHROME"
+==========================================================
+
+The current real task:
+
+"BUKA CHROME"
+
+produces:
+
+Canonical target:
+Google Chrome
+
+Resolved executable:
+C:\Program Files\Google\Chrome\Application\chrome.exe
+
+but task status:
+
+FAILED
+
+IMPORTANT:
+
+Do not modify the semantic interpreter merely to hide this.
+
+Trace the exact failure through:
+
+LanguageInterpreter
+→ ApplicationResolver
+→ DesktopAppCapability
+→ subprocess/process launch
+→ process verification
+→ PersonalBrain
+→ Adaptive Controller
+
+Add structured diagnostic information.
+
+Determine whether:
+
+1. executable launch failed
+2. process started but verification failed
+3. permission denied
+4. executable validation rejected Chrome
+5. process exited unexpectedly
+6. process matching logic is incorrect
+7. another Windows-specific issue occurred
+
+==========================================================
+PART F — DESKTOP APPLICATION RELIABILITY
+==========================================================
+
+Test at least:
+
+"buka chrome"
+"buka notepad"
+"buka calculator"
+
+For every action verify ACTUAL external state.
+
+Example:
+
+User:
+buka notepad
+
+PCA:
+UNDERSTAND
+PLAN
+EXECUTE
+VERIFY
+
+Verification must confirm that the intended process actually
+exists.
+
+Do not mark success merely because subprocess creation
+returned successfully.
+
+==========================================================
+PART G — APPLICATION RESOLUTION
+==========================================================
+
+Preserve intelligent application discovery.
+
+Support:
+
+Chrome
+Notepad
+Calculator
+File Explorer
+
+Do not hardcode only these applications.
+
+ApplicationResolver must remain generic.
+
+==========================================================
+PART H — UI TASK EXECUTION
+==========================================================
+
+Test from the native PCA window:
+
+1. "buka notepad"
+2. "buat folder demo_project"
+3. "cari file laporan.pdf"
+4. "cek python"
+5. compound safe workflow
+
+All must pass through the real PersonalBrain pipeline.
+
+Do not create a special demo bypass.
+
+==========================================================
+PART I — LLM
+==========================================================
+
+Do not change LLM training.
+
+Do not retrain.
+
+Hybrid mode remains default.
+
+Fast-path remains available.
+
+LLM remains optional.
+
+==========================================================
+PART J — PACKAGING
+==========================================================
+
+Update PyInstaller configuration.
+
+PCA.exe must contain the native desktop shell.
+
+Do not require the user to manually start:
+
+python run_pca.py
+
+The packaged application should be:
+
+PCA.exe
+
+Optional command line:
+
+PCA.exe --no-browser
+
+This flag now means:
+
+"do not open any external browser"
+
+not
+
+"disable the PCA UI".
+
+==========================================================
+PART K — REAL EXECUTION TEST
+==========================================================
+
+Build the actual EXE.
+
+Launch:
+
+dist/PCA/PCA.exe
+
+Verify:
+
+[1] native PCA window appears
+[2] no external Chrome opens for the PCA UI
+[3] health endpoint works internally
+[4] "buka notepad" works
+[5] "buka chrome" works
+[6] filesystem operation works
+[7] verification works
+[8] close application
+[9] process cleanup verified
+[10] exit code = 0
+
+==========================================================
+PART L — REGRESSION
+==========================================================
+
+Run:
+
+pytest tests
+
+Previous 500 tests must remain passing.
+
+Add native desktop tests and desktop launch tests.
+
+==========================================================
+PART M — REPORT
+==========================================================
+
+Create:
+
+step16-native-desktop-report.md
+
+Include:
+
+1. Native shell architecture
+2. Why external browser is no longer the primary UI
+3. Technology used
+4. Desktop lifecycle
+5. Chrome failure root cause
+6. Desktop launch verification
+7. EXE test
+8. Shutdown result
+9. Regression results
+10. Known limitations
+
+Do not claim desktop portability beyond what was actually tested.
+
+==========================================================
+SUCCESS CRITERIA
+==========================================================
+
+[ ] PCA opens as a native Windows application
+[ ] no external browser is required for PCA UI
+[ ] existing frontend is reused
+[ ] FastAPI remains internal
+[ ] Chrome launch works
+[ ] Notepad launch works
+[ ] Calculator launch works
+[ ] actual process verification works
+[ ] filesystem workflow works
+[ ] hybrid interpreter remains intact
+[ ] security boundaries remain intact
+[ ] EXE works
+[ ] shutdown exit code = 0
+[ ] no orphan processes
+[ ] pytest regression passes
+
+STOP AFTER STEP 16.
+==========================================================
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-09-27T16:48:44+07:00.
+</ADDITIONAL_METADATA>

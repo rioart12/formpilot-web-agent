@@ -1,0 +1,353 @@
+{
+  "metrics": {
+    "run_id": "B3_F1_02_s2_623425",
+    "agent_id": "B3",
+    "form_id": "F1_02",
+    "category": "F1",
+    "random_seed": 2,
+    "task_success": true,
+    "dependency_precision": 1.0,
+    "dependency_recall": 1.0,
+    "dependency_f1": 1.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 21,
+    "backtracking_count": 7,
+    "probe_cost": 16,
+    "completion_steps": 21,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "fill",
+        "target": "customer_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923624.8730538,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "fill",
+        "target": "customer_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923624.8730538,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 2,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "fill",
+        "target": "contact_email",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923625.9560416,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "fill",
+        "target": "contact_email",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923625.9560416,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "fill",
+        "target": "contact_email",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923627.052872,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 5,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "fill",
+        "target": "contact_email",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923627.0538816,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 6,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "select",
+        "target": "urgency_level",
+        "value": "Medium"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923628.1885924,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 7,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "select",
+        "target": "urgency_level",
+        "value": "Low"
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923628.1885924,
+      "state_changed": false,
+      "rationale": "Restore prior value 'Low' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 8,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "select",
+        "target": "feedback_category",
+        "value": "Support"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923629.3640146,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 9,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "select",
+        "target": "feedback_category",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923629.3640146,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 10,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "select",
+        "target": "feedback_category",
+        "value": "Feature"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923630.4126382,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 11,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "select",
+        "target": "feedback_category",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923630.4126382,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 12,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "select",
+        "target": "feedback_category",
+        "value": "Feature"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923631.3724442,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 13,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "select",
+        "target": "feedback_category",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923631.3724442,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 14,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "select",
+        "target": "feedback_category",
+        "value": "Billing"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923632.3744075,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 15,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "select",
+        "target": "feedback_category",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923632.3754222,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 16,
+      "observation_hash": "66b37d1aa7dec89a",
+      "action": {
+        "op": "fill",
+        "target": "customer_name",
+        "value": "Bob Jones"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923632.9542942,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 17,
+      "observation_hash": "b7cb3cdb2ce1b385",
+      "action": {
+        "op": "fill",
+        "target": "contact_email",
+        "value": "bob@example.com"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923633.5218165,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 18,
+      "observation_hash": "317724ab66a05ed3",
+      "action": {
+        "op": "select",
+        "target": "feedback_category",
+        "value": "Support"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923634.0613427,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 19,
+      "observation_hash": "9d30924486fbde89",
+      "action": {
+        "op": "fill",
+        "target": "comments",
+        "value": "Great service but need billing update."
+      },
+      "action_type": "execution",
+      "timestamp": 1789923634.5867505,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F1_02_s2_623425",
+      "agent": "B3",
+      "step": 20,
+      "observation_hash": "d6542460e84fee44",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923635.2231374,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

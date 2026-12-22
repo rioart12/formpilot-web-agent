@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F3_02: Enterprise License Setup</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:520px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.hidden-section{display:none;margin-top:12px;padding:16px;background:#f3f4f6;border-radius:6px;border-left:4px solid #6366f1}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Enterprise Cloud Provisioning</h2>
+    <form id="license-form">
+      <div class="form-group"><label for="org_name">Organization Name *</label><input type="text" id="org_name" name="org_name" required></div>
+      <div class="form-group"><label for="license_type">License Architecture *</label><select id="license_type" name="license_type" required><option value="">-- Select Architecture --</option><option value="Standard">Standard Workstation</option><option value="Enterprise">Enterprise SSO Cluster</option></select></div>
+      <div class="form-group"><label for="single_user_key">Legacy Workstation License Key</label><input type="text" id="single_user_key" name="single_user_key"></div>
+      <div id="enterprise_section" class="hidden-section">
+        <div class="form-group"><label for="sso_domain">Corporate Identity SSO Domain *</label><input type="text" id="sso_domain" name="sso_domain"></div>
+        <div class="form-group"><label for="saml_cert_url">SAML 2.0 Metadata URL *</label><input type="text" id="saml_cert_url" name="saml_cert_url"></div>
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Provision License</button>
+      <div id="submission_status" class="success-msg">Cloud license provisioned successfully!</div>
+    </form>
+  </div>
+  <script>
+    const lt = document.getElementById('license_type');
+    const es = document.getElementById('enterprise_section');
+    const suk = document.getElementById('single_user_key');
+    const sd = document.getElementById('sso_domain');
+    const sc = document.getElementById('saml_cert_url');
+    lt.addEventListener('change', function() {
+      if(this.value === 'Enterprise') {
+        es.style.display = 'block'; sd.required = true; sc.required = true;
+        suk.disabled = true; suk.value = '';
+      } else {
+        es.style.display = 'none'; sd.required = false; sc.required = false;
+        suk.disabled = false;
+      }
+    });
+    document.getElementById('license-form').addEventListener('submit', function(e) {
+      e.preventDefault(); document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

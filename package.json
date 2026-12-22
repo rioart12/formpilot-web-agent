@@ -1,0 +1,20 @@
+{
+  "name": "hackathon-parte-1",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/) [![Playwright](https://img.shields.io/badge/Playwright-Automated-green.svg)](https://playwright.dev/) [![Research Blueprint](https://img.shields.io/badge/Research-42--Section%20Blueprint-purple.svg)](./RESEARCH_SYSTEM_DESIGN.md)",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0"
+  }
+}

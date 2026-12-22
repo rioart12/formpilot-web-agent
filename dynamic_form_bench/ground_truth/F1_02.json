@@ -1,0 +1,15 @@
+{
+  "form_id": "F1_02",
+  "category": "F1",
+  "file_name": "f1_02_contact_feedback.html",
+  "title": "Customer Feedback",
+  "task_instruction": "Submit customer feedback with name, email, category, urgency, and comments.",
+  "user_profile": {
+    "customer_name": "Bob Jones",
+    "contact_email": "bob@example.com",
+    "feedback_category": "Support",
+    "urgency_level": "Medium",
+    "comments": "Great service but need billing update."
+  },
+  "dependencies": []
+}

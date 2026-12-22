@@ -1,0 +1,27 @@
+{
+  "form_id": "F5_02",
+  "category": "F5",
+  "file_name": "f5_02_subscription_plan.html",
+  "title": "SaaS Subscription Tiering",
+  "task_instruction": "Activate annual subscription with email, Founder Lifetime plan, and promo code.",
+  "user_profile": {
+    "account_email": "dev@startup.io",
+    "billing_period": "Annual",
+    "plan_tier": "FounderLifetime",
+    "promo_code": "ANNUAL20"
+  },
+  "dependencies": [
+    {
+      "source": "billing_period",
+      "condition_value": "Annual",
+      "effect": "CHANGES_OPTIONS",
+      "target": "plan_tier"
+    },
+    {
+      "source": "billing_period",
+      "condition_value": "Annual",
+      "effect": "MUTATES_VALUE",
+      "target": "promo_code"
+    }
+  ]
+}

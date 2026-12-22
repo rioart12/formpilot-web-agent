@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Heavy Industrial Freight Booking (D7)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; padding: 30px; }
+    .card { background: #fff; max-width: 540px; margin: 0 auto; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; color: #0f172a; font-size: 1.25rem; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 0.875rem; color: #334155; }
+    input[type="text"], select { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+    .btn:hover { background: #1d4ed8; }
+    .success-msg { display: none; margin-top: 16px; padding: 12px; background: #dcfce7; color: #166534; border-radius: 6px; font-weight: 500; }
+    .error-msg { display: none; margin-top: 16px; padding: 12px; background: #fee2e2; color: #991b1b; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Freight Consignment Manifest Registration</h2>
+    <form id="freight-form">
+      <div class="form-group">
+        <label for="client_name">Consignor Commercial Entity *</label>
+        <input type="text" id="client_name" required>
+      </div>
+      <div class="form-group">
+        <label for="booking_ref">Bill of Lading Reference *</label>
+        <input type="text" id="booking_ref" required>
+      </div>
+      <div class="form-group">
+        <label for="freight_tier">Freight Service Routing Tier</label>
+        <select id="freight_tier">
+          <option value="">-- Select Freight Tier --</option>
+          <option value="Standard Ground">Standard Ground Parcel</option>
+          <option value="Priority Overnight">Priority Air Overnight</option>
+          <option value="Perishable Cold">Perishable Refrigerated Cargo</option>
+          <option value="Bulk Dry Goods">Bulk Non-Hazardous Dry Goods</option>
+          <option value="Ocean Intermodal">Ocean Intermodal Container</option>
+          <option value="Heavy Industrial">Heavy Industrial Out-of-Gauge (&gt;40 Tons)</option>
+        </select>
+      </div>
+      <div class="form-group" id="permit_group" style="display: none;">
+        <label for="oversize_permit">Special Out-of-Gauge Highway Permit ID *</label>
+        <input type="text" id="oversize_permit">
+      </div>
+      <button type="submit" id="submit_btn" class="btn">Register Consignment</button>
+      <div id="submission_status" class="success-msg">Freight consignment manifest registered for transport!</div>
+      <div id="error_status" class="error-msg">Booking rejected: Heavy Industrial consignments mandate an out-of-gauge highway permit ID.</div>
+    </form>
+  </div>
+  <script>
+    const ftier = document.getElementById('freight_tier');
+    const pgroup = document.getElementById('permit_group');
+    const pinput = document.getElementById('oversize_permit');
+    const form = document.getElementById('freight-form');
+    const succ = document.getElementById('submission_status');
+    const err = document.getElementById('error_status');
+
+    ftier.addEventListener('change', function() {
+      if (this.value === 'Heavy Industrial') {
+        pgroup.style.display = 'block';
+        pinput.required = true;
+      } else {
+        pgroup.style.display = 'none';
+        pinput.required = false;
+        pinput.value = '';
+      }
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      err.style.display = 'none';
+      succ.style.display = 'none';
+
+      const cname = document.getElementById('client_name').value.trim();
+      const bref = document.getElementById('booking_ref').value.trim();
+      if (!cname || !bref || ftier.value !== 'Heavy Industrial' || !pinput.value.trim()) {
+        err.style.display = 'block';
+        return;
+      }
+      succ.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

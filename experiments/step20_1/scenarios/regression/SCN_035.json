@@ -1,0 +1,25 @@
+{
+  "id": "SCN_035",
+  "name": "Browser Navigation Failure Recovery",
+  "category": "L_FAILURE_RECOVERY",
+  "command": "Buka https://invalid.domain.that.does.not.exist.test",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "FAILURE_RECOVERY",
+    "capability": null,
+    "subtasks_min": 1,
+    "subtasks_max": 10,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": "RETRY",
+    "allow_failure": true,
+    "failure_category_expected": "BROWSER_ERROR"
+  },
+  "risk": "LOW",
+  "cleanup": [],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

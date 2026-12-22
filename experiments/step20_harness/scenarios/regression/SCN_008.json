@@ -1,0 +1,43 @@
+{
+  "id": "SCN_008",
+  "name": "Rename File to final.pdf",
+  "category": "B_FILESYSTEM",
+  "command": "Rename file laporan.pdf jadi final.pdf",
+  "input_mode": "text",
+  "preconditions": [
+    {
+      "type": "create_file",
+      "path": "laporan.pdf",
+      "content": "Isi Laporan Awal"
+    }
+  ],
+  "expected": {
+    "intent": "RENAME",
+    "capability": "filesystem",
+    "subtasks_min": 1,
+    "subtasks_max": 1,
+    "external_state": {
+      "moved_from": "laporan.pdf",
+      "moved_to": "final.pdf"
+    },
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "delete_path",
+      "path": "laporan.pdf"
+    },
+    {
+      "type": "delete_path",
+      "path": "final.pdf"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

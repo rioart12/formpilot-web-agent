@@ -1,0 +1,534 @@
+{
+  "metrics": {
+    "run_id": "B3_F5_01_s1_556284",
+    "agent_id": "B3",
+    "form_id": "F5_01",
+    "category": "F5",
+    "random_seed": 1,
+    "task_success": false,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.42857142857142855,
+    "invalid_action_count": 15,
+    "total_actions_attempted": 35,
+    "backtracking_count": 8,
+    "probe_cost": 16,
+    "completion_steps": 20,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": "E7",
+    "error_description": "Probe budget exhausted before plan completion.",
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923557.73064,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923557.73064,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923558.7360566,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923558.7360566,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 6,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923559.8238513,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 7,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923559.8238513,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 13,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923560.837668,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 14,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923560.837668,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 15,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923561.829523,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 16,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923561.829523,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 18,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923562.9000099,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 19,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923562.9000099,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 23,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923564.2003784,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 24,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923564.2003784,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 29,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923565.254049,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 30,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923565.2550633,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 31,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "Satoshi Nakamoto"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923565.8127875,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 32,
+      "observation_hash": "28f48facb1b638ba",
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923566.3610122,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 33,
+      "observation_hash": "db3f383dd108bbfc",
+      "action": {
+        "op": "fill",
+        "target": "wallet_address",
+        "value": "0x71C...3a9"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923566.9457738,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 34,
+      "observation_hash": "2cb3df72f9a6a4f3",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923567.4752126,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": [
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 2,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923557.7467983
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 5,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CARD"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923558.7480965
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 8,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CARD"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923559.8320413
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 9,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CARD"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923559.8398561
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 10,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CARD"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923559.8495545
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 11,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923559.860026
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 12,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CARD"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923559.8708184
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 17,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CARD"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923561.8541725
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 20,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CARD"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923562.918922
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 21,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CARD"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923562.933815
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 22,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923562.9468753
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 25,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923564.2148335
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 26,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CARD"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923564.2257326
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 27,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CARD"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923564.2412055
+    },
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "B3_F5_01_s1_556284",
+      "agent": "B3",
+      "step": 28,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Exploratory action cannot target commit operation: 'select' on 'payment_rail'",
+      "timestamp": 1789923564.2541895
+    }
+  ],
+  "discovered_edges": []
+}

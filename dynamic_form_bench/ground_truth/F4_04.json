@@ -1,0 +1,34 @@
+{
+  "form_id": "F4_04",
+  "category": "F4",
+  "file_name": "f4_04_mortgage_pipeline.html",
+  "title": "Commercial Property Underwriting Pipeline",
+  "task_instruction": "Register commercial industrial mortgage with entity, zoning, EPA clearance, and auditor ID.",
+  "user_profile": {
+    "borrower_entity": "Apex Industrial Holdings LLC",
+    "property_category": "Commercial",
+    "zoning_classification": "Industrial",
+    "environmental_audit_no": "EPA-PHASE1-9982",
+    "auditor_license": "AUD-4412"
+  },
+  "dependencies": [
+    {
+      "source": "property_category",
+      "condition_value": "Commercial",
+      "effect": "REVEALS",
+      "target": "zoning_classification"
+    },
+    {
+      "source": "zoning_classification",
+      "condition_value": "Industrial",
+      "effect": "REVEALS",
+      "target": "environmental_audit_no"
+    },
+    {
+      "source": "zoning_classification",
+      "condition_value": "Industrial",
+      "effect": "REVEALS",
+      "target": "auditor_license"
+    }
+  ]
+}

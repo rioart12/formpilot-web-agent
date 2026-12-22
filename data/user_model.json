@@ -1,0 +1,883 @@
+[
+  {
+    "id": "KN_4b68d542f7",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "CONFIRMED",
+    "confidence": 1.0,
+    "source": "direct_observation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "explicit_user_confirmation_in_ui",
+      "explicit_user_confirmation_in_ui",
+      "explicit_user_confirmation_in_ui"
+    ],
+    "supersedes": null,
+    "created_at": 1790219618.4981925,
+    "updated_at": 1791296708.3989708
+  },
+  {
+    "id": "KN_c3fbada50b",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_76ee71bc23"
+    ],
+    "supersedes": null,
+    "created_at": 1790219677.2385862,
+    "updated_at": 1790220051.9449592
+  },
+  {
+    "id": "KN_76ee71bc23",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_1adbe58ee0"
+    ],
+    "supersedes": "KN_c3fbada50b",
+    "created_at": 1790220051.9257307,
+    "updated_at": 1790221416.0079503
+  },
+  {
+    "id": "KN_1adbe58ee0",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_69b9767cdf"
+    ],
+    "supersedes": "KN_76ee71bc23",
+    "created_at": 1790221415.9969997,
+    "updated_at": 1790221671.5549717
+  },
+  {
+    "id": "KN_69b9767cdf",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_aefc2e19fc"
+    ],
+    "supersedes": "KN_1adbe58ee0",
+    "created_at": 1790221671.5383344,
+    "updated_at": 1790222705.8290591
+  },
+  {
+    "id": "KN_aefc2e19fc",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_5d7948fa62"
+    ],
+    "supersedes": "KN_69b9767cdf",
+    "created_at": 1790222705.8167837,
+    "updated_at": 1790222967.496289
+  },
+  {
+    "id": "KN_5d7948fa62",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_cbda75dfc6"
+    ],
+    "supersedes": "KN_aefc2e19fc",
+    "created_at": 1790222967.4842467,
+    "updated_at": 1790224145.8396611
+  },
+  {
+    "id": "KN_cbda75dfc6",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_40870ec4ba"
+    ],
+    "supersedes": "KN_5d7948fa62",
+    "created_at": 1790224145.8272173,
+    "updated_at": 1790224372.2644892
+  },
+  {
+    "id": "KN_40870ec4ba",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_a13cacaa86"
+    ],
+    "supersedes": "KN_cbda75dfc6",
+    "created_at": 1790224372.2509658,
+    "updated_at": 1790224633.918733
+  },
+  {
+    "id": "KN_a13cacaa86",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_5188f577be"
+    ],
+    "supersedes": "KN_40870ec4ba",
+    "created_at": 1790224633.904778,
+    "updated_at": 1790231721.9401946
+  },
+  {
+    "id": "KN_5188f577be",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_fecd63536e"
+    ],
+    "supersedes": "KN_a13cacaa86",
+    "created_at": 1790231721.9242291,
+    "updated_at": 1790231769.1614025
+  },
+  {
+    "id": "KN_fecd63536e",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_304d62f253"
+    ],
+    "supersedes": "KN_5188f577be",
+    "created_at": 1790231769.1446056,
+    "updated_at": 1790232214.6004996
+  },
+  {
+    "id": "KN_304d62f253",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_446c87fd0e"
+    ],
+    "supersedes": "KN_fecd63536e",
+    "created_at": 1790232214.5903747,
+    "updated_at": 1790234996.9530334
+  },
+  {
+    "id": "KN_446c87fd0e",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_effa3844a9"
+    ],
+    "supersedes": "KN_304d62f253",
+    "created_at": 1790234996.9366686,
+    "updated_at": 1790236669.9980745
+  },
+  {
+    "id": "KN_effa3844a9",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_ae074ef756"
+    ],
+    "supersedes": "KN_446c87fd0e",
+    "created_at": 1790236669.9819365,
+    "updated_at": 1790236855.358888
+  },
+  {
+    "id": "KN_ae074ef756",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_a511e78ddd"
+    ],
+    "supersedes": "KN_effa3844a9",
+    "created_at": 1790236855.3468502,
+    "updated_at": 1790237160.743295
+  },
+  {
+    "id": "KN_a511e78ddd",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_d45cec4b23"
+    ],
+    "supersedes": "KN_ae074ef756",
+    "created_at": 1790237160.7054687,
+    "updated_at": 1790240236.0851235
+  },
+  {
+    "id": "KN_d45cec4b23",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_a861f5c813"
+    ],
+    "supersedes": "KN_a511e78ddd",
+    "created_at": 1790240236.0534167,
+    "updated_at": 1790240887.4703264
+  },
+  {
+    "id": "KN_a861f5c813",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_8149cf70a0"
+    ],
+    "supersedes": "KN_d45cec4b23",
+    "created_at": 1790240887.4421241,
+    "updated_at": 1790247148.2313442
+  },
+  {
+    "id": "KN_8149cf70a0",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_efa4829186"
+    ],
+    "supersedes": "KN_a861f5c813",
+    "created_at": 1790247148.2065918,
+    "updated_at": 1790247543.9906623
+  },
+  {
+    "id": "KN_efa4829186",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_8c9e03c988"
+    ],
+    "supersedes": "KN_8149cf70a0",
+    "created_at": 1790247543.9748666,
+    "updated_at": 1790248297.377756
+  },
+  {
+    "id": "KN_8c9e03c988",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_46e339b46b"
+    ],
+    "supersedes": "KN_efa4829186",
+    "created_at": 1790248297.3535278,
+    "updated_at": 1790249137.7178504
+  },
+  {
+    "id": "KN_46e339b46b",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_0521715432"
+    ],
+    "supersedes": "KN_8c9e03c988",
+    "created_at": 1790249137.7014797,
+    "updated_at": 1790250249.874449
+  },
+  {
+    "id": "KN_0521715432",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_3865b595fe"
+    ],
+    "supersedes": "KN_46e339b46b",
+    "created_at": 1790250249.8433664,
+    "updated_at": 1790252248.093232
+  },
+  {
+    "id": "KN_3865b595fe",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_9a3a009fa6"
+    ],
+    "supersedes": "KN_0521715432",
+    "created_at": 1790252248.0677235,
+    "updated_at": 1790252496.996107
+  },
+  {
+    "id": "KN_9a3a009fa6",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_8aaf47455d"
+    ],
+    "supersedes": "KN_3865b595fe",
+    "created_at": 1790252496.9762619,
+    "updated_at": 1790252721.675979
+  },
+  {
+    "id": "KN_8aaf47455d",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_cbcde7a68c"
+    ],
+    "supersedes": "KN_9a3a009fa6",
+    "created_at": 1790252721.6582866,
+    "updated_at": 1790253075.2277308
+  },
+  {
+    "id": "KN_cbcde7a68c",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_f26fc4e5b6"
+    ],
+    "supersedes": "KN_8aaf47455d",
+    "created_at": 1790253075.1935816,
+    "updated_at": 1790253304.1338813
+  },
+  {
+    "id": "KN_f26fc4e5b6",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_eddfe870ca"
+    ],
+    "supersedes": "KN_cbcde7a68c",
+    "created_at": 1790253304.1192636,
+    "updated_at": 1790403109.9186218
+  },
+  {
+    "id": "KN_eddfe870ca",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_57b1dbfc15"
+    ],
+    "supersedes": "KN_f26fc4e5b6",
+    "created_at": 1790403109.8607445,
+    "updated_at": 1790495534.1897013
+  },
+  {
+    "id": "KN_57b1dbfc15",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_c2f5ae930c"
+    ],
+    "supersedes": "KN_eddfe870ca",
+    "created_at": 1790495534.1552398,
+    "updated_at": 1790495992.8112218
+  },
+  {
+    "id": "KN_c2f5ae930c",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_8f06a79849"
+    ],
+    "supersedes": "KN_57b1dbfc15",
+    "created_at": 1790495992.7820482,
+    "updated_at": 1790497781.2799509
+  },
+  {
+    "id": "KN_8f06a79849",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_df48be2aef"
+    ],
+    "supersedes": "KN_c2f5ae930c",
+    "created_at": 1790497781.255127,
+    "updated_at": 1790499236.6487665
+  },
+  {
+    "id": "KN_df48be2aef",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_dfdeb9d3c7"
+    ],
+    "supersedes": "KN_8f06a79849",
+    "created_at": 1790499236.6197002,
+    "updated_at": 1790503558.5132556
+  },
+  {
+    "id": "KN_dfdeb9d3c7",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_c32856fec8"
+    ],
+    "supersedes": "KN_df48be2aef",
+    "created_at": 1790503558.481361,
+    "updated_at": 1790517689.8203883
+  },
+  {
+    "id": "KN_c32856fec8",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_2c8b605edd"
+    ],
+    "supersedes": "KN_dfdeb9d3c7",
+    "created_at": 1790517689.7801647,
+    "updated_at": 1790518164.7578418
+  },
+  {
+    "id": "KN_2c8b605edd",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_35752fc82c"
+    ],
+    "supersedes": "KN_c32856fec8",
+    "created_at": 1790518164.7214053,
+    "updated_at": 1790518421.6382585
+  },
+  {
+    "id": "KN_35752fc82c",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_ab0cb0f4cc"
+    ],
+    "supersedes": "KN_2c8b605edd",
+    "created_at": 1790518421.5953202,
+    "updated_at": 1790519240.1053877
+  },
+  {
+    "id": "KN_ab0cb0f4cc",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_f85851f342"
+    ],
+    "supersedes": "KN_35752fc82c",
+    "created_at": 1790519240.070536,
+    "updated_at": 1790569281.7683718
+  },
+  {
+    "id": "KN_f85851f342",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_904bb91f8a"
+    ],
+    "supersedes": "KN_ab0cb0f4cc",
+    "created_at": 1790569281.7486067,
+    "updated_at": 1790576856.7057917
+  },
+  {
+    "id": "KN_904bb91f8a",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_1ba67949c7"
+    ],
+    "supersedes": "KN_f85851f342",
+    "created_at": 1790576856.6782784,
+    "updated_at": 1790577644.360521
+  },
+  {
+    "id": "KN_1ba67949c7",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_b2ae9378bc"
+    ],
+    "supersedes": "KN_904bb91f8a",
+    "created_at": 1790577644.33807,
+    "updated_at": 1790581046.841703
+  },
+  {
+    "id": "KN_b2ae9378bc",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "SUPERSEDED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation",
+      "superseded_by: KN_ec5341bbcc"
+    ],
+    "supersedes": "KN_1ba67949c7",
+    "created_at": 1790581046.8176737,
+    "updated_at": 1791294478.842153
+  },
+  {
+    "id": "KN_ec5341bbcc",
+    "key": "api_test_pref",
+    "value": "val_xyz",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "CONFIRMED",
+    "confidence": 1.0,
+    "source": "explicit_user_confirmation",
+    "evidence": [
+      "promoted_to_candidate: Repeated pattern ready for user confirmation",
+      "confirmed_by: explicit_user_confirmation"
+    ],
+    "supersedes": "KN_b2ae9378bc",
+    "created_at": 1791294478.807201,
+    "updated_at": 1791294478.851695
+  },
+  {
+    "id": "KN_6db9db4dae",
+    "key": "browser.preferred",
+    "value": "chrome",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "OBSERVED",
+    "confidence": 0.8,
+    "source": "direct_observation",
+    "evidence": [],
+    "supersedes": null,
+    "created_at": 1791296483.5636888,
+    "updated_at": 1791296483.5636888
+  },
+  {
+    "id": "KN_13fcb2301e",
+    "key": "browser.preferred",
+    "value": "chrome",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "OBSERVED",
+    "confidence": 0.8,
+    "source": "direct_observation",
+    "evidence": [],
+    "supersedes": null,
+    "created_at": 1791296499.3363318,
+    "updated_at": 1791296499.3363318
+  },
+  {
+    "id": "KN_1e93238e22",
+    "key": "browser.preferred",
+    "value": "chrome",
+    "category": "PREFERENCE",
+    "scope": "USER",
+    "scope_id": null,
+    "status": "OBSERVED",
+    "confidence": 0.8,
+    "source": "direct_observation",
+    "evidence": [],
+    "supersedes": null,
+    "created_at": 1791296708.3552566,
+    "updated_at": 1791296708.3552566
+  }
+]

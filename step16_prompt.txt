@@ -1,0 +1,172 @@
+<USER_REQUEST>
+==========================================================
+STEP 16 — PCA NATIVE DESKTOP APPLICATION
+==========================================================
+
+IMPORTANT PRODUCT DIRECTION
+
+The current PCA interface is served through a normal web browser.
+
+This is NOT the desired final UX.
+
+PCA should behave like a real Windows desktop application.
+
+The browser must become a CAPABILITY controlled by PCA,
+not the primary interface of PCA.
+
+The user experience must be:
+
+Double-click PCA.exe
+        ↓
+Native PCA application window
+        ↓
+User enters natural language
+        ↓
+PersonalBrain interprets
+        ↓
+PCA acts on Windows
+        ↓
+PCA verifies external state
+        ↓
+Result shown inside PCA window
+
+==========================================================
+GOAL
+==========================================================
+
+Replace the external-browser UI experience with a native
+desktop application shell while preserving the existing
+HTML/CSS/JS frontend and FastAPI backend.
+
+Preferred technology:
+
+PyWebView + system WebView2
+
+Do NOT rewrite the existing frontend in React/Qt/etc.
+
+Do NOT replace PersonalBrain architecture.
+
+==========================================================
+TARGET ARCHITECTURE
+==========================================================
+
+PCA.exe
+  |
+  +-- Native desktop window
+  |       |
+  |       +-- Existing PCA HTML/CSS/JS
+  |
+  +-- Internal FastAPI server
+  |
+  +-- PersonalBrain
+  |
+  +-- Hybrid Language Interpreter
+  |
+  +-- User Model
+  |
+  +-- Experience Engine
+  |
+  +-- Capability Registry
+  |
+  +-- Adaptive Controller
+
+The FastAPI server remains internal/local.
+
+The user should not need to manually open Chrome.
+
+==========================================================
+PART A — NATIVE WINDOW
+==========================================================
+
+Create:
+
+agent/runtime/desktop_app.py
+
+Use PyWebView or equivalent lightweight Windows webview
+wrapper.
+
+Requi
+<truncated 4917 bytes>
+
+==========================================================
+
+Build the actual EXE.
+
+Launch:
+
+dist/PCA/PCA.exe
+
+Verify:
+
+[1] native PCA window appears
+[2] no external Chrome opens for the PCA UI
+[3] health endpoint works internally
+[4] "buka notepad" works
+[5] "buka chrome" works
+[6] filesystem operation works
+[7] verification works
+[8] close application
+[9] process cleanup verified
+[10] exit code = 0
+
+==========================================================
+PART L — REGRESSION
+==========================================================
+
+Run:
+
+pytest tests
+
+Previous 500 tests must remain passing.
+
+Add native desktop tests and desktop launch tests.
+
+==========================================================
+PART M — REPORT
+==========================================================
+
+Create:
+
+step16-native-desktop-report.md
+
+Include:
+
+1. Native shell architecture
+2. Why external browser is no longer the primary UI
+3. Technology used
+4. Desktop lifecycle
+5. Chrome failure root cause
+6. Desktop launch verification
+7. EXE test
+8. Shutdown result
+9. Regression results
+10. Known limitations
+
+Do not claim desktop portability beyond what was actually tested.
+
+==========================================================
+SUCCESS CRITERIA
+==========================================================
+
+[ ] PCA opens as a native Windows application
+[ ] no external browser is required for PCA UI
+[ ] existing frontend is reused
+[ ] FastAPI remains internal
+[ ] Chrome launch works
+[ ] Notepad launch works
+[ ] Calculator launch works
+[ ] actual process verification works
+[ ] filesystem workflow works
+[ ] hybrid interpreter remains intact
+[ ] security boundaries remain intact
+[ ] EXE works
+[ ] shutdown exit code = 0
+[ ] no orphan processes
+[ ] pytest regression passes
+
+STOP AFTER STEP 16.
+==========================================================
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-09-27T16:48:44+07:00.
+</ADDITIONAL_METADATA>

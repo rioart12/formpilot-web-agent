@@ -1,0 +1,555 @@
+{
+  "metrics": {
+    "run_id": "B1_F5_02_s2_732768",
+    "agent_id": "B1",
+    "form_id": "F5_02",
+    "category": "F5",
+    "random_seed": 2,
+    "task_success": false,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 2,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 35,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 35,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": "E4",
+    "error_description": "Infinite loop detected: repeated identical action with no state change.",
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "d1a3cceeef8f44c0",
+      "action": {
+        "op": "fill",
+        "target": "account_email",
+        "value": "dev@startup.io"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923733.7058036,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'account_email' from user profile."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "ca4f8eb128ded82a",
+      "action": {
+        "op": "select",
+        "target": "billing_period",
+        "value": "Annual"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923734.2841656,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'billing_period' from user profile."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923734.8142266,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923735.2802439,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 4,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923735.9074135,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 5,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923736.422405,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 6,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923737.0544353,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 7,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923737.5342996,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 8,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923738.0439298,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 9,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923738.513699,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 10,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923739.0339003,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 11,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923739.5868828,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 12,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923740.1033514,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 13,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923740.5345643,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 14,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923741.0652785,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 15,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923741.626011,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 16,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923742.1855037,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 17,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923742.6855204,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 18,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923743.1939373,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 19,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923743.636948,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 20,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923744.17557,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 21,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923744.7049856,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 22,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923745.245574,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 23,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923745.7302983,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 24,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923746.2654512,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 25,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923746.796293,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 26,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923747.3112278,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 27,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923747.9068606,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 28,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923748.4149718,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 29,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923748.9995992,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 30,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923749.5454998,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 31,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923750.0001936,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 32,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923750.5117385,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 33,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923750.9934547,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    },
+    {
+      "run_id": "B1_F5_02_s2_732768",
+      "agent": "B1",
+      "step": 34,
+      "observation_hash": "d4f57c73696c52ab",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923751.5278394,
+      "state_changed": false,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

@@ -1,0 +1,14 @@
+{
+  "form_id": "F1_03",
+  "category": "F1",
+  "file_name": "f1_03_profile_settings.html",
+  "title": "User Profile Settings",
+  "task_instruction": "Configure user profile settings with username, display name, timezone, and language.",
+  "user_profile": {
+    "username": "charlie99",
+    "display_name": "Charlie Brown",
+    "timezone": "EST",
+    "language": "en"
+  },
+  "dependencies": []
+}

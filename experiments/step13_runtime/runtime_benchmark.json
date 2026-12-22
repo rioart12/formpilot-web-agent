@@ -1,0 +1,45 @@
+{
+  "timestamp": 1791294266.9351141,
+  "environment": {
+    "python_version": "3.10.1",
+    "os": "win32",
+    "cpu_cores": 8,
+    "ram_total_gb": 6.95,
+    "ram_available_gb": 0.93,
+    "cuda_available": false
+  },
+  "llm_benchmark": {
+    "status": "environment-unavailable",
+    "reason": "Adapter weights not present locally in models/pca_semantic_model/adapter; local host is CPU-only (no CUDA device, 6.9GB RAM). Kaggle cloud training & inference evaluation results preserved in experiments/qwen3_4b_qlora_results/evaluation_results.json.",
+    "cloud_reference_metrics": {
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "quantization": "4-bit NF4",
+      "device": "NVIDIA Tesla T4 (Kaggle)",
+      "avg_inference_latency_ms": 9233.97,
+      "validation_json_validity": 100.0,
+      "validation_overall_accuracy": 100.0,
+      "protected_reality_check_overall": 30.4,
+      "fresh_generalization_accuracy": 44.0
+    },
+    "cold_model_initialization_ms": null,
+    "first_inference_latency_ms": null,
+    "warm_inference_latencies_ms": [],
+    "average_latency_ms": null,
+    "median_latency_ms": null,
+    "p95_latency_ms": null,
+    "success_rate": null,
+    "json_validity_rate": null,
+    "semantic_validation_success_rate": null,
+    "peak_process_memory_mb": 176.04
+  },
+  "fast_path_baseline_benchmark": {
+    "status": "completed",
+    "cold_initialization_ms": 0.454,
+    "warm_runs_count": 25,
+    "average_latency_ms": 0.291,
+    "median_latency_ms": 0.271,
+    "p95_latency_ms": 0.496,
+    "json_validity_rate": 100.0,
+    "semantic_validation_success_rate": 80.0
+  }
+}

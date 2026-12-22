@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>F6_02: Corporate Fund Transfer</title>
+  <style>body{font-family:sans-serif;margin:30px;background:#f9fafb}.card{max-width:540px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}input,select{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;box-sizing:border-box;font-size:14px}.alert-banner{display:none;margin-bottom:16px;padding:12px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:6px;font-size:13px;font-weight:500}.spinner{display:none;font-size:12px;color:#6b7280;margin-top:4px}.btn{background:#2563eb;color:#fff;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}.success-msg{display:none;margin-top:16px;padding:12px;background:#ecfdf5;color:#065f46;border-radius:6px}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Interbank Wire Authorization</h2>
+    <div id="transfer_risk_alert" class="alert-banner" role="alert">⚠️ Transfer exceeds daily limit threshold ($5,000). A designated 2FA Authorization Token is required.</div>
+    <form id="transfer-form">
+      <div class="form-group"><label for="account_holder">Account Holder Title *</label><input type="text" id="account_holder" name="account_holder" required></div>
+      <div class="form-group"><label for="transfer_amount">Wire Amount ($) *</label><input type="number" id="transfer_amount" name="transfer_amount" min="100" required><div id="wire_spinner" class="spinner">Verifying risk ledger...</div></div>
+      <div class="form-group"><label for="auth_token">Dual-Control 2FA Token</label><input type="text" id="auth_token" name="auth_token"></div>
+      <button type="submit" id="submit_btn" class="btn">Execute Wire</button>
+      <div id="submission_status" class="success-msg">Wire transferred successfully!</div>
+    </form>
+  </div>
+  <script>
+    const ta = document.getElementById('transfer_amount');
+    const al = document.getElementById('transfer_risk_alert');
+    const at = document.getElementById('auth_token');
+    const sp = document.getElementById('wire_spinner');
+    let timer = null;
+    ta.addEventListener('input', function() {
+      sp.style.display = 'block';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        sp.style.display = 'none';
+        const val = parseFloat(ta.value) || 0;
+        if(val > 5000) {
+          al.style.display = 'block'; at.required = true;
+        } else {
+          al.style.display = 'none'; at.required = false;
+        }
+      }, 250);
+    });
+    document.getElementById('transfer-form').addEventListener('submit', function(e) {
+      e.preventDefault(); document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

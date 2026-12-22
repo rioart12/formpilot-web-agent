@@ -1,0 +1,39 @@
+{
+  "form_id": "F3_01",
+  "category": "F3",
+  "file_name": "f3_01_tax_residency.html",
+  "title": "Tax Residency Declaration",
+  "task_instruction": "Submit expatriate tax return with filer name, foreign TIN, and treaty country.",
+  "user_profile": {
+    "filer_name": "Helena Vance",
+    "residency_status": "Expatriate",
+    "foreign_tin": "DE-9948271",
+    "tax_treaty_country": "Germany"
+  },
+  "dependencies": [
+    {
+      "source": "residency_status",
+      "condition_value": "Expatriate",
+      "effect": "REVEALS",
+      "target": "foreign_tin"
+    },
+    {
+      "source": "residency_status",
+      "condition_value": "Expatriate",
+      "effect": "REVEALS",
+      "target": "tax_treaty_country"
+    },
+    {
+      "source": "residency_status",
+      "condition_value": "Expatriate",
+      "effect": "REQUIRES",
+      "target": "foreign_tin"
+    },
+    {
+      "source": "residency_status",
+      "condition_value": "Expatriate",
+      "effect": "REQUIRES",
+      "target": "tax_treaty_country"
+    }
+  ]
+}

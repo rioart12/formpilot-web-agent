@@ -1,0 +1,39 @@
+{
+  "form_id": "F3_02",
+  "category": "F3",
+  "file_name": "f3_02_software_license.html",
+  "title": "Enterprise Cloud Provisioning",
+  "task_instruction": "Provision Enterprise license with org name, SSO domain, and SAML metadata URL.",
+  "user_profile": {
+    "org_name": "Acme Corp",
+    "license_type": "Enterprise",
+    "sso_domain": "sso.acme.com",
+    "saml_cert_url": "https://sso.acme.com/metadata.xml"
+  },
+  "dependencies": [
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "REVEALS",
+      "target": "sso_domain"
+    },
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "REVEALS",
+      "target": "saml_cert_url"
+    },
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "REQUIRES",
+      "target": "sso_domain"
+    },
+    {
+      "source": "license_type",
+      "condition_value": "Enterprise",
+      "effect": "DISABLES",
+      "target": "single_user_key"
+    }
+  ]
+}

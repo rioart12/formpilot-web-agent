@@ -1,0 +1,105 @@
+{
+  "metrics": {
+    "run_id": "B1_F2_03_s2_651499",
+    "agent_id": "B1",
+    "form_id": "F2_03",
+    "category": "F2",
+    "random_seed": 2,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 4,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B1_F2_03_s2_651499",
+      "agent": "B1",
+      "step": 0,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "fill",
+        "target": "patient_name",
+        "value": "Franklin Wright"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923652.2721379,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'patient_name' from user profile."
+    },
+    {
+      "run_id": "B1_F2_03_s2_651499",
+      "agent": "B1",
+      "step": 1,
+      "observation_hash": "9cf22713f1b89617",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": "Yes"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923652.8573983,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'has_chronic_condition' from user profile."
+    },
+    {
+      "run_id": "B1_F2_03_s2_651499",
+      "agent": "B1",
+      "step": 2,
+      "observation_hash": "16fd15f2dc095b4a",
+      "action": {
+        "op": "fill",
+        "target": "condition_details",
+        "value": "Asthma"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923653.452001,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'condition_details' from user profile."
+    },
+    {
+      "run_id": "B1_F2_03_s2_651499",
+      "agent": "B1",
+      "step": 3,
+      "observation_hash": "d50c10518a610e62",
+      "action": {
+        "op": "fill",
+        "target": "primary_physician",
+        "value": "Dr. Sarah Connor"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923654.0221314,
+      "state_changed": true,
+      "rationale": "Filling visible required field 'primary_physician' from user profile."
+    },
+    {
+      "run_id": "B1_F2_03_s2_651499",
+      "agent": "B1",
+      "step": 4,
+      "observation_hash": "a79f81e990d72c57",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923654.6258771,
+      "state_changed": true,
+      "rationale": "Submitting form."
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

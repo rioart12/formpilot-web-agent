@@ -1,0 +1,27 @@
+{
+  "form_id": "F6_03",
+  "category": "F6",
+  "file_name": "f6_03_credit_limit.html",
+  "title": "Revolving Credit Limit Request",
+  "task_instruction": "Request $40,000 credit limit with SSN, income $50,000, and tax doc ID.",
+  "user_profile": {
+    "applicant_ssn_last4": "4491",
+    "annual_income": "50000",
+    "requested_limit": "40000",
+    "proof_of_income_doc": "IRS-1040-TRANSCRIPT"
+  },
+  "dependencies": [
+    {
+      "source": "requested_limit",
+      "condition_value": "40000",
+      "effect": "REQUIRES",
+      "target": "proof_of_income_doc"
+    },
+    {
+      "source": "requested_limit",
+      "condition_value": "40000",
+      "effect": "CHANGES_VALIDATION",
+      "target": "proof_of_income_doc"
+    }
+  ]
+}

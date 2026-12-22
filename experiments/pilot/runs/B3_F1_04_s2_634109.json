@@ -1,0 +1,338 @@
+{
+  "metrics": {
+    "run_id": "B3_F1_04_s2_634109",
+    "agent_id": "B3",
+    "form_id": "F1_04",
+    "category": "F1",
+    "random_seed": 2,
+    "task_success": true,
+    "dependency_precision": 1.0,
+    "dependency_recall": 1.0,
+    "dependency_f1": 1.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 20,
+    "backtracking_count": 7,
+    "probe_cost": 16,
+    "completion_steps": 20,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "fill",
+        "target": "attendee_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923635.4332414,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "fill",
+        "target": "attendee_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923635.4332414,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 2,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "fill",
+        "target": "attendee_email",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923636.4874027,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "fill",
+        "target": "attendee_email",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923636.4874027,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "fill",
+        "target": "attendee_email",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923637.520045,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 5,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "fill",
+        "target": "attendee_email",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923637.520045,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 6,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "select",
+        "target": "tshirt_size",
+        "value": "S"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923638.590745,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 7,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "select",
+        "target": "tshirt_size",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923638.590745,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 8,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "select",
+        "target": "dietary_preference",
+        "value": "Vegetarian"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923639.5919743,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 9,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "select",
+        "target": "dietary_preference",
+        "value": "None"
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923639.5919743,
+      "state_changed": false,
+      "rationale": "Restore prior value 'None' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 10,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "select",
+        "target": "dietary_preference",
+        "value": "GlutenFree"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923640.6294477,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 11,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "select",
+        "target": "dietary_preference",
+        "value": "None"
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923640.6294477,
+      "state_changed": false,
+      "rationale": "Restore prior value 'None' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 12,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "select",
+        "target": "dietary_preference",
+        "value": "GlutenFree"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923641.851819,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 13,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "select",
+        "target": "dietary_preference",
+        "value": "None"
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923641.851819,
+      "state_changed": false,
+      "rationale": "Restore prior value 'None' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 14,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "select",
+        "target": "dietary_preference",
+        "value": "Vegan"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923642.8677206,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 15,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "select",
+        "target": "dietary_preference",
+        "value": "None"
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923642.8677206,
+      "state_changed": false,
+      "rationale": "Restore prior value 'None' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 16,
+      "observation_hash": "2838728142a0a91f",
+      "action": {
+        "op": "fill",
+        "target": "attendee_name",
+        "value": "Diana Prince"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923643.4021559,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 17,
+      "observation_hash": "0d5bc2774368e58f",
+      "action": {
+        "op": "fill",
+        "target": "attendee_email",
+        "value": "diana@themyscira.org"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923643.8693764,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 18,
+      "observation_hash": "afe808d3fb0e9658",
+      "action": {
+        "op": "select",
+        "target": "tshirt_size",
+        "value": "M"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923644.293356,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "B3_F1_04_s2_634109",
+      "agent": "B3",
+      "step": 19,
+      "observation_hash": "ba7b104f5a6dd881",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789923644.7734854,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

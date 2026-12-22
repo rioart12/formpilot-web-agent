@@ -1,0 +1,1 @@
+{"event_type": "METADATA", "run_id": "SMOKE_NoProbe_D5_01_843077", "agent_name": "NoProbe", "form_id": "D5_01", "task_id": "TASK_D5_01", "random_seed": 42, "model_provider": "mock", "model_name": "default", "temperature": 0.0, "max_tokens": 1024, "max_steps": 40, "exploration_budget": 12, "browser_version": "Playwright/Chromium", "benchmark_version": "1.0.0"}

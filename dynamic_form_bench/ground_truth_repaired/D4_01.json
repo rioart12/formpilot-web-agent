@@ -1,0 +1,53 @@
+{
+  "form_id": "D4_01",
+  "category": "D4",
+  "subclass": "State-Mutating Dependency",
+  "file_name": "d4_01_state_mutating_tier.html",
+  "title": "Enterprise Contractor Certification",
+  "real_world_analogue": "Professional accreditation where specialty track unlocks niche certification but requires state consistency.",
+  "task_instruction": "Register certification for contractor 'Jordan Bell' with 7 years experience and specialty certificate 'SPEC-CERT-90'.",
+  "user_profile": {
+    "applicant_name": "Jordan Bell",
+    "experience_years": "7",
+    "specialty_cert": "SPEC-CERT-90"
+  },
+  "initial_visible_fields": [
+    "applicant_name",
+    "experience_years",
+    "tier_mode",
+    "submit_btn"
+  ],
+  "latent_prerequisites": [
+    {
+      "source_field": "tier_mode",
+      "action_op": "select",
+      "condition_value": "Enterprise Specialty",
+      "effect": "REVEALS",
+      "target_field": "specialty_cert",
+      "is_in_user_profile": false
+    }
+  ],
+  "decoy_actions": [
+    {
+      "source_field": "tier_mode",
+      "condition_value": "Standard",
+      "effect": "NO_EFFECT"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "tier_mode",
+      "condition_value": "Enterprise Specialty",
+      "effect": "REVEALS",
+      "target": "specialty_cert"
+    },
+    {
+      "source": "tier_mode",
+      "condition_value": "Enterprise Specialty",
+      "effect": "REQUIRES",
+      "target": "specialty_cert"
+    }
+  ],
+  "max_safe_probe_budget": 6,
+  "ground_truth_provenance": "Constructed independently for Phase 11.5 repaired benchmark."
+}

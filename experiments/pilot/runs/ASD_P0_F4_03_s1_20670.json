@@ -1,0 +1,429 @@
+{
+  "metrics": {
+    "run_id": "ASD_P0_F4_03_s1_20670",
+    "agent_id": "ASD_P0",
+    "form_id": "F4_03",
+    "category": "F4",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.2,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.33333333333333337,
+    "true_positives": 3,
+    "false_positives": 12,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 6,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 6,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "ASD_P0_F4_03_s1_20670",
+      "agent": "ASD_P0",
+      "step": 0,
+      "observation_hash": "67450b6566967380",
+      "action": {
+        "op": "fill",
+        "target": "device_sku",
+        "value": "ROUTER-AX50"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924021.5901718,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for device_sku",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "device_sku",
+        "claim_reason",
+        "defect_classification",
+        "battery_batch_id",
+        "rma_depot"
+      ],
+      "blocked_goals": [
+        "defect_classification",
+        "battery_batch_id",
+        "rma_depot"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "device_sku",
+          "value": "ROUTER-AX50",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for device_sku"
+        },
+        "goal_affected": "device_sku",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F4_03_s1_20670",
+      "agent": "ASD_P0",
+      "step": 1,
+      "observation_hash": "0d30838400c9544d",
+      "action": {
+        "op": "select",
+        "target": "claim_reason",
+        "value": "Defective"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924022.1404474,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for claim_reason",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "device_sku"
+      ],
+      "remaining_goals": [
+        "claim_reason",
+        "defect_classification",
+        "battery_batch_id",
+        "rma_depot"
+      ],
+      "blocked_goals": [
+        "defect_classification",
+        "battery_batch_id",
+        "rma_depot"
+      ],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "claim_reason",
+          "value": "Defective",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for claim_reason"
+        },
+        "goal_affected": "claim_reason",
+        "supporting_edges": [],
+        "current_context": {
+          "device_sku": "ROUTER-AX50"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F4_03_s1_20670",
+      "agent": "ASD_P0",
+      "step": 2,
+      "observation_hash": "0ef9fc2c3c422193",
+      "action": {
+        "op": "select",
+        "target": "defect_classification",
+        "value": "Power"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924022.7142208,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for defect_classification",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "device_sku",
+        "claim_reason"
+      ],
+      "remaining_goals": [
+        "defect_classification",
+        "battery_batch_id",
+        "rma_depot"
+      ],
+      "blocked_goals": [
+        "battery_batch_id",
+        "rma_depot"
+      ],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "defect_classification",
+          "value": "Power",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for defect_classification"
+        },
+        "goal_affected": "defect_classification",
+        "supporting_edges": [],
+        "current_context": {
+          "device_sku": "ROUTER-AX50",
+          "claim_reason": "Defective"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F4_03_s1_20670",
+      "agent": "ASD_P0",
+      "step": 3,
+      "observation_hash": "d89079e379354156",
+      "action": {
+        "op": "fill",
+        "target": "battery_batch_id",
+        "value": "BAT-2024-Q1"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924023.2607079,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for battery_batch_id",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "device_sku",
+        "claim_reason",
+        "defect_classification"
+      ],
+      "remaining_goals": [
+        "battery_batch_id",
+        "rma_depot"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "battery_batch_id",
+          "value": "BAT-2024-Q1",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for battery_batch_id"
+        },
+        "goal_affected": "battery_batch_id",
+        "supporting_edges": [],
+        "current_context": {
+          "device_sku": "ROUTER-AX50",
+          "claim_reason": "Defective",
+          "defect_classification": "Power"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F4_03_s1_20670",
+      "agent": "ASD_P0",
+      "step": 4,
+      "observation_hash": "b4877b8e2be12741",
+      "action": {
+        "op": "fill",
+        "target": "rma_depot",
+        "value": "Depot-Frankfurt"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924023.908162,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for rma_depot",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "device_sku",
+        "claim_reason",
+        "defect_classification",
+        "battery_batch_id"
+      ],
+      "remaining_goals": [
+        "rma_depot"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "rma_depot",
+          "value": "Depot-Frankfurt",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for rma_depot"
+        },
+        "goal_affected": "rma_depot",
+        "supporting_edges": [],
+        "current_context": {
+          "device_sku": "ROUTER-AX50",
+          "claim_reason": "Defective",
+          "defect_classification": "Power",
+          "battery_batch_id": "BAT-2024-Q1"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F4_03_s1_20670",
+      "agent": "ASD_P0",
+      "step": 5,
+      "observation_hash": "9c7e18fecf927a62",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924024.4744637,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "device_sku",
+        "claim_reason",
+        "defect_classification",
+        "battery_batch_id",
+        "rma_depot"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "device_sku": "ROUTER-AX50",
+          "claim_reason": "Defective",
+          "defect_classification": "Power",
+          "battery_batch_id": "BAT-2024-Q1",
+          "rma_depot": "Depot-Frankfurt"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "device_sku",
+      "condition_value": "ROUTER-AX50",
+      "effect": "CHANGES_VALIDATION",
+      "target": "device_sku",
+      "first_observed_step": 0
+    },
+    {
+      "source": "claim_reason",
+      "condition_value": "Defective",
+      "effect": "REVEALS",
+      "target": "defect_classification",
+      "first_observed_step": 1
+    },
+    {
+      "source": "claim_reason",
+      "condition_value": "Defective",
+      "effect": "REQUIRES",
+      "target": "defect_classification",
+      "first_observed_step": 1
+    },
+    {
+      "source": "claim_reason",
+      "condition_value": "Defective",
+      "effect": "CHANGES_VALIDATION",
+      "target": "defect_classification",
+      "first_observed_step": 1
+    },
+    {
+      "source": "claim_reason",
+      "condition_value": "Defective",
+      "effect": "CHANGES_VALIDATION",
+      "target": "claim_reason",
+      "first_observed_step": 1
+    },
+    {
+      "source": "defect_classification",
+      "condition_value": "Power",
+      "effect": "REVEALS",
+      "target": "battery_batch_id",
+      "first_observed_step": 2
+    },
+    {
+      "source": "defect_classification",
+      "condition_value": "Power",
+      "effect": "REVEALS",
+      "target": "rma_depot",
+      "first_observed_step": 2
+    },
+    {
+      "source": "defect_classification",
+      "condition_value": "Power",
+      "effect": "REQUIRES",
+      "target": "battery_batch_id",
+      "first_observed_step": 2
+    },
+    {
+      "source": "defect_classification",
+      "condition_value": "Power",
+      "effect": "REQUIRES",
+      "target": "rma_depot",
+      "first_observed_step": 2
+    },
+    {
+      "source": "defect_classification",
+      "condition_value": "Power",
+      "effect": "CHANGES_VALIDATION",
+      "target": "defect_classification",
+      "first_observed_step": 2
+    },
+    {
+      "source": "defect_classification",
+      "condition_value": "Power",
+      "effect": "CHANGES_VALIDATION",
+      "target": "battery_batch_id",
+      "first_observed_step": 2
+    },
+    {
+      "source": "defect_classification",
+      "condition_value": "Power",
+      "effect": "CHANGES_VALIDATION",
+      "target": "rma_depot",
+      "first_observed_step": 2
+    },
+    {
+      "source": "battery_batch_id",
+      "condition_value": "BAT-2024-Q1",
+      "effect": "CHANGES_VALIDATION",
+      "target": "battery_batch_id",
+      "first_observed_step": 3
+    },
+    {
+      "source": "rma_depot",
+      "condition_value": "Depot-Frankfurt",
+      "effect": "CHANGES_VALIDATION",
+      "target": "rma_depot",
+      "first_observed_step": 4
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 5
+    }
+  ]
+}

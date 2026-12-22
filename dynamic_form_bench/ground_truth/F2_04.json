@@ -1,0 +1,39 @@
+{
+  "form_id": "F2_04",
+  "category": "F2",
+  "file_name": "f2_04_membership_tier.html",
+  "title": "Club Membership Enrollment",
+  "task_instruction": "Enroll in club as VIP Executive with member name, concierge desk, and lounge pass.",
+  "user_profile": {
+    "member_name": "George Sterling",
+    "membership_tier": "VIP",
+    "concierge_preference": "West Wing Desk",
+    "lounge_pass_id": "VIP-9941"
+  },
+  "dependencies": [
+    {
+      "source": "membership_tier",
+      "condition_value": "VIP",
+      "effect": "REVEALS",
+      "target": "concierge_preference"
+    },
+    {
+      "source": "membership_tier",
+      "condition_value": "VIP",
+      "effect": "REVEALS",
+      "target": "lounge_pass_id"
+    },
+    {
+      "source": "membership_tier",
+      "condition_value": "VIP",
+      "effect": "REQUIRES",
+      "target": "concierge_preference"
+    },
+    {
+      "source": "membership_tier",
+      "condition_value": "VIP",
+      "effect": "REQUIRES",
+      "target": "lounge_pass_id"
+    }
+  ]
+}

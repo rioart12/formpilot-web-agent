@@ -1,0 +1,47 @@
+{
+  "id": "SCN_009",
+  "name": "Move File to Research",
+  "category": "B_FILESYSTEM",
+  "command": "Pindahkan file data.txt ke Research",
+  "input_mode": "text",
+  "preconditions": [
+    {
+      "type": "create_file",
+      "path": "data.txt",
+      "content": "Dataset awal"
+    },
+    {
+      "type": "create_dir",
+      "path": "Research"
+    }
+  ],
+  "expected": {
+    "intent": "MOVE",
+    "capability": "filesystem",
+    "subtasks_min": 1,
+    "subtasks_max": 1,
+    "external_state": {
+      "moved_from": "data.txt",
+      "moved_to": "Research/data.txt"
+    },
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [
+    {
+      "type": "delete_path",
+      "path": "data.txt"
+    },
+    {
+      "type": "delete_path",
+      "path": "Research"
+    }
+  ],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

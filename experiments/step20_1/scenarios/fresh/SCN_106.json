@@ -1,0 +1,27 @@
+{
+  "id": "SCN_106",
+  "name": "Fresh Terminal Git Version Check",
+  "category": "C_TERMINAL",
+  "command": "Cek git",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "TERMINAL_EXEC",
+    "capability": "terminal",
+    "subtasks_min": 1,
+    "subtasks_max": 1,
+    "external_state": {
+      "stdout_contains": "git"
+    },
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": null,
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [],
+  "is_fresh": true,
+  "paired_scenario_id": null
+}

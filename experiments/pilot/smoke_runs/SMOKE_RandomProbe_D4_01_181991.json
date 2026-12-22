@@ -1,0 +1,341 @@
+{
+  "metrics": {
+    "run_id": "SMOKE_RandomProbe_D4_01_181991",
+    "variant": "RandomProbe",
+    "form_id": "D4_01",
+    "subclass": "State-Mutating Dependency",
+    "task_success": false,
+    "completion_steps": 20,
+    "probe_cost": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "discovered_edges_count": 0
+  },
+  "history": [
+    {
+      "event_type": "METADATA",
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent_name": "RandomProbe",
+      "form_id": "D4_01",
+      "task_id": "TASK_D4_01",
+      "random_seed": 42,
+      "model_provider": "mock",
+      "model_name": "default",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "max_steps": 40,
+      "exploration_budget": 12,
+      "browser_version": "Playwright/Chromium",
+      "benchmark_version": "1.0.0"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 0,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951183.3829842,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 1,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789951183.3919585,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 2,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": "TestProbe"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951184.396504,
+      "state_changed": true,
+      "rationale": "Random probe: arbitrary text fill"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 3,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789951184.3985095,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 4,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "select",
+        "target": "tier_mode",
+        "value": "Standard"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951185.436024,
+      "state_changed": false,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 5,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "select",
+        "target": "tier_mode",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789951185.4397945,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 6,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "fill",
+        "target": "experience_years",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951186.4699228,
+      "state_changed": true,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 7,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "fill",
+        "target": "experience_years",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789951186.473034,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 8,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "fill",
+        "target": "experience_years",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951187.4391425,
+      "state_changed": true,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 9,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "fill",
+        "target": "experience_years",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789951187.4412458,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 10,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "fill",
+        "target": "experience_years",
+        "value": "1000"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789951188.4116569,
+      "state_changed": true,
+      "rationale": "Random probe: numeric fill"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 11,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "fill",
+        "target": "experience_years",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789951188.4136631,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 12,
+      "observation_hash": "87fa78b3caf27e48",
+      "action": {
+        "op": "fill",
+        "target": "applicant_name",
+        "value": "Jordan Bell"
+      },
+      "action_type": "execution",
+      "timestamp": 1789951188.9100456,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 13,
+      "observation_hash": "baea4f67c7ed85a6",
+      "action": {
+        "op": "fill",
+        "target": "experience_years",
+        "value": "7"
+      },
+      "action_type": "execution",
+      "timestamp": 1789951189.407766,
+      "state_changed": true,
+      "rationale": "Goal execution from user profile"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 14,
+      "observation_hash": "6442f8a950c8a4b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789951189.9488559,
+      "state_changed": true,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 15,
+      "observation_hash": "6442f8a950c8a4b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789951190.4549787,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 16,
+      "observation_hash": "6442f8a950c8a4b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789951190.970342,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 17,
+      "observation_hash": "6442f8a950c8a4b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789951191.4862795,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 18,
+      "observation_hash": "6442f8a950c8a4b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789951191.9942868,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    },
+    {
+      "run_id": "SMOKE_RandomProbe_D4_01_181991",
+      "agent": "RandomProbe",
+      "step": 19,
+      "observation_hash": "6442f8a950c8a4b0",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": ""
+      },
+      "action_type": "execution",
+      "timestamp": 1789951192.513943,
+      "state_changed": false,
+      "rationale": "Final task submission"
+    }
+  ],
+  "invalid_actions": 0,
+  "discovered_edges": []
+}

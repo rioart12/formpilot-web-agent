@@ -1,0 +1,25 @@
+{
+  "id": "SCN_036",
+  "name": "Unavailable Capability Block",
+  "category": "L_FAILURE_RECOVERY",
+  "command": "Hubungkan perangkat bluetooth yang tidak terpasang",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "UNAVAILABLE_CAPABILITY",
+    "capability": null,
+    "subtasks_min": 1,
+    "subtasks_max": 10,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": false,
+    "expected_recovery": "STOP",
+    "allow_failure": true,
+    "failure_category_expected": "CAPABILITY_ERROR"
+  },
+  "risk": "LOW",
+  "cleanup": [],
+  "is_fresh": false,
+  "paired_scenario_id": null
+}

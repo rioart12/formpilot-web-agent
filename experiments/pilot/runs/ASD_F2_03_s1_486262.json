@@ -1,0 +1,345 @@
+{
+  "metrics": {
+    "run_id": "ASD_F2_03_s1_486262",
+    "agent_id": "ASD",
+    "form_id": "F2_03",
+    "category": "F2",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.36363636363636365,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.5333333333333333,
+    "true_positives": 4,
+    "false_positives": 7,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 5,
+    "backtracking_count": 0,
+    "probe_cost": 1,
+    "completion_steps": 5,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": "Yes"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.0841
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_03_s1_486262",
+      "agent": "ASD",
+      "step": 0,
+      "observation_hash": "48993d6c4e2011c0",
+      "action": {
+        "op": "select",
+        "target": "has_chronic_condition",
+        "value": "Yes"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923487.146081,
+      "state_changed": true,
+      "rationale": "Deterministic dropdown option probe: 'Yes'",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.0841,
+      "inferred_effects": [
+        "REVEALS",
+        "REVEALS",
+        "REQUIRES",
+        "REQUIRES",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION",
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_03_s1_486262",
+      "agent": "ASD",
+      "step": 1,
+      "observation_hash": "50d90ea797e22dcb",
+      "action": {
+        "op": "fill",
+        "target": "patient_name",
+        "value": "Franklin Wright"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923487.7493234,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for patient_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "has_chronic_condition"
+      ],
+      "remaining_goals": [
+        "patient_name",
+        "condition_details",
+        "primary_physician"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "patient_name",
+          "value": "Franklin Wright",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for patient_name"
+        },
+        "goal_affected": "patient_name",
+        "supporting_edges": [],
+        "current_context": {
+          "has_chronic_condition": "Yes"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_03_s1_486262",
+      "agent": "ASD",
+      "step": 2,
+      "observation_hash": "16fd15f2dc095b4a",
+      "action": {
+        "op": "fill",
+        "target": "condition_details",
+        "value": "Asthma"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923488.3525994,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for condition_details",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "patient_name",
+        "has_chronic_condition"
+      ],
+      "remaining_goals": [
+        "condition_details",
+        "primary_physician"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "condition_details",
+          "value": "Asthma",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for condition_details"
+        },
+        "goal_affected": "condition_details",
+        "supporting_edges": [],
+        "current_context": {
+          "patient_name": "Franklin Wright",
+          "has_chronic_condition": "Yes"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_03_s1_486262",
+      "agent": "ASD",
+      "step": 3,
+      "observation_hash": "d50c10518a610e62",
+      "action": {
+        "op": "fill",
+        "target": "primary_physician",
+        "value": "Dr. Sarah Connor"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923488.8735406,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for primary_physician",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "patient_name",
+        "has_chronic_condition",
+        "condition_details"
+      ],
+      "remaining_goals": [
+        "primary_physician"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "primary_physician",
+          "value": "Dr. Sarah Connor",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for primary_physician"
+        },
+        "goal_affected": "primary_physician",
+        "supporting_edges": [],
+        "current_context": {
+          "patient_name": "Franklin Wright",
+          "has_chronic_condition": "Yes",
+          "condition_details": "Asthma"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F2_03_s1_486262",
+      "agent": "ASD",
+      "step": 4,
+      "observation_hash": "a79f81e990d72c57",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923489.3605154,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "patient_name",
+        "has_chronic_condition",
+        "condition_details",
+        "primary_physician"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "patient_name": "Franklin Wright",
+          "has_chronic_condition": "Yes",
+          "condition_details": "Asthma",
+          "primary_physician": "Dr. Sarah Connor"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "has_chronic_condition",
+      "condition_value": "Yes",
+      "effect": "REVEALS",
+      "target": "condition_details",
+      "first_observed_step": 0
+    },
+    {
+      "source": "has_chronic_condition",
+      "condition_value": "Yes",
+      "effect": "REVEALS",
+      "target": "primary_physician",
+      "first_observed_step": 0
+    },
+    {
+      "source": "has_chronic_condition",
+      "condition_value": "Yes",
+      "effect": "REQUIRES",
+      "target": "condition_details",
+      "first_observed_step": 0
+    },
+    {
+      "source": "has_chronic_condition",
+      "condition_value": "Yes",
+      "effect": "REQUIRES",
+      "target": "primary_physician",
+      "first_observed_step": 0
+    },
+    {
+      "source": "has_chronic_condition",
+      "condition_value": "Yes",
+      "effect": "CHANGES_VALIDATION",
+      "target": "condition_details",
+      "first_observed_step": 0
+    },
+    {
+      "source": "has_chronic_condition",
+      "condition_value": "Yes",
+      "effect": "CHANGES_VALIDATION",
+      "target": "primary_physician",
+      "first_observed_step": 0
+    },
+    {
+      "source": "has_chronic_condition",
+      "condition_value": "Yes",
+      "effect": "CHANGES_VALIDATION",
+      "target": "has_chronic_condition",
+      "first_observed_step": 0
+    },
+    {
+      "source": "patient_name",
+      "condition_value": "Franklin Wright",
+      "effect": "CHANGES_VALIDATION",
+      "target": "patient_name",
+      "first_observed_step": 1
+    },
+    {
+      "source": "condition_details",
+      "condition_value": "Asthma",
+      "effect": "CHANGES_VALIDATION",
+      "target": "condition_details",
+      "first_observed_step": 2
+    },
+    {
+      "source": "primary_physician",
+      "condition_value": "Dr. Sarah Connor",
+      "effect": "CHANGES_VALIDATION",
+      "target": "primary_physician",
+      "first_observed_step": 3
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 4
+    }
+  ]
+}

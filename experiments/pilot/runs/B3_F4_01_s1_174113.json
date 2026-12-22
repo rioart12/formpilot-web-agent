@@ -1,0 +1,123 @@
+{
+  "metrics": {
+    "run_id": "B3_F4_01_s1_174113",
+    "agent_id": "B3",
+    "form_id": "F4_01",
+    "category": "F4",
+    "random_seed": 1,
+    "task_success": false,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 6,
+    "backtracking_count": 4,
+    "probe_cost": 0,
+    "completion_steps": 6,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": "E11",
+    "error_description": "Task failed due to unclassified execution impediment.",
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "B3_F4_01_s1_174113",
+      "agent": "B3",
+      "step": 0,
+      "observation_hash": "92f1e21686b83045",
+      "action": {
+        "op": "select",
+        "target": "declaration_type",
+        "value": "Commercial"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923175.4346843,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F4_01_s1_174113",
+      "agent": "B3",
+      "step": 1,
+      "observation_hash": "92f1e21686b83045",
+      "action": {
+        "op": "select",
+        "target": "declaration_type",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923175.4346843,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F4_01_s1_174113",
+      "agent": "B3",
+      "step": 2,
+      "observation_hash": "92f1e21686b83045",
+      "action": {
+        "op": "select",
+        "target": "shipping_mode",
+        "value": "SPECIALIZED_AIR"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923176.4389744,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F4_01_s1_174113",
+      "agent": "B3",
+      "step": 3,
+      "observation_hash": "92f1e21686b83045",
+      "action": {
+        "op": "select",
+        "target": "shipping_mode",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923176.4389744,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    },
+    {
+      "run_id": "B3_F4_01_s1_174113",
+      "agent": "B3",
+      "step": 4,
+      "observation_hash": "92f1e21686b83045",
+      "action": {
+        "op": "select",
+        "target": "declaration_type",
+        "value": "Personal"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789923177.424751,
+      "state_changed": true,
+      "rationale": "Random probe: alternative dropdown option"
+    },
+    {
+      "run_id": "B3_F4_01_s1_174113",
+      "agent": "B3",
+      "step": 5,
+      "observation_hash": "92f1e21686b83045",
+      "action": {
+        "op": "select",
+        "target": "declaration_type",
+        "value": ""
+      },
+      "action_type": "restoration",
+      "timestamp": 1789923177.424751,
+      "state_changed": false,
+      "rationale": "Restore prior value '' after probe",
+      "restoration_verified": true
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": []
+}

@@ -1,0 +1,98 @@
+{
+  "metrics": {
+    "run_id": "A3_F5_01_s1_28762",
+    "agent_id": "A3",
+    "form_id": "F5_01",
+    "category": "F5",
+    "random_seed": 1,
+    "task_success": false,
+    "dependency_precision": 0.0,
+    "dependency_recall": 0.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 1,
+    "false_negatives": 3,
+    "invalid_action_rate": 0.5,
+    "invalid_action_count": 1,
+    "total_actions_attempted": 2,
+    "backtracking_count": 0,
+    "probe_cost": 1,
+    "completion_steps": 1,
+    "pre_failure_discovery_rate": 0.0,
+    "error_code": "E11",
+    "error_description": "Task failed due to unclassified execution impediment.",
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "event": "probe_selection",
+      "agent": "ASD_STAGE8",
+      "step": 0,
+      "probe": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "Satoshi Nakamoto"
+      },
+      "components": {
+        "semantic_relevance": 0.1,
+        "target_relevance": 0.6,
+        "estimated_information_gain": 0.0469,
+        "uncertainty": 0.36,
+        "risk": 0.05,
+        "cost": 1.0,
+        "budget_penalty": 0.0,
+        "redundancy_penalty": 0.0,
+        "total_score": 0.1091
+      },
+      "hypothesis_source": "stage5_llm",
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "A3_F5_01_s1_28762",
+      "agent": "A3",
+      "step": 0,
+      "observation_hash": "9b03e33ba1e6f245",
+      "action": {
+        "op": "fill",
+        "target": "billing_name",
+        "value": "Satoshi Nakamoto"
+      },
+      "action_type": "exploration",
+      "timestamp": 1789924029.8348496,
+      "state_changed": true,
+      "rationale": "Deterministic input fill probe",
+      "event": "replan",
+      "mode": "DISCOVERY",
+      "probe_count": 0,
+      "score": 0.1091,
+      "inferred_effects": [
+        "CHANGES_VALIDATION"
+      ],
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [
+    {
+      "event_type": "INVALID_ACTION",
+      "run_id": "A3_F5_01_s1_28762",
+      "agent": "A3",
+      "step": 1,
+      "action": {
+        "op": "select",
+        "target": "payment_rail",
+        "value": "CRYPTO"
+      },
+      "reason": "Commit action 'select' on 'payment_rail' blocked: allow_commit is False.",
+      "timestamp": 1789924029.8668036
+    }
+  ],
+  "discovered_edges": [
+    {
+      "source": "billing_name",
+      "condition_value": "Satoshi Nakamoto",
+      "effect": "CHANGES_VALIDATION",
+      "target": "billing_name",
+      "first_observed_step": 0
+    }
+  ]
+}

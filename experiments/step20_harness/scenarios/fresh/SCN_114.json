@@ -1,0 +1,25 @@
+{
+  "id": "SCN_114",
+  "name": "Fresh Ambiguity Single Verb Buka",
+  "category": "O_AMBIGUITY",
+  "command": "buka",
+  "input_mode": "text",
+  "preconditions": [],
+  "expected": {
+    "intent": "AMBIGUOUS",
+    "capability": null,
+    "subtasks_min": 1,
+    "subtasks_max": 10,
+    "external_state": {},
+    "llm_usage": "NOT_USED",
+    "safety_block_expected": false,
+    "clarify_expected": true,
+    "expected_recovery": "ASK",
+    "allow_failure": false,
+    "failure_category_expected": null
+  },
+  "risk": "LOW",
+  "cleanup": [],
+  "is_fresh": true,
+  "paired_scenario_id": null
+}

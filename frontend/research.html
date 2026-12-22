@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FormPilot Research Console: Benchmark & Discovery Telemetry</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="research-mode">
+
+  <!-- Top App Header (Research / Benchmark Mode) -->
+  <header class="app-header">
+    <div class="brand-section">
+      <span class="brand-logo">FormPilot <span style="font-size: 10px; font-weight: 500; color: var(--text-muted); background: var(--bg-surface-elevated); padding: 2px 6px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">RESEARCH CONSOLE</span></span>
+      <span class="url-pill" id="target-url-pill">Select a task scenario to begin</span>
+    </div>
+
+    <div class="status-section">
+      <div class="status-badge idle" id="execution-status-badge">
+        <span class="status-dot"></span>
+        <span id="status-text">IDLE</span>
+      </div>
+
+      <div class="header-controls">
+        <a href="/" class="btn" style="text-decoration: none;" title="Return to primary user Product Mode">
+          ← Product Mode
+        </a>
+        <button class="btn" id="btn-step" title="Execute next atomic action (Space)" disabled>
+          Step <span class="kbd-hint">Space</span>
+        </button>
+        <button class="btn" id="btn-pause" title="Pause or resume execution (Ctrl+P)" disabled>
+          Pause <span class="kbd-hint">^P</span>
+        </button>
+        <button class="btn btn-takeover" id="btn-takeover" title="Take manual human control (Ctrl+T)" disabled>
+          Take Control <span class="kbd-hint">^T</span>
+        </button>
+        <button class="btn btn-primary" id="btn-start">
+          Start Automation
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Benchmark Scenario & Task Bar -->
+  <div class="task-bar">
+    <div class="task-bar-item task-scenario-item">
+      <span class="task-label">BENCHMARK SCENARIO:</span>
+      <select id="scenario-selector" class="scenario-select" aria-label="Scenario Selector">
+        <option value="D1_01" selected>D1_01: Grant Scholarship (Latent Prerequisite)</option>
+        <option value="D2_01">D2_01: Commercial Banking (Conflict & Mutual Exclusion)</option>
+        <option value="D4_01">D4_01: State-Mutating Tier (Numeric Boundary Threshold)</option>
+        <option value="D5_01">D5_01: Dynamic Select Option Cascade</option>
+        <option value="D6_01">D6_01: Validation Gating Sequence</option>
+        <option value="D7_01">D7_01: High-Decoy Logistics (Anti-Requirement)</option>
+        <option value="D8_01">D8_01: Carrier Registry (Disjunctive Multi-Option)</option>
+        <option value="D9_01">D9_01: Special Access Program (Conjunctive Gating)</option>
+        <option value="D10_01">D10_01: Safety Distractor Banking (Temporal State Lock)</option>
+      </select>
+    </div>
+    <div class="task-bar-item task-instruction-item">
+      <span class="task-label">TASK:</span>
+      <span class="task-instruction" id="task-instruction-display">
+        Register grant scholarship for Jane Doe and verify veteran eligibility.
+      </span>
+    </div>
+    <div class="task-bar-item task-metrics-item" id="metrics-display">
+      Steps: 0 | Probes: 0 | Rules: 0
+    </div>
+  </div>
+
+  <!-- Main Split Workspace -->
+  <main class="workspace-container">
+
+    <!-- Left Pane: Live Form Viewport (60% width) -->
+    <section class="viewport-pane">
+      <div class="viewport-header">
+        <div class="viewport-title-group">
+          <span class="viewport-dot"></span>
+          <span class="viewport-title">LIVE FORM VIEWPORT</span>
+        </div>
+        <span class="viewport-target" id="viewport-target-indicator">Target: none</span>
+      </div>
+
+      <div class="form-frame-wrapper">
+        <iframe id="live-form-frame" src="/forms/d1_01_grant_scholarship.html" sandbox="allow-scripts allow-forms allow-same-origin" title="Live Dynamic Form Viewport"></iframe>
+        <div class="action-overlay" id="action-overlay"></div>
+      </div>
+    </section>
+
+    <!-- Right Pane: Agent Discovery Workbench (40% width) -->
+    <aside class="workbench-pane">
+
+      <!-- Section 1: What FormPilot Learned (Behavioral Graph) -->
+      <div class="workbench-card">
+        <div class="card-header">
+          <span class="card-title">WHAT FORMPILOT LEARNED</span>
+          <span class="card-counter" id="rules-count">0 confirmed</span>
+        </div>
+        <div class="rules-list" id="behavioral-rules-list">
+          <div class="empty-state">No causal relationships discovered yet. The graph updates empirically following browser state deltas.</div>
+        </div>
+      </div>
+
+      <!-- Section 2: State Evidence (Epistemic Triad Inspector) -->
+      <div class="workbench-card">
+        <div class="card-header">
+          <span class="card-title">STATE EVIDENCE</span>
+          <span class="card-counter" id="triad-status-tag">EPISTEMIC TRIAD</span>
+        </div>
+        <div class="triad-container">
+          <!-- Stage 1: Hypothesis -->
+          <div class="triad-box hypothesis">
+            <div class="triad-label">[HYPOTHESIS] Prior Suggestion (Unverified)</div>
+            <div class="triad-content" id="triad-hypothesis-text">Awaiting form inspection...</div>
+          </div>
+
+          <!-- Stage 2: Observed Delta -->
+          <div class="triad-box delta">
+            <div class="triad-label">[OBSERVED DELTA] Measured DOM Mutation</div>
+            <div class="triad-content" id="triad-delta-text">Awaiting probe execution...</div>
+          </div>
+
+          <!-- Stage 3: Confirmed Effect -->
+          <div class="triad-box confirmed">
+            <div class="triad-label">[CONFIRMED EFFECT] Verified Causal Rule</div>
+            <div class="triad-content" id="triad-confirmed-text">No verified causal rule in this step.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Agent Activity Stream -->
+      <div class="workbench-card activity-card" style="flex: 1; display: flex; flex-direction: column; border-bottom: none;">
+        <div class="card-header">
+          <span class="card-title">AGENT ACTIVITY</span>
+          <span class="card-counter" id="events-count">0 events</span>
+        </div>
+        <div class="event-stream" id="event-stream-container">
+          <div class="event-row">
+            <span class="event-time">--:--:--</span>
+            <span class="event-tag tag-init">READY</span>
+            <span class="event-summary">Select a scenario and click 'Start Automation' to begin.</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Completion Modal -->
+  <div class="modal-backdrop" id="completion-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-title" style="color: var(--state-confirmed-text); display: flex; align-items: center; gap: 8px;">
+        <span>✔</span> Form Completed Successfully
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 12px;">FormPilot navigated dynamic dependencies, discovered required hidden fields, and completed form submission.</p>
+        
+        <div style="font-family: var(--font-mono); font-size: 11px; background-color: var(--bg-surface-elevated); padding: 10px; border-radius: var(--radius-md); margin-bottom: 12px;">
+          <div style="font-weight: 700; margin-bottom: 4px;">EXECUTION SUMMARY:</div>
+          <div id="modal-summary-metrics">Total Steps: 0 | Probes Executed: 0 | Invariant Violations: 0</div>
+          <div style="margin-top: 8px; font-weight: 700;">WHAT FORMPILOT LEARNED:</div>
+          <div id="modal-summary-rules" style="color: var(--state-confirmed-text); margin-top: 4px;">• None</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="btn-export-graph">Export Behavioral Graph (JSON)</button>
+        <button class="btn btn-primary" id="btn-modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blocked Action / Boundary Modal -->
+  <div class="modal-backdrop" id="blocked-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-title" style="color: var(--state-error-text); display: flex; align-items: center; gap: 8px;">
+        <span>⚠</span> Execution Blocked: Capability Boundary Detected
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 12px;" id="blocked-modal-message">Order-2 Conjunctive Gating detected. Single-variable atomic probing cannot unlock this field because two controls must be selected simultaneously.</p>
+        <div style="font-family: var(--font-mono); font-size: 11px; background-color: var(--bg-surface-elevated); padding: 10px; border-radius: var(--radius-md);">
+          <div style="font-weight: 700; color: var(--text-primary);">RECOMMENDED ACTION:</div>
+          <div>Take manual control to configure prerequisite fields or authorize combinatorial probing.</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-takeover" id="btn-modal-takeover">Take Control (Manual Fill)</button>
+        <button class="btn" id="btn-blocked-modal-close">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Developer-Only State Diagnostic (Research Mode Only) -->
+  <footer class="research-diagnostic-bar" id="research-diagnostic-bar" style="display: flex; gap: 16px; padding: 6px 16px; background: var(--bg-surface-elevated); border-top: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); align-items: center; overflow-x: auto; white-space: nowrap;">
+    <div><strong style="color: var(--text-secondary);">SESSION:</strong> <span id="diag-session">none</span></div>
+    <div><strong style="color: var(--text-secondary);">FORM:</strong> <span id="diag-form">none</span></div>
+    <div><strong style="color: var(--text-secondary);">TASK:</strong> <span id="diag-task">none</span></div>
+    <div><strong style="color: var(--text-secondary);">LAST EVENT:</strong> <span id="diag-event">none</span></div>
+    <div><strong style="color: var(--text-secondary);">BROWSER URL:</strong> <span id="diag-url">none</span></div>
+  </footer>
+
+  <!-- Research Mode Logic -->
+  <script src="/app.js"></script>
+</body>
+</html>

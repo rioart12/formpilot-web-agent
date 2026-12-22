@@ -1,0 +1,275 @@
+{
+  "metrics": {
+    "run_id": "ASD_P0_F3_03_s1_6476",
+    "agent_id": "ASD_P0",
+    "form_id": "F3_03",
+    "category": "F3",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.25,
+    "dependency_recall": 0.6666666666666666,
+    "dependency_f1": 0.36363636363636365,
+    "true_positives": 2,
+    "false_positives": 6,
+    "false_negatives": 1,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 4,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 4,
+    "pre_failure_discovery_rate": 0.6666666666666666,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "ASD_P0_F3_03_s1_6476",
+      "agent": "ASD_P0",
+      "step": 0,
+      "observation_hash": "02d2132e689ac1c9",
+      "action": {
+        "op": "fill",
+        "target": "shipper_name",
+        "value": "Ian Malcolm"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924007.285328,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for shipper_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "shipper_name",
+        "contains_hazmat",
+        "un_dg_code",
+        "courier_method"
+      ],
+      "blocked_goals": [
+        "un_dg_code"
+      ],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "shipper_name",
+          "value": "Ian Malcolm",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for shipper_name"
+        },
+        "goal_affected": "shipper_name",
+        "supporting_edges": [],
+        "current_context": {
+          "courier_method": "AIR"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F3_03_s1_6476",
+      "agent": "ASD_P0",
+      "step": 1,
+      "observation_hash": "2dc4f7a180422ed9",
+      "action": {
+        "op": "select",
+        "target": "contains_hazmat",
+        "value": "Yes"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924007.7983668,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for contains_hazmat",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "shipper_name"
+      ],
+      "remaining_goals": [
+        "contains_hazmat",
+        "un_dg_code",
+        "courier_method"
+      ],
+      "blocked_goals": [
+        "un_dg_code"
+      ],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "contains_hazmat",
+          "value": "Yes",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for contains_hazmat"
+        },
+        "goal_affected": "contains_hazmat",
+        "supporting_edges": [],
+        "current_context": {
+          "shipper_name": "Ian Malcolm",
+          "courier_method": "AIR"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F3_03_s1_6476",
+      "agent": "ASD_P0",
+      "step": 2,
+      "observation_hash": "5c14a15f27806cbf",
+      "action": {
+        "op": "fill",
+        "target": "un_dg_code",
+        "value": "UN-3481"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924008.415336,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for un_dg_code",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "shipper_name",
+        "contains_hazmat",
+        "courier_method"
+      ],
+      "remaining_goals": [
+        "un_dg_code"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "un_dg_code",
+          "value": "UN-3481",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for un_dg_code"
+        },
+        "goal_affected": "un_dg_code",
+        "supporting_edges": [],
+        "current_context": {
+          "shipper_name": "Ian Malcolm",
+          "contains_hazmat": "Yes",
+          "courier_method": "FREIGHT"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_P0_F3_03_s1_6476",
+      "agent": "ASD_P0",
+      "step": 3,
+      "observation_hash": "1b8ea13008671b04",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789924009.0845354,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "shipper_name",
+        "contains_hazmat",
+        "un_dg_code",
+        "courier_method"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "shipper_name": "Ian Malcolm",
+          "contains_hazmat": "Yes",
+          "un_dg_code": "UN-3481",
+          "courier_method": "FREIGHT"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "shipper_name",
+      "condition_value": "Ian Malcolm",
+      "effect": "CHANGES_VALIDATION",
+      "target": "shipper_name",
+      "first_observed_step": 0
+    },
+    {
+      "source": "contains_hazmat",
+      "condition_value": "Yes",
+      "effect": "REVEALS",
+      "target": "un_dg_code",
+      "first_observed_step": 1
+    },
+    {
+      "source": "contains_hazmat",
+      "condition_value": "Yes",
+      "effect": "REQUIRES",
+      "target": "un_dg_code",
+      "first_observed_step": 1
+    },
+    {
+      "source": "contains_hazmat",
+      "condition_value": "Yes",
+      "effect": "CHANGES_OPTIONS",
+      "target": "courier_method",
+      "first_observed_step": 1
+    },
+    {
+      "source": "contains_hazmat",
+      "condition_value": "Yes",
+      "effect": "CHANGES_VALIDATION",
+      "target": "contains_hazmat",
+      "first_observed_step": 1
+    },
+    {
+      "source": "contains_hazmat",
+      "condition_value": "Yes",
+      "effect": "CHANGES_VALIDATION",
+      "target": "un_dg_code",
+      "first_observed_step": 1
+    },
+    {
+      "source": "un_dg_code",
+      "condition_value": "UN-3481",
+      "effect": "CHANGES_VALIDATION",
+      "target": "un_dg_code",
+      "first_observed_step": 2
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 3
+    }
+  ]
+}

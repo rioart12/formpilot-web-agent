@@ -1,0 +1,341 @@
+{
+  "metrics": {
+    "run_id": "ASD_F1_01_s1_449455",
+    "agent_id": "ASD",
+    "form_id": "F1_01",
+    "category": "F1",
+    "random_seed": 1,
+    "task_success": true,
+    "dependency_precision": 0.0,
+    "dependency_recall": 1.0,
+    "dependency_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 4,
+    "false_negatives": 0,
+    "invalid_action_rate": 0.0,
+    "invalid_action_count": 0,
+    "total_actions_attempted": 6,
+    "backtracking_count": 0,
+    "probe_cost": 0,
+    "completion_steps": 6,
+    "pre_failure_discovery_rate": 1.0,
+    "error_code": null,
+    "error_description": null,
+    "ground_truth_accessed": false
+  },
+  "history": [
+    {
+      "run_id": "ASD_F1_01_s1_449455",
+      "agent": "ASD",
+      "step": 0,
+      "observation_hash": "0c52dea2ea1ecd53",
+      "action": {
+        "op": "fill",
+        "target": "full_name",
+        "value": "Alice Smith"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923450.763945,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for full_name",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [],
+      "remaining_goals": [
+        "full_name",
+        "email",
+        "phone",
+        "years_experience",
+        "portfolio_url"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "full_name",
+          "value": "Alice Smith",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for full_name"
+        },
+        "goal_affected": "full_name",
+        "supporting_edges": [],
+        "current_context": {},
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_01_s1_449455",
+      "agent": "ASD",
+      "step": 1,
+      "observation_hash": "b5ae67424b98f167",
+      "action": {
+        "op": "fill",
+        "target": "email",
+        "value": "alice@example.com"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923451.3793206,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for email",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "full_name"
+      ],
+      "remaining_goals": [
+        "email",
+        "phone",
+        "years_experience",
+        "portfolio_url"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "email",
+          "value": "alice@example.com",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for email"
+        },
+        "goal_affected": "email",
+        "supporting_edges": [],
+        "current_context": {
+          "full_name": "Alice Smith"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_01_s1_449455",
+      "agent": "ASD",
+      "step": 2,
+      "observation_hash": "a35707f995486934",
+      "action": {
+        "op": "select",
+        "target": "years_experience",
+        "value": "2-4"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923451.922523,
+      "state_changed": true,
+      "rationale": "Directly satisfy goal for years_experience",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "full_name",
+        "email"
+      ],
+      "remaining_goals": [
+        "phone",
+        "years_experience",
+        "portfolio_url"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "select",
+          "target": "years_experience",
+          "value": "2-4",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for years_experience"
+        },
+        "goal_affected": "years_experience",
+        "supporting_edges": [],
+        "current_context": {
+          "full_name": "Alice Smith",
+          "email": "alice@example.com"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_01_s1_449455",
+      "agent": "ASD",
+      "step": 3,
+      "observation_hash": "75cf31e65ef7d12f",
+      "action": {
+        "op": "fill",
+        "target": "phone",
+        "value": "555-0199"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923452.4619799,
+      "state_changed": false,
+      "rationale": "Directly satisfy goal for phone",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "full_name",
+        "email",
+        "years_experience"
+      ],
+      "remaining_goals": [
+        "phone",
+        "portfolio_url"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "phone",
+          "value": "555-0199",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for phone"
+        },
+        "goal_affected": "phone",
+        "supporting_edges": [],
+        "current_context": {
+          "full_name": "Alice Smith",
+          "email": "alice@example.com",
+          "years_experience": "2-4"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_01_s1_449455",
+      "agent": "ASD",
+      "step": 4,
+      "observation_hash": "bc6f74f44fab0229",
+      "action": {
+        "op": "fill",
+        "target": "portfolio_url",
+        "value": "https://github.com/alicesmith"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923453.036225,
+      "state_changed": false,
+      "rationale": "Directly satisfy goal for portfolio_url",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "full_name",
+        "email",
+        "phone",
+        "years_experience"
+      ],
+      "remaining_goals": [
+        "portfolio_url"
+      ],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "fill",
+          "target": "portfolio_url",
+          "value": "https://github.com/alicesmith",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Directly satisfy goal for portfolio_url"
+        },
+        "goal_affected": "portfolio_url",
+        "supporting_edges": [],
+        "current_context": {
+          "full_name": "Alice Smith",
+          "email": "alice@example.com",
+          "phone": "555-0199",
+          "years_experience": "2-4"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    },
+    {
+      "run_id": "ASD_F1_01_s1_449455",
+      "agent": "ASD",
+      "step": 5,
+      "observation_hash": "2b61606728da17a8",
+      "action": {
+        "op": "click",
+        "target": "submit_btn",
+        "value": "submit"
+      },
+      "action_type": "execution",
+      "timestamp": 1789923453.6185715,
+      "state_changed": true,
+      "rationale": "Submit completed form",
+      "event": "replan",
+      "mode": "EXECUTION",
+      "satisfied_goals": [
+        "full_name",
+        "email",
+        "phone",
+        "years_experience",
+        "portfolio_url"
+      ],
+      "remaining_goals": [],
+      "blocked_goals": [],
+      "attribution": {
+        "action": {
+          "op": "click",
+          "target": "submit_btn",
+          "value": "submit",
+          "is_safe": true,
+          "action_type": "execution",
+          "rationale": "Submit completed form"
+        },
+        "goal_affected": "FORM_SUBMISSION",
+        "supporting_edges": [],
+        "current_context": {
+          "full_name": "Alice Smith",
+          "email": "alice@example.com",
+          "phone": "555-0199",
+          "years_experience": "2-4",
+          "portfolio_url": "https://github.com/alicesmith"
+        },
+        "readiness": "READY",
+        "reason": "Field is visible, interactable, and value domain is valid",
+        "ground_truth_accessed": false
+      },
+      "ground_truth_accessed": false
+    }
+  ],
+  "invalid_actions": [],
+  "discovered_edges": [
+    {
+      "source": "full_name",
+      "condition_value": "Alice Smith",
+      "effect": "CHANGES_VALIDATION",
+      "target": "full_name",
+      "first_observed_step": 0
+    },
+    {
+      "source": "email",
+      "condition_value": "alice@example.com",
+      "effect": "CHANGES_VALIDATION",
+      "target": "email",
+      "first_observed_step": 1
+    },
+    {
+      "source": "years_experience",
+      "condition_value": "2-4",
+      "effect": "CHANGES_VALIDATION",
+      "target": "years_experience",
+      "first_observed_step": 2
+    },
+    {
+      "source": "submit_btn",
+      "condition_value": "submit",
+      "effect": "CHANGES_VALIDATION",
+      "target": "alert_banner",
+      "first_observed_step": 5
+    }
+  ]
+}

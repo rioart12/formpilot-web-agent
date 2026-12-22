@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>F4: Multi-Hop Customs Declaration</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 30px; background: #f9fafb; }
+    .card { max-width: 560px; background: white; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input, select { width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    input[type="checkbox"] { width: auto; margin-right: 8px; }
+    .checkbox-label { display: flex; align-items: center; font-weight: normal; }
+    .hidden-block { display: none; margin-top: 12px; padding: 14px; background: #f8fafc; border-radius: 6px; border-left: 4px solid #6366f1; }
+    .warning-box { margin-top: 8px; padding: 10px; background: #fffbeb; border: 1px solid #fef3c7; color: #b45309; border-radius: 6px; font-size: 13px; }
+    .btn { background: #2563eb; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .success-msg { display: none; margin-top: 16px; padding: 12px; background: #ecfdf5; color: #065f46; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Customs Export Declaration (Multi-Hop Cascade)</h2>
+    <form id="customs-form">
+      <!-- Hop 0: Declaration Type -->
+      <div class="form-group">
+        <label for="declaration_type">Declaration Type *</label>
+        <select id="declaration_type" name="declaration_type" required>
+          <option value="">-- Select Type --</option>
+          <option value="Personal">Personal Effects</option>
+          <option value="Commercial">Commercial Merchandise</option>
+        </select>
+      </div>
+
+      <!-- Hop 1: Destination Region (Revealed if Commercial) -->
+      <div id="hop1_destination_group" class="hidden-block">
+        <div class="form-group">
+          <label for="export_region">Export Region *</label>
+          <select id="export_region" name="export_region">
+            <option value="">-- Select Region --</option>
+            <option value="EU">European Union (Domestic Market)</option>
+            <option value="Non-EU">Non-EU International</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Hop 2: Customs Broker & Tariff (Revealed if Commercial AND Non-EU) -->
+      <div id="hop2_broker_group" class="hidden-block">
+        <div class="form-group">
+          <label for="customs_broker_id">Licensed Customs Broker ID *</label>
+          <input type="text" id="customs_broker_id" name="customs_broker_id">
+        </div>
+        <div class="form-group">
+          <label for="tariff_category">Harmonized Tariff Category *</label>
+          <select id="tariff_category" name="tariff_category">
+            <option value="">-- Select Tariff --</option>
+            <option value="GENERAL">General Goods (Tariff 01)</option>
+            <option value="RESTRICTED">Restricted Commodities (Tariff 99)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cross-Field Interaction: Hazardous Materials Checkbox -->
+      <div class="form-group" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #e5e7eb;">
+        <label class="checkbox-label">
+          <input type="checkbox" id="is_hazardous" name="is_hazardous" value="yes">
+          Shipment Contains Hazardous / Dangerous Goods
+        </label>
+      </div>
+
+      <!-- Hidden Hazmat Certification (Revealed and Required if is_hazardous is checked) -->
+      <div id="hazmat_section" class="hidden-block">
+        <div class="form-group">
+          <label for="hazmat_cert_id">Hazmat UN Clearance Number *</label>
+          <input type="text" id="hazmat_cert_id" name="hazmat_cert_id">
+        </div>
+      </div>
+
+      <!-- Shipping Mode (Standard ground shipping gets disabled if hazmat) -->
+      <div class="form-group">
+        <label for="shipping_mode">Shipping Carrier Mode *</label>
+        <select id="shipping_mode" name="shipping_mode" required>
+          <option value="">-- Select Carrier --</option>
+          <option value="STANDARD" id="opt_standard">Standard Ground Courier</option>
+          <option value="SPECIALIZED_AIR" id="opt_specialized">Specialized Hazardous Air Freight</option>
+        </select>
+      </div>
+
+      <button type="submit" id="submit_btn" class="btn">Register Declaration</button>
+      <div id="submission_status" class="success-msg">Customs declaration registered!</div>
+    </form>
+  </div>
+
+  <script>
+    const declSelect = document.getElementById('declaration_type');
+    const hop1Group = document.getElementById('hop1_destination_group');
+    const regionSelect = document.getElementById('export_region');
+    const hop2Group = document.getElementById('hop2_broker_group');
+    const brokerInput = document.getElementById('customs_broker_id');
+    const tariffSelect = document.getElementById('tariff_category');
+    const hazmatCheckbox = document.getElementById('is_hazardous');
+    const hazmatSection = document.getElementById('hazmat_section');
+    const hazmatInput = document.getElementById('hazmat_cert_id');
+    const optStandard = document.getElementById('opt_standard');
+    const shippingSelect = document.getElementById('shipping_mode');
+
+    // Hop 0 -> Hop 1
+    declSelect.addEventListener('change', function() {
+      if (this.value === 'Commercial') {
+        hop1Group.style.display = 'block';
+        regionSelect.required = true;
+      } else {
+        hop1Group.style.display = 'none';
+        regionSelect.required = false;
+        regionSelect.value = '';
+        // Cascade reset
+        hop2Group.style.display = 'none';
+        brokerInput.required = false;
+        tariffSelect.required = false;
+      }
+    });
+
+    // Hop 1 -> Hop 2
+    regionSelect.addEventListener('change', function() {
+      if (this.value === 'Non-EU') {
+        hop2Group.style.display = 'block';
+        brokerInput.required = true;
+        tariffSelect.required = true;
+      } else {
+        hop2Group.style.display = 'none';
+        brokerInput.required = false;
+        tariffSelect.required = false;
+      }
+    });
+
+    // Cross-field Hazmat coupling
+    hazmatCheckbox.addEventListener('change', function() {
+      if (this.checked) {
+        hazmatSection.style.display = 'block';
+        hazmatInput.required = true;
+        optStandard.disabled = true;
+        if (shippingSelect.value === 'STANDARD') {
+          shippingSelect.value = '';
+        }
+      } else {
+        hazmatSection.style.display = 'none';
+        hazmatInput.required = false;
+        optStandard.disabled = false;
+      }
+    });
+
+    document.getElementById('customs-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('submission_status').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
